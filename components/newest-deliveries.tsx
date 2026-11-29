@@ -48,8 +48,8 @@ export function NewestDeliveries() {
   return (
     <section id="nyeste-leveranser" className="px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
       <div className="mx-auto max-w-[1280px]">
-        <div className="grid gap-10 rounded-[var(--radius)] bg-ink px-6 py-10 sm:px-10 sm:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-14 lg:p-12">
-          <div className="flex flex-col justify-between gap-10">
+        <div className="grid overflow-hidden rounded-[var(--radius)] bg-ink lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
+          <div className="flex flex-col justify-between gap-10 px-6 py-10 sm:px-10 sm:py-12 lg:p-12">
             <div className="flex flex-col gap-4">
               <p className="font-mono text-xs uppercase tracking-[0.18em] text-brand">
                 Høst/vinter 2026
@@ -98,7 +98,7 @@ export function NewestDeliveries() {
             </ul>
           </div>
 
-          <div className="flex min-w-0 flex-col gap-5">
+          <div className="flex min-w-0 flex-col justify-center gap-5 bg-[#3d101b] px-6 py-10 sm:px-10 sm:py-12 lg:p-12">
             {/* Laptop drawn in CSS: outlined screen with the screenshot inside, base below. */}
             <div className="px-[8%]">
               <div className="rounded-t-[16px] border-[1.5px] border-ink-foreground/60 p-3 pb-3.5">
