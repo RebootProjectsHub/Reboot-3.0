@@ -5,7 +5,7 @@ const IMG = "/ny-nettside/kaffehuset"
 export const caseStudy: CaseStudy = {
   slug: "kaffehuset",
   name: "Kaffehuset",
-  tagline: "Ny nettbutikk med eget design og Vipps Checkout",
+  tagline: "Ny nettbutikk bygget for å selge mer, med Vipps Checkout",
   metaTitle: "Kaffehuset – nettbutikk i WooCommerce med Vipps",
   metaDescription:
     "Ny nettbutikk for Kaffehuset i Stavanger: flytting uten nedetid, eget design i WooCommerce og Vipps Checkout. Kaffehuset oppdaterer forsiden selv.",
@@ -31,20 +31,21 @@ export const caseStudy: CaseStudy = {
         Kaffehuset er en familiedrevet kafé og butikk i Østervåg, og har holdt til i
         Stavanger sentrum i over 50 år. De selger ferske kvalitetsbønner, te og
         kaffeutstyr, og nettbutikken med rundt 400 produkter sender varene til hele
-        Norge. Vi har flyttet nettbutikken til ny hosting og gitt den et helt nytt
-        design, bygget i WooCommerce.
+        Norge. Vi har flyttet nettbutikken til ny hosting og bygget den om i
+        WooCommerce, slik at det blir enklere for kundene å finne fram og fullføre
+        kjøpet.
       </p>
 
       <h2>Flytting uten nedetid</h2>
       <p>
-        I august 2026 flyttet vi hele nettbutikken til ny hosting, på samme domene og
+        Først flyttet vi hele nettbutikken til ny hosting, på samme domene og
         med databasen intakt. Overgangen skjedde i ett planlagt vindu, så butikken
-        holdt åpent og ingen ordre eller kundekontoer gikk tapt. Før lanseringen 13.
-        oktober gikk Kaffehuset gjennom det nye designet på en egen testkopi, så
+        holdt åpent og ingen ordre eller kundekontoer gikk tapt. Før lanseringen gikk
+        Kaffehuset gjennom det nye designet på en egen testkopi, så
         ingenting ble prøvd ut i den levende butikken.
       </p>
 
-      <h2>Eget design, ekte bilder</h2>
+      <h2>Design og typografi</h2>
       <p>
         Det nye temaet er bygget på Blocksy og erstatter det gamle Flatsome-temaet.
         Forside, produktsider, kategorisider, handlekurv, kasse, Min konto og blogg er
