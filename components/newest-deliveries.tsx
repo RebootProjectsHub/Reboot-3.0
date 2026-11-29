@@ -95,29 +95,30 @@ export function NewestDeliveries() {
           </div>
 
           <div className="flex min-w-0 flex-col gap-5">
-            <div className="overflow-hidden rounded-[14px] bg-[#5c2a36]">
-              <div className="flex h-[34px] items-center gap-[7px] px-3.5">
-                <span className="size-2 rounded-full bg-ink-foreground/35" />
-                <span className="size-2 rounded-full bg-ink-foreground/35" />
-                <span className="size-2 rounded-full bg-ink-foreground/35" />
-                <span className="ml-2.5 font-mono text-[11px] text-ink-foreground/75">
-                  {current.domain}
-                </span>
+            {/* Laptop drawn in CSS: outlined screen with the screenshot inside, base below. */}
+            <div className="px-[8%]">
+              <div className="rounded-t-2xl border-[1.5px] border-ink-foreground/60 p-3 pb-3.5">
+                <div className="relative aspect-[5/3] overflow-hidden rounded">
+                  {deliveries.map((d, i) => (
+                    <Image
+                      key={d.name}
+                      src={d.image}
+                      alt={`Forsiden til ${d.domain}`}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className={`object-cover object-top transition-opacity duration-300 ${
+                        i === active ? "opacity-100" : "opacity-0"
+                      }`}
+                      aria-hidden={i !== active}
+                    />
+                  ))}
+                </div>
               </div>
-              <div className="relative aspect-[5/3]">
-                {deliveries.map((d, i) => (
-                  <Image
-                    key={d.name}
-                    src={d.image}
-                    alt={`Forsiden til ${d.domain}`}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 60vw"
-                    className={`object-cover object-top transition-opacity duration-300 ${
-                      i === active ? "opacity-100" : "opacity-0"
-                    }`}
-                    aria-hidden={i !== active}
-                  />
-                ))}
+              <div
+                aria-hidden
+                className="relative -mx-[8%] h-4 rounded-b-2xl rounded-t-[3px] border-[1.5px] border-ink-foreground/60"
+              >
+                <span className="absolute left-1/2 top-0 h-[5px] w-[14%] -translate-x-1/2 rounded-b-md bg-ink-foreground/60" />
               </div>
             </div>
 
@@ -126,16 +127,16 @@ export function NewestDeliveries() {
                 href={current.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center rounded-full border border-ink-foreground/30 px-[22px] py-2.5 text-[15px] text-ink-foreground transition-colors hover:border-ink-foreground/50"
+                className="inline-flex min-h-11 items-center gap-1.5 text-[15px] text-ink-foreground transition-colors hover:text-ink-foreground/70"
               >
-                Besøk nettsiden
+                {current.domain}
+                <ArrowUpRight className="size-4" aria-hidden />
               </a>
               <a
                 href="/referanser"
-                className="inline-flex min-h-11 items-center gap-1.5 text-[15px] text-ink-foreground transition-colors hover:text-ink-foreground/70"
+                className="inline-flex min-h-11 items-center text-[15px] text-ink-foreground transition-colors hover:text-ink-foreground/70"
               >
                 Se flere referanser
-                <ArrowUpRight className="size-4" aria-hidden />
               </a>
             </div>
           </div>
