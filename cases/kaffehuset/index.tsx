@@ -5,7 +5,7 @@ const IMG = "/ny-nettside/kaffehuset"
 export const caseStudy: CaseStudy = {
   slug: "kaffehuset",
   name: "Kaffehuset",
-  tagline: "Ny nettbutikk bygget for å selge mer, med Vipps Checkout",
+  tagline: "Ny nettbutikk bygget for å øke konverteringsraten",
   metaTitle: "Kaffehuset – nettbutikk i WooCommerce med Vipps",
   metaDescription:
     "Ny nettbutikk for Kaffehuset i Stavanger: flytting uten nedetid, eget design i WooCommerce og Vipps Checkout. Kaffehuset oppdaterer forsiden selv.",
