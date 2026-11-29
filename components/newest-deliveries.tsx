@@ -10,6 +10,8 @@ type Delivery = {
   url: string
   domain: string
   image: string
+  /** Slug under /ny-nettside/ when the client has a case page; the laptop links there instead of to the site. */
+  caseSlug?: string
 }
 
 // Newest first. Screenshots are the same 5:3 captures used on /referanser.
@@ -20,6 +22,7 @@ const deliveries: Delivery[] = [
     url: "https://madgoats.no/",
     domain: "madgoats.no",
     image: "/referanser/madgoats.webp",
+    caseSlug: "mad-goats",
   },
   {
     name: "Frysja 33",
@@ -34,12 +37,14 @@ const deliveries: Delivery[] = [
     url: "https://www.kaffehusetas.no/",
     domain: "kaffehusetas.no",
     image: "/referanser/kaffehuset.webp",
+    caseSlug: "kaffehuset",
   },
 ]
 
 export function NewestDeliveries() {
   const [active, setActive] = useState(0)
   const current = deliveries[active]
+  const laptopHref = current.caseSlug ? `/ny-nettside/${current.caseSlug}/` : current.url
 
   return (
     <section id="nyeste-leveranser" className="px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
@@ -76,7 +81,7 @@ export function NewestDeliveries() {
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <span className="flex flex-1 flex-col gap-1">
-                        <span className="font-heading text-3xl leading-[1.1]">{d.name}</span>
+                        <span className="font-heading text-2xl leading-[1.15]">{d.name}</span>
                         <span className="text-[15px] leading-snug text-ink-foreground/70">
                           {d.released}
                         </span>
@@ -96,8 +101,13 @@ export function NewestDeliveries() {
 
           <div className="flex min-w-0 flex-col gap-5">
             {/* Laptop drawn in CSS: outlined screen with the screenshot inside, base below. */}
-            <div className="px-[8%]">
-              <div className="rounded-t-[16px] border-[1.5px] border-ink-foreground/60 p-3 pb-3.5">
+            <a
+              href={laptopHref}
+              {...(current.caseSlug ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+              aria-label={current.caseSlug ? `Se kundecase for ${current.name}` : `Besøk ${current.domain}`}
+              className="group block px-[8%]"
+            >
+              <div className="rounded-t-[16px] border-[1.5px] border-ink-foreground/60 p-3 pb-3.5 transition-colors group-hover:border-ink-foreground">
                 <div className="relative aspect-[5/3] overflow-hidden rounded-[8px_8px_2px_2px]">
                   {deliveries.map((d, i) => (
                     <Image
@@ -120,7 +130,7 @@ export function NewestDeliveries() {
               >
                 <span className="absolute left-1/2 top-0 h-[5px] w-[14%] -translate-x-1/2 rounded-b-[6px] bg-ink-foreground/60" />
               </div>
-            </div>
+            </a>
 
             <div className="flex flex-wrap items-center justify-between gap-3">
               <a
