@@ -155,7 +155,7 @@ export const references: Reference[] = [
   },
   {
     name: "Kaffehuset",
-    url: "https://www.kaffehusetas.no/",
+    caseSlug: "kaffehuset",
     image: "/referanser/kaffehuset.webp",
   },
   {
