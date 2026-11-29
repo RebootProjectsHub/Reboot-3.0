@@ -143,10 +143,10 @@ export function NewestDeliveries() {
                 <ArrowUpRight className="size-4" aria-hidden />
               </a>
               <a
-                href="/referanser"
+                href={current.caseSlug ? `/ny-nettside/${current.caseSlug}/` : "/referanser"}
                 className="inline-flex min-h-11 items-center text-[15px] text-ink-foreground transition-colors hover:text-ink-foreground/70"
               >
-                Se flere referanser
+                {current.caseSlug ? "Les om prosjektet" : "Se flere referanser"}
               </a>
             </div>
           </div>
