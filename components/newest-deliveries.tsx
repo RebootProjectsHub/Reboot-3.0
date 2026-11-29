@@ -62,7 +62,7 @@ export function NewestDeliveries() {
               </h2>
             </div>
 
-            <ul className="flex flex-col gap-1.5">
+            <ul className="flex flex-col gap-1.5 rounded-[20px] bg-[#5c2a36]/20 p-1.5">
               {deliveries.map((d, i) => {
                 const isActive = i === active
                 return (
