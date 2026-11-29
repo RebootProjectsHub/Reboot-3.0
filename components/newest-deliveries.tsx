@@ -97,8 +97,8 @@ export function NewestDeliveries() {
           <div className="flex min-w-0 flex-col gap-5">
             {/* Laptop drawn in CSS: outlined screen with the screenshot inside, base below. */}
             <div className="px-[8%]">
-              <div className="rounded-t-2xl border-[1.5px] border-ink-foreground/60 p-3 pb-3.5">
-                <div className="relative aspect-[5/3] overflow-hidden rounded">
+              <div className="rounded-t-[16px] border-[1.5px] border-ink-foreground/60 p-3 pb-3.5">
+                <div className="relative aspect-[5/3] overflow-hidden rounded-[4px]">
                   {deliveries.map((d, i) => (
                     <Image
                       key={d.name}
@@ -116,9 +116,9 @@ export function NewestDeliveries() {
               </div>
               <div
                 aria-hidden
-                className="relative -mx-[8%] h-4 rounded-b-2xl rounded-t-[3px] border-[1.5px] border-ink-foreground/60"
+                className="relative -mx-[8%] h-4 rounded-b-[16px] rounded-t-[3px] border-[1.5px] border-ink-foreground/60"
               >
-                <span className="absolute left-1/2 top-0 h-[5px] w-[14%] -translate-x-1/2 rounded-b-md bg-ink-foreground/60" />
+                <span className="absolute left-1/2 top-0 h-[5px] w-[14%] -translate-x-1/2 rounded-b-[6px] bg-ink-foreground/60" />
               </div>
             </div>
 
