@@ -98,7 +98,7 @@ export function NewestDeliveries() {
             {/* Laptop drawn in CSS: outlined screen with the screenshot inside, base below. */}
             <div className="px-[8%]">
               <div className="rounded-t-[16px] border-[1.5px] border-ink-foreground/60 p-3 pb-3.5">
-                <div className="relative aspect-[5/3] overflow-hidden rounded-[4px]">
+                <div className="relative aspect-[5/3] overflow-hidden rounded-[8px_8px_2px_2px]">
                   {deliveries.map((d, i) => (
                     <Image
                       key={d.name}
