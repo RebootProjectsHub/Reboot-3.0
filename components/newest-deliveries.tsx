@@ -98,7 +98,7 @@ export function NewestDeliveries() {
             </ul>
           </div>
 
-          <div className="flex min-w-0 flex-col justify-center gap-5 bg-[#3d101b] px-6 py-10 sm:px-10 sm:py-12 lg:p-12">
+          <div className="flex min-w-0 flex-col justify-center gap-5 bg-[#3d101b] px-8 py-12 sm:px-12 sm:py-14 lg:p-16">
             {/* Laptop drawn in CSS: outlined screen with the screenshot inside, base below. */}
             <div className="px-[8%]">
               <div className="rounded-t-[16px] border-[1.5px] border-ink-foreground/60 p-3 pb-3.5">
