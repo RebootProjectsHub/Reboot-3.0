@@ -62,19 +62,19 @@ export function NewestDeliveries() {
               </h2>
             </div>
 
-            <ul className="flex flex-col border-b border-ink-foreground/25">
+            <ul className="flex flex-col gap-1.5">
               {deliveries.map((d, i) => {
                 const isActive = i === active
                 return (
-                  <li key={d.name} className="border-t border-ink-foreground/25">
+                  <li key={d.name}>
                     <button
                       type="button"
                       onClick={() => setActive(i)}
                       onMouseEnter={() => setActive(i)}
                       onFocus={() => setActive(i)}
                       aria-pressed={isActive}
-                      className={`flex w-full items-center gap-5 py-5 text-left transition-colors ${
-                        isActive ? "text-ink-foreground" : "text-ink-foreground/70"
+                      className={`flex w-full items-center gap-5 rounded-[14px] px-5 py-4 text-left transition-colors ${
+                        isActive ? "bg-[#5c2a36] text-ink-foreground" : "text-ink-foreground/70"
                       }`}
                     >
                       <span className="font-mono text-xs tracking-[0.14em] text-ink-foreground/70">
