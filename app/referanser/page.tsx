@@ -3,7 +3,6 @@ import { Breadcrumbs } from "@/components/breadcrumbs"
 import { ReferencesHero } from "@/components/references-hero"
 import { ReferencesGrid, ReferencesMoreProjects } from "@/components/references-grid"
 import { ReferencesTestimonials } from "@/components/references-testimonials"
-import { ReferencesSupport } from "@/components/references-support"
 import { SiteFooter } from "@/components/site-footer"
 import { pageMetadata } from "@/lib/seo"
 
@@ -23,7 +22,6 @@ export default function ReferanserPage() {
       <ReferencesGrid />
       <ReferencesTestimonials />
       <ReferencesMoreProjects />
-      <ReferencesSupport />
       <SiteFooter />
     </main>
   )
