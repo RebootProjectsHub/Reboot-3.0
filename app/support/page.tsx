@@ -35,6 +35,15 @@ export default function SupportPage() {
       <section className="px-4 py-12 sm:px-6 lg:px-10 lg:pb-24">
         <div className="mx-auto max-w-[760px]">
           <SupportForm />
+          <p className="mt-10 border-t border-foreground/10 pt-8 text-center text-lg text-foreground/70">
+            Foretrekker du e-post? Send saken til{" "}
+            <a
+              href="mailto:support@reboot.no"
+              className="text-foreground underline underline-offset-4 hover:text-brand"
+            >
+              support@reboot.no
+            </a>
+          </p>
         </div>
       </section>
 
