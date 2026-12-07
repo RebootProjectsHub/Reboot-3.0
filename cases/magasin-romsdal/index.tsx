@@ -18,12 +18,11 @@ export const caseStudy: CaseStudy = {
     author: "Stig Bruksås, Magasin Romsdal",
   },
   gallery: [
-    { src: `${IMG}/skjerm-1.webp`, alt: "Forsiden til nye marom.no" },
-    { src: `${IMG}/skjerm-2.webp`, alt: "Forsiden på mobil", portrait: true },
-    { src: `${IMG}/skjerm-3.webp`, alt: "En artikkel på mobil", portrait: true },
-    { src: `${IMG}/skjerm-4.webp`, alt: "Abonnementssiden på mobil", portrait: true },
-    { src: `${IMG}/skjerm-5.webp`, alt: "Bildeserie fra Raumacon med stort toppbilde" },
-    { src: `${IMG}/skjerm-6.webp`, alt: "Abonnementssiden med pris og tilbakemeldinger fra lesere" },
+    { src: `${IMG}/skjerm-1.webp`, alt: "Forsiden til Magasin Romsdal med åpningssaken over hele skjermen" },
+    { src: `${IMG}/skjerm-2.webp`, alt: "Stor sak og karusell med flere saker på forsiden" },
+    { src: `${IMG}/skjerm-3.webp`, alt: "Rutenett med saker på forsiden" },
+    { src: `${IMG}/skjerm-4.webp`, alt: "Liste med flere saker nederst på forsiden" },
+    { src: `${IMG}/skjerm-5.webp`, alt: "Kategorisiden for Rauma" },
     { src: `${IMG}/andalsnes.webp`, alt: "Fjorden og fjellene ved Åndalsnes" },
   ],
   content: (
