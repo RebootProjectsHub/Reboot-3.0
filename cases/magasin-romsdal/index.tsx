@@ -10,6 +10,7 @@ export const caseStudy: CaseStudy = {
   metaDescription:
     "Nytt WordPress-magasin for Magasin Romsdal: eget blokktema, abonnement og innlogging med Vipps, ingen sporingscookies og alle 191 artikler flyttet over.",
   url: "https://marom.no",
+  hideSiteLink: true,
   services: ["WordPress", "Blokktema", "WooCommerce", "Vipps-abonnement", "Personvern", "Hastighet"],
   image: `${IMG}/hero.webp`,
   imageAlt: "Solnedgang over Romsdalen sett fra Littlefjellet i Verma",
@@ -23,7 +24,7 @@ export const caseStudy: CaseStudy = {
     { src: `${IMG}/skjerm-3.webp`, browser: true, alt: "Rutenett med saker på forsiden" },
     { src: `${IMG}/skjerm-4.webp`, browser: true, alt: "Liste med flere saker nederst på forsiden" },
     { src: `${IMG}/skjerm-5.webp`, browser: true, alt: "Kategorisiden for Rauma" },
-    { src: `${IMG}/andalsnes.webp`, alt: "Fjorden og fjellene ved Åndalsnes" },
+    { src: `${IMG}/andalsnes.webp`, alt: "Magasin Romsdal-logoen over fjorden og fjellene ved Åndalsnes" },
   ],
   content: (
     <>

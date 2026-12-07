@@ -33,43 +33,62 @@ function BrowserSlider({ items, domain }: { items: GalleryItem[]; domain?: strin
   const trackRef = useRef<HTMLDivElement>(null)
   const slideRefs = useRef<(HTMLDivElement | null)[]>([])
   const [active, setActive] = useState(0)
+  const [atStart, setAtStart] = useState(true)
+  const [atEnd, setAtEnd] = useState(false)
 
   useEffect(() => {
     const track = trackRef.current
     if (!track) return
-    let raf = 0
-    const onScroll = () => {
-      cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(() => {
-        if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) {
-          setActive(items.length - 1)
-          return
+    const update = () => {
+      const start = track.scrollLeft <= 4
+      const end = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4
+      setAtStart(start)
+      setAtEnd(end)
+      if (end) {
+        setActive(items.length - 1)
+        return
+      }
+      const first = slideRefs.current[0]
+      let closest = 0
+      let closestDist = Infinity
+      slideRefs.current.forEach((slide, i) => {
+        if (!slide || !first) return
+        const dist = Math.abs(slide.offsetLeft - first.offsetLeft - track.scrollLeft)
+        if (dist < closestDist) {
+          closestDist = dist
+          closest = i
         }
-        let closest = 0
-        let closestDist = Infinity
-        slideRefs.current.forEach((slide, i) => {
-          if (!slide) return
-          const dist = Math.abs(slide.offsetLeft - track.offsetLeft - track.scrollLeft)
-          if (dist < closestDist) {
-            closestDist = dist
-            closest = i
-          }
-        })
-        setActive(closest)
       })
+      setActive(closest)
     }
-    track.addEventListener("scroll", onScroll, { passive: true })
+    update()
+    track.addEventListener("scroll", update, { passive: true })
+    window.addEventListener("resize", update)
     return () => {
-      track.removeEventListener("scroll", onScroll)
-      cancelAnimationFrame(raf)
+      track.removeEventListener("scroll", update)
+      window.removeEventListener("resize", update)
     }
   }, [items.length])
 
   function goTo(i: number) {
     const track = trackRef.current
+    const first = slideRefs.current[0]
     const slide = slideRefs.current[Math.max(0, Math.min(items.length - 1, i))]
-    if (!track || !slide) return
-    track.scrollTo({ left: slide.offsetLeft - track.offsetLeft, behavior: "smooth" })
+    if (!track || !first || !slide) return
+    track.scrollTo({ left: slide.offsetLeft - first.offsetLeft, behavior: "smooth" })
+  }
+
+  // Arrows move one slide from where the track actually is, so they still
+  // work when several slides are visible and the last ones can't snap to start.
+  function step(direction: 1 | -1) {
+    const track = trackRef.current
+    const [a, b] = slideRefs.current
+    if (!track || !a) return
+    const width = b ? b.offsetLeft - a.offsetLeft : a.offsetWidth
+    const max = track.scrollWidth - track.clientWidth
+    const current = Math.round(track.scrollLeft / width)
+    const target = Math.max(0, Math.min(max, (current + direction) * width))
+    track.scrollTo({ left: target, behavior: "smooth" })
   }
 
   const arrowClass =
@@ -98,8 +117,8 @@ function BrowserSlider({ items, domain }: { items: GalleryItem[]; domain?: strin
         <div className="mt-6 flex items-center justify-center gap-5">
           <button
             type="button"
-            onClick={() => goTo(active - 1)}
-            disabled={active === 0}
+            onClick={() => step(-1)}
+            disabled={atStart}
             aria-label="Forrige skjermbilde"
             className={arrowClass}
           >
@@ -121,8 +140,8 @@ function BrowserSlider({ items, domain }: { items: GalleryItem[]; domain?: strin
           </div>
           <button
             type="button"
-            onClick={() => goTo(active + 1)}
-            disabled={active === items.length - 1}
+            onClick={() => step(1)}
+            disabled={atEnd}
             aria-label="Neste skjermbilde"
             className={arrowClass}
           >

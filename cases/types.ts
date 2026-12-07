@@ -15,6 +15,9 @@ export type CaseStudy = {
   metaDescription?: string
   /** Live site URL */
   url?: string
+  /** Hide the "Besøk nettsiden" link while keeping url for the domain
+   *  shown in browser-window screenshots and the reference card */
+  hideSiteLink?: boolean
   /** Service chips shown in the case hero */
   services?: string[]
   /** Hero image for the case page */

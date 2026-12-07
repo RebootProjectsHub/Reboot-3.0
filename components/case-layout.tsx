@@ -58,7 +58,7 @@ export function CaseLayout({ caseStudy }: { caseStudy: CaseStudy }) {
           </ul>
         )}
 
-        {caseStudy.url && (
+        {caseStudy.url && !caseStudy.hideSiteLink && (
           <p className="mt-6">
             <a
               href={caseStudy.url}
