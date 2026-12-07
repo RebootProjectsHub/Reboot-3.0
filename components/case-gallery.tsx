@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 import type { CaseStudy } from "@/cases/types"
 
 type GalleryItem = NonNullable<CaseStudy["gallery"]>[number]
@@ -26,18 +27,126 @@ function BrowserShot({ shot, domain }: { shot: GalleryItem; domain?: string }) {
   )
 }
 
-/** Desktop screenshots in browser windows on a tinted stage, so cream
- *  screenshots don't run into the page background or into each other. */
-function BrowserStage({ items, domain }: { items: GalleryItem[]; domain?: string }) {
+/** Screenshots that slide horizontally under the main browser shot, with
+ *  arrows and the same progress-bar indicators as the portrait slider. */
+function BrowserSlider({ items, domain }: { items: GalleryItem[]; domain?: string }) {
+  const trackRef = useRef<HTMLDivElement>(null)
+  const slideRefs = useRef<(HTMLDivElement | null)[]>([])
+  const [active, setActive] = useState(0)
+
+  useEffect(() => {
+    const track = trackRef.current
+    if (!track) return
+    let raf = 0
+    const onScroll = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) {
+          setActive(items.length - 1)
+          return
+        }
+        let closest = 0
+        let closestDist = Infinity
+        slideRefs.current.forEach((slide, i) => {
+          if (!slide) return
+          const dist = Math.abs(slide.offsetLeft - track.offsetLeft - track.scrollLeft)
+          if (dist < closestDist) {
+            closestDist = dist
+            closest = i
+          }
+        })
+        setActive(closest)
+      })
+    }
+    track.addEventListener("scroll", onScroll, { passive: true })
+    return () => {
+      track.removeEventListener("scroll", onScroll)
+      cancelAnimationFrame(raf)
+    }
+  }, [items.length])
+
+  function goTo(i: number) {
+    const track = trackRef.current
+    const slide = slideRefs.current[Math.max(0, Math.min(items.length - 1, i))]
+    if (!track || !slide) return
+    track.scrollTo({ left: slide.offsetLeft - track.offsetLeft, behavior: "smooth" })
+  }
+
+  const arrowClass =
+    "inline-flex size-10 items-center justify-center rounded-full border border-ink/20 text-ink transition-colors hover:border-brand hover:text-brand disabled:pointer-events-none disabled:opacity-30"
+
   return (
-    <div className="rounded-[26px] bg-[#e3d2bf] p-4 sm:p-8 lg:p-12">
-      <div className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:gap-8">
+    <div>
+      <div
+        ref={trackRef}
+        className="relative flex snap-x snap-mandatory gap-4 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] sm:gap-6 [&::-webkit-scrollbar]:hidden"
+      >
         {items.map((shot, i) => (
-          <div key={shot.src} className={i === 0 ? "sm:col-span-2" : ""}>
+          <div
+            key={shot.src}
+            ref={(el) => {
+              slideRefs.current[i] = el
+            }}
+            className="w-[85%] shrink-0 snap-start sm:w-[calc(50%-12px)]"
+          >
             <BrowserShot shot={shot} domain={domain} />
           </div>
         ))}
       </div>
+
+      {items.length > 1 && (
+        <div className="mt-6 flex items-center justify-center gap-5">
+          <button
+            type="button"
+            onClick={() => goTo(active - 1)}
+            disabled={active === 0}
+            aria-label="Forrige skjermbilde"
+            className={arrowClass}
+          >
+            <ChevronLeft className="size-4" aria-hidden />
+          </button>
+          <div className="flex items-center gap-[3px]">
+            {items.map((shot, i) => (
+              <button
+                key={shot.src}
+                type="button"
+                onClick={() => goTo(i)}
+                aria-label={`Vis skjermbilde ${i + 1}`}
+                aria-current={i === active}
+                className={`h-1.5 rounded-full transition-[width,background-color] duration-300 ease-out ${
+                  i === active ? "w-8 bg-brand" : "w-4 bg-brand/25"
+                }`}
+              />
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => goTo(active + 1)}
+            disabled={active === items.length - 1}
+            aria-label="Neste skjermbilde"
+            className={arrowClass}
+          >
+            <ChevronRight className="size-4" aria-hidden />
+          </button>
+        </div>
+      )}
+    </div>
+  )
+}
+
+/** Desktop screenshots in browser windows on a tinted stage, so cream
+ *  screenshots don't run into the page background or into each other.
+ *  The first one is shown large, the rest in a slider under it. */
+function BrowserStage({ items, domain }: { items: GalleryItem[]; domain?: string }) {
+  const [main, ...rest] = items
+  return (
+    <div className="rounded-[26px] bg-[#e3d2bf] p-4 sm:p-8 lg:p-12">
+      <BrowserShot shot={main} domain={domain} />
+      {rest.length > 0 && (
+        <div className="mt-4 sm:mt-6 lg:mt-8">
+          <BrowserSlider items={rest} domain={domain} />
+        </div>
+      )}
     </div>
   )
 }
@@ -98,15 +207,16 @@ export function CaseGallery({ gallery: allItems, url }: { gallery: GalleryItem[]
 
   return (
     <>
+      {browserItems.length > 0 && (
+        <div className={gallery.length > 0 ? "mb-5 sm:mb-12" : ""}>
+          <BrowserStage items={browserItems} domain={domain} />
+        </div>
+      )}
+
       {/* Mobile: edge-to-edge scroll-snap slider for portrait shots only.
           Videos are shown above it and landscape shots below it, as normal
           full-width media, instead of being squeezed into the slider. */}
       <div className="sm:hidden">
-        {browserItems.length > 0 && (
-          <div className={gallery.length > 0 ? "mb-5" : ""}>
-            <BrowserStage items={browserItems} domain={domain} />
-          </div>
-        )}
         {videoItems.length > 0 && (
           <div className="mb-5 flex flex-col gap-5">
             {videoItems.map((shot) => (
@@ -186,12 +296,7 @@ export function CaseGallery({ gallery: allItems, url }: { gallery: GalleryItem[]
         )}
       </div>
 
-      {/* Desktop/tablet: browser stage first, then the original wrapped layout. */}
-      {browserItems.length > 0 && (
-        <div className={`hidden sm:block ${gallery.length > 0 ? "mb-12" : ""}`}>
-          <BrowserStage items={browserItems} domain={domain} />
-        </div>
-      )}
+      {/* Desktop/tablet: original wrapped layout, after the browser stage. */}
       <div className="hidden items-stretch justify-center gap-x-5 gap-y-12 sm:flex sm:flex-wrap">
         {gallery.map((shot) =>
           shot.video ? (
