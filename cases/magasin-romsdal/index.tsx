@@ -86,7 +86,7 @@ export const caseStudy: CaseStudy = {
 
       <h2>Drift etter lansering</h2>
       <p>
-        Den nye siden ble lansert 30. november 2026, og vi drifter den videre.
+        Vi drifter den nye siden videre.
         Betalinger og abonnement sjekkes daglig, og vi får varsel med en gang
         et abonnement og tilgangen til det ikke stemmer overens.
       </p>

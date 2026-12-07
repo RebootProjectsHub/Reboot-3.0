@@ -25,8 +25,8 @@ export const caseStudy: CaseStudy = {
       <p>
         Mad Goats driver kajakk, packraft, SUP, rafting og badstue i Oslo og på
         Sjoa. Nettsiden har mye innhold som allerede rangerer godt i Google, og
-        de fleste kundene kommer fra mobil. Vi bygget første versjon av
-        nettsiden i 2024. Nå var det tid for et sterkere teknisk fundament, i stedet for å
+        de fleste kundene kommer fra mobil. Vi bygget også første versjon av
+        nettsiden. Nå var det tid for et sterkere teknisk fundament, i stedet for å
         fortsette å optimalisere det gamle oppsettet bit for bit.
       </p>
 
