@@ -8,7 +8,7 @@ export const caseStudy: CaseStudy = {
   tagline: "Design og oppsett av nettside med nettbutikk",
   metaTitle: "Ved På Døra – nettbutikk med Vipps og integrasjoner",
   metaDescription:
-    "Nettbutikk for Ved På Døra med Vipps, Google Shopping, Prisjakt og Mailchimp. Vi har vært partneren deres i mange år med design, drift og utvikling.",
+    "Nettbutikk for Ved På Døra med Vipps, Google Shopping, Prisjakt og Mailchimp. Vi har vært partneren deres siden 2019 med design, drift og utvikling.",
   url: "https://vedpadora.no",
   services: ["WordPress", "WooCommerce", "Webdesign", "Integrasjoner"],
   image: `${IMG}/hero.webp`,
@@ -26,7 +26,7 @@ export const caseStudy: CaseStudy = {
   content: (
     <>
       <p>
-        Vi har samarbeidet med Ved På Døra i mange år og jobber fremdeles tett med
+        Vi startet vårt samarbeid med Ved På Døra i 2019 og jobber fremdeles tett med
         dem som partner. Gjennom vårt arbeid har de nå en 100&nbsp;% responsiv side,
         med analyseverktøy og integrasjoner til essensielle systemer, som Google
         Shopping og Ads, Vipps, Mailchimp og Prisjakt for å maksimere
