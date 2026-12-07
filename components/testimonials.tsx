@@ -30,7 +30,7 @@ const testimonials = [
     quote:
       "Reboot har vore ansvarleg for våre nettsider sidan starten, og det samarbeidet kjem absolutt til å halde fram. Profesjonell gjeng som leverer raskt, samt er ein trygg og hyggeleg samarbeidspartnar.",
     name: "Stig Bruksås",
-    role: "Marom",
+    role: "Magasin Romsdal",
   },
   {
     quote:

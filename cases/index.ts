@@ -1,4 +1,5 @@
 import type { CaseStudy } from "@/cases/types"
+import { caseStudy as magasinRomsdal } from "@/cases/magasin-romsdal"
 import { caseStudy as vedPaDora } from "@/cases/ved-pa-dora"
 import { caseStudy as obos } from "@/cases/obos"
 import { caseStudy as hoeghEvi } from "@/cases/hoegh-evi"
@@ -13,6 +14,7 @@ import { caseStudy as kaffehuset } from "@/cases/kaffehuset"
 
 /** All imported case studies. Add new cases to this list. */
 export const cases: CaseStudy[] = [
+  magasinRomsdal,
   vedPaDora,
   obos,
   hoeghEvi,

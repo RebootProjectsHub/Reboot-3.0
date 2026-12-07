@@ -19,6 +19,12 @@ export const references: Reference[] = [
     fill: true,
   },
   {
+    name: "Magasin Romsdal",
+    caseSlug: "magasin-romsdal",
+    image: "/ny-nettside/magasin-romsdal/hero.webp",
+    fill: true,
+  },
+  {
     name: "Akademikerne Pluss",
     url: "https://akademikernepluss.no/",
     image: "/referanser/akademikerne-pluss.webp",
