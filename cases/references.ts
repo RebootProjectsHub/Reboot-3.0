@@ -19,12 +19,6 @@ export const references: Reference[] = [
     fill: true,
   },
   {
-    name: "Magasin Romsdal",
-    caseSlug: "magasin-romsdal",
-    image: "/ny-nettside/magasin-romsdal/hero.webp",
-    fill: true,
-  },
-  {
     name: "Akademikerne Pluss",
     url: "https://akademikernepluss.no/",
     image: "/referanser/akademikerne-pluss.webp",
@@ -163,6 +157,12 @@ export const references: Reference[] = [
     name: "Kaffehuset",
     caseSlug: "kaffehuset",
     image: "/referanser/kaffehuset-card.webp",
+    fill: true,
+  },
+  {
+    name: "Magasin Romsdal",
+    caseSlug: "magasin-romsdal",
+    image: "/referanser/magasin-romsdal-card.webp",
     fill: true,
   },
   {
