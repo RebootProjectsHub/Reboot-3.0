@@ -5,14 +5,27 @@ import Link from "next/link"
 import { ChevronLeft, ChevronRight, Star } from "lucide-react"
 import { cases } from "@/cases"
 
-const reviews = cases
-  .filter((c) => c.quote)
-  .map((c) => ({
-    slug: c.slug,
-    name: c.name,
-    text: c.quote!.text,
-    author: c.quote!.author,
-  }))
+type Review = { slug?: string; name: string; text: string; author?: string }
+
+const standaloneReviews: Review[] = [
+  {
+    name: "Marom",
+    text: "Høgst anbefalt! Reboot har vore ansvarleg for våre nettsider sidan starten, og det samarbeidet kjem absolutt til å halde fram. Profesjonell gjeng som leverer raskt, samt er ein trygg og hyggeleg samarbeidspartnar. Eg kan anbefale Reboot på det varmaste.",
+    author: "Stig Bruksås, Marom",
+  },
+]
+
+const reviews: Review[] = [
+  ...standaloneReviews,
+  ...cases
+    .filter((c) => c.quote)
+    .map((c) => ({
+      slug: c.slug,
+      name: c.name,
+      text: c.quote!.text,
+      author: c.quote!.author,
+    })),
+]
 
 export function ReferencesTestimonials() {
   const [index, setIndex] = useState(0)
@@ -41,7 +54,7 @@ export function ReferencesTestimonials() {
             </div>
 
             <blockquote
-              key={review.slug}
+              key={review.slug ?? review.name}
               className="mt-7 min-h-[100px] text-balance font-heading text-[clamp(19px,2.6vw,27px)] font-normal leading-[1.4] text-ink-foreground sm:min-h-[80px]"
             >
               «{review.text}»
@@ -49,12 +62,14 @@ export function ReferencesTestimonials() {
 
             <figcaption className="mt-7">
               <p className="font-semibold text-ink-foreground">{review.author}</p>
-              <Link
-                href={`/ny-nettside/${review.slug}`}
-                className="mt-1 inline-block text-sm text-brand underline-offset-4 hover:underline"
-              >
-                Se kundecase: {review.name}
-              </Link>
+              {review.slug && (
+                <Link
+                  href={`/ny-nettside/${review.slug}`}
+                  className="mt-1 inline-block text-sm text-brand underline-offset-4 hover:underline"
+                >
+                  Se kundecase: {review.name}
+                </Link>
+              )}
             </figcaption>
           </figure>
 
@@ -72,7 +87,7 @@ export function ReferencesTestimonials() {
               <div className="flex items-center gap-2">
                 {reviews.map((r, i) => (
                   <button
-                    key={r.slug}
+                    key={r.slug ?? r.name}
                     type="button"
                     onClick={() => setIndex(i)}
                     aria-label={`Vis omtale fra ${r.name}`}
