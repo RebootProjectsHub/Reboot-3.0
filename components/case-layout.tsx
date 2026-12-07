@@ -116,7 +116,7 @@ export function CaseLayout({ caseStudy }: { caseStudy: CaseStudy }) {
       {caseStudy.gallery && caseStudy.gallery.length > 0 && (
         <div className="px-4 pb-12 sm:px-6 sm:pb-16 lg:px-10">
           <div className="mx-auto max-w-[1140px]">
-            <CaseGallery gallery={caseStudy.gallery} />
+            <CaseGallery gallery={caseStudy.gallery} url={caseStudy.url} />
           </div>
         </div>
       )}

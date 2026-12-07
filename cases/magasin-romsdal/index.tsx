@@ -18,11 +18,11 @@ export const caseStudy: CaseStudy = {
     author: "Stig Bruksås, Magasin Romsdal",
   },
   gallery: [
-    { src: `${IMG}/skjerm-1.webp`, alt: "Forsiden til Magasin Romsdal med åpningssaken over hele skjermen" },
-    { src: `${IMG}/skjerm-2.webp`, alt: "Stor sak og karusell med flere saker på forsiden" },
-    { src: `${IMG}/skjerm-3.webp`, alt: "Rutenett med saker på forsiden" },
-    { src: `${IMG}/skjerm-4.webp`, alt: "Liste med flere saker nederst på forsiden" },
-    { src: `${IMG}/skjerm-5.webp`, alt: "Kategorisiden for Rauma" },
+    { src: `${IMG}/skjerm-1.webp`, browser: true, alt: "Forsiden til Magasin Romsdal med åpningssaken over hele skjermen" },
+    { src: `${IMG}/skjerm-2.webp`, browser: true, alt: "Stor sak og karusell med flere saker på forsiden" },
+    { src: `${IMG}/skjerm-3.webp`, browser: true, alt: "Rutenett med saker på forsiden" },
+    { src: `${IMG}/skjerm-4.webp`, browser: true, alt: "Liste med flere saker nederst på forsiden" },
+    { src: `${IMG}/skjerm-5.webp`, browser: true, alt: "Kategorisiden for Rauma" },
     { src: `${IMG}/andalsnes.webp`, alt: "Fjorden og fjellene ved Åndalsnes" },
   ],
   content: (

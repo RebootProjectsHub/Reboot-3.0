@@ -23,8 +23,10 @@ export type CaseStudy = {
   /** Pull quote shown after the body text */
   quote?: { text: string; author?: string }
   /** Screenshot gallery shown after the quote; set video for mp4 items,
-   *  portrait for tall mobile screenshots (rendered side by side) */
-  gallery?: { src: string; alt: string; video?: boolean; portrait?: boolean }[]
+   *  portrait for tall mobile screenshots (rendered side by side), browser
+   *  for desktop screenshots shown in a CSS browser window on a tinted stage
+   *  (first one full width, the rest two per row) */
+  gallery?: { src: string; alt: string; video?: boolean; portrait?: boolean; browser?: boolean }[]
   content: ReactNode
 }
 

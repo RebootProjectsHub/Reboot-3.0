@@ -5,7 +5,47 @@ import type { CaseStudy } from "@/cases/types"
 
 type GalleryItem = NonNullable<CaseStudy["gallery"]>[number]
 
-export function CaseGallery({ gallery }: { gallery: GalleryItem[] }) {
+function BrowserShot({ shot, domain }: { shot: GalleryItem; domain?: string }) {
+  return (
+    <div className="overflow-hidden rounded-[12px] bg-ink">
+      <div className="flex h-7 items-center gap-2.5 px-3">
+        <span aria-hidden className="flex shrink-0 gap-[5px]">
+          <span className="size-[7px] rounded-full bg-ink-foreground/35" />
+          <span className="size-[7px] rounded-full bg-ink-foreground/35" />
+          <span className="size-[7px] rounded-full bg-ink-foreground/35" />
+        </span>
+        {domain && (
+          <span className="truncate font-mono text-[10px] tracking-[0.06em] text-ink-foreground/85">
+            {domain}
+          </span>
+        )}
+      </div>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={shot.src} alt={shot.alt} loading="lazy" className="block w-full" />
+    </div>
+  )
+}
+
+/** Desktop screenshots in browser windows on a tinted stage, so cream
+ *  screenshots don't run into the page background or into each other. */
+function BrowserStage({ items, domain }: { items: GalleryItem[]; domain?: string }) {
+  return (
+    <div className="rounded-[26px] bg-[#e3d2bf] p-4 sm:p-8 lg:p-12">
+      <div className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:gap-8">
+        {items.map((shot, i) => (
+          <div key={shot.src} className={i === 0 ? "sm:col-span-2" : ""}>
+            <BrowserShot shot={shot} domain={domain} />
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+export function CaseGallery({ gallery: allItems, url }: { gallery: GalleryItem[]; url?: string }) {
+  const domain = url?.replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "")
+  const browserItems = allItems.filter((shot) => shot.browser)
+  const gallery = allItems.filter((shot) => !shot.browser)
   const scrollRef = useRef<HTMLDivElement>(null)
   const itemRefs = useRef<(HTMLDivElement | null)[]>([])
   const [centerIndex, setCenterIndex] = useState(0)
@@ -62,6 +102,11 @@ export function CaseGallery({ gallery }: { gallery: GalleryItem[] }) {
           Videos are shown above it and landscape shots below it, as normal
           full-width media, instead of being squeezed into the slider. */}
       <div className="sm:hidden">
+        {browserItems.length > 0 && (
+          <div className={gallery.length > 0 ? "mb-5" : ""}>
+            <BrowserStage items={browserItems} domain={domain} />
+          </div>
+        )}
         {videoItems.length > 0 && (
           <div className="mb-5 flex flex-col gap-5">
             {videoItems.map((shot) => (
@@ -141,7 +186,12 @@ export function CaseGallery({ gallery }: { gallery: GalleryItem[] }) {
         )}
       </div>
 
-      {/* Desktop/tablet: original wrapped layout, unchanged. */}
+      {/* Desktop/tablet: browser stage first, then the original wrapped layout. */}
+      {browserItems.length > 0 && (
+        <div className={`hidden sm:block ${gallery.length > 0 ? "mb-12" : ""}`}>
+          <BrowserStage items={browserItems} domain={domain} />
+        </div>
+      )}
       <div className="hidden items-stretch justify-center gap-x-5 gap-y-12 sm:flex sm:flex-wrap">
         {gallery.map((shot) =>
           shot.video ? (
