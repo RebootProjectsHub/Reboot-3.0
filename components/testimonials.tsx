@@ -28,9 +28,9 @@ const testimonials = [
   },
   {
     quote:
-      "Reboot gir deg ikke bare arbeid av høy kvalitet, men leverer det også raskt. Personalet er vennlig, tilgjengelig og svært kompetent.",
-    name: "Tony Madsen",
-    role: "OgSmil AS",
+      "Reboot har vore ansvarleg for våre nettsider sidan starten, og det samarbeidet kjem absolutt til å halde fram. Profesjonell gjeng som leverer raskt, samt er ein trygg og hyggeleg samarbeidspartnar.",
+    name: "Stig Bruksås",
+    role: "Marom",
   },
   {
     quote:
