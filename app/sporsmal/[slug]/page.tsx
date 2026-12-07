@@ -47,12 +47,34 @@ export default async function QaPageRoute({
     })),
   }
 
+  const url = `https://reboot.no/sporsmal/${page.slug}/`
+  const articleSchema = page.dateModified && {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: page.title,
+    description: page.description,
+    url,
+    mainEntityOfPage: url,
+    image: `https://reboot.no/sporsmal/og/${page.slug}.jpg`,
+    inLanguage: "nb-NO",
+    ...(page.datePublished && { datePublished: page.datePublished }),
+    dateModified: page.dateModified,
+    author: { "@type": "Organization", name: "Reboot", url: "https://reboot.no/" },
+    publisher: { "@type": "Organization", name: "Reboot", url: "https://reboot.no/" },
+  }
+
   return (
     <main className="min-h-screen bg-background text-foreground">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
+      {articleSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+        />
+      )}
       <SiteHeader />
       <Breadcrumbs items={[{ label: "Spørsmål og svar", href: "/sporsmal" }, { label: page.title }]} />
       <QaLayout page={page} />

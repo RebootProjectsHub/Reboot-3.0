@@ -99,8 +99,8 @@ export function MailDeliveryFlow() {
                 {step}
               </div>
               {i === 2 && (
-                <ul className="mt-3 flex justify-center gap-1.5">
-                  {["SMTP", "SPF", "DKIM"].map((tag) => (
+                <ul className="mt-3 flex flex-wrap justify-center gap-1.5">
+                  {["SMTP", "SPF", "DKIM", "DMARC"].map((tag) => (
                     <li
                       key={tag}
                       className="rounded-full bg-brand px-2.5 py-1 font-mono text-[11px] font-bold tracking-[0.08em] text-white"
@@ -165,7 +165,7 @@ export function ProjectTimeline() {
 export const qaVisuals: Record<string, { beforeHeading: string; Visual: () => React.JSX.Element }> = {
   "sammenligne-tilbud-nettside": { beforeHeading: "Et enkelt regnestykke", Visual: OfferChecklist },
   "kontaktskjema-epost-i-soppelpost": {
-    beforeHeading: "Tre symptomer på at dette er problemet",
+    beforeHeading: "Tre tegn på at kontaktskjemaet ikke leverer e-post",
     Visual: MailDeliveryFlow,
   },
   "hvor-lang-tid-tar-det-a-lage-nettside": {

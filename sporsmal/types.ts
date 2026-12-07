@@ -10,6 +10,10 @@ export type QaPageContent = {
   contentHtml: string
   /** The "Vanlige spørsmål" H3s and the paragraph under each, for FAQPage JSON-LD. */
   faq: { question: string; answer: string }[]
+  /** ISO dates (YYYY-MM-DD). When dateModified is set, the page shows "Oppdatert"
+   *  under the H1 and gets Article JSON-LD with these dates. */
+  datePublished?: string
+  dateModified?: string
 }
 
 export type QaImage = {

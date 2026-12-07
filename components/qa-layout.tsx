@@ -5,7 +5,18 @@ import { articleProseClass } from "@/components/post-layout"
 import { qaVisuals } from "@/components/qa-visuals"
 import type { QaPage } from "@/sporsmal/types"
 
-/** Same article shell as PostLayout, minus the date, plus an Unsplash credit. */
+const months = [
+  "januar", "februar", "mars", "april", "mai", "juni",
+  "juli", "august", "september", "oktober", "november", "desember",
+]
+
+/** "2026-12-07" → "7. desember 2026", without relying on the build machine's locale. */
+function formatNorwegianDate(iso: string) {
+  const [y, m, d] = iso.split("-").map(Number)
+  return `${d}. ${months[m - 1]} ${y}`
+}
+
+/** Same article shell as PostLayout, plus an optional "Oppdatert" date and an Unsplash credit. */
 export function QaLayout({ page }: { page: QaPage }) {
   const visual = qaVisuals[page.slug]
   let before = page.contentHtml
@@ -40,6 +51,13 @@ export function QaLayout({ page }: { page: QaPage }) {
         <h1 className="mt-[18px] text-balance font-heading text-[clamp(34px,4.5vw,54px)] font-normal leading-[1.08] tracking-[-0.02em] text-foreground">
           {page.title}
         </h1>
+
+        {page.dateModified && (
+          <p className="mt-5 font-mono text-xs uppercase tracking-[0.12em] text-foreground/60">
+            Oppdatert{" "}
+            <time dateTime={page.dateModified}>{formatNorwegianDate(page.dateModified)}</time>
+          </p>
+        )}
       </header>
 
       <figure className="px-4 sm:px-6 lg:px-10">
