@@ -8,6 +8,7 @@ const columns = [
       { label: "AI-rådgivning", href: "/tjenester/ai-radgivning" },
       { label: "SEO & GEO", href: "/tjenester/seo-og-ai-svar" },
       { label: "Hosting & support", href: "/tjenester#vedlikehold-og-support" },
+      { label: "Startpakke", href: "/startpakke" },
     ],
   },
   {

@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { references } from "@/cases/references"
 import { getCase } from "@/cases"
 import { ScrollVideo } from "@/components/scroll-video"
+import type { Reference } from "@/cases/types"
 
 /** "https://www.example.no/path" -> "example.no". Keeps æøå as written,
  *  which `new URL().hostname` would turn into punycode. */
@@ -82,17 +83,20 @@ function CardFooter({
   name,
   external,
   label,
+  headingLevel = "h2",
 }: {
   name: string
   external: boolean
   label: string
+  headingLevel?: "h2" | "h3"
 }) {
+  const Heading = headingLevel
   return (
     <div className="flex flex-1 items-center justify-between gap-4 p-6">
       <div>
-        <h2 className="font-heading text-xl font-normal leading-snug text-foreground">
+        <Heading className="font-heading text-xl font-normal leading-snug text-foreground">
           {name}
-        </h2>
+        </Heading>
         <p
           className={`mt-1 font-mono text-[11px] uppercase tracking-[0.1em] ${external ? "text-foreground/50" : "text-brand"}`}
         >
@@ -116,6 +120,56 @@ function CardFooter({
 const cardClass =
   "group flex flex-col overflow-hidden rounded-[var(--radius)] border border-border bg-card transition-colors hover:border-brand"
 
+/**
+ * One /referanser card: entries with a case page link to it, the rest link
+ * out to the client's site. Also used on landing pages (e.g. /startpakke),
+ * where the card sits under a section h2 and takes headingLevel "h3".
+ */
+export function ReferenceCard({
+  reference: ref,
+  headingLevel = "h2",
+}: {
+  reference: Reference
+  headingLevel?: "h2" | "h3"
+}) {
+  if (ref.caseSlug) {
+    return (
+      <Link href={`/ny-nettside/${ref.caseSlug}`} className={cardClass}>
+        <CardMedia
+          image={ref.image}
+          video={ref.video}
+          poster={ref.poster}
+          name={ref.name}
+          domain={ref.urlLabel ?? displayDomain(getCase(ref.caseSlug)?.url)}
+          fill={ref.fill}
+        />
+        <CardFooter
+          name={ref.name}
+          external={false}
+          label="Se kundecase"
+          headingLevel={headingLevel}
+        />
+      </Link>
+    )
+  }
+
+  const domain =
+    ref.urlLabel ?? (ref.url ? new URL(ref.url).hostname.replace(/^www\./, "") : "")
+  return (
+    <a href={ref.url} target="_blank" rel="noopener noreferrer" className={cardClass}>
+      <CardMedia
+        image={ref.image}
+        video={ref.video}
+        poster={ref.poster}
+        name={ref.name}
+        domain={domain}
+        fill={ref.fill}
+      />
+      <CardFooter name={ref.name} external label={domain} headingLevel={headingLevel} />
+    </a>
+  )
+}
+
 export function ReferencesGrid() {
   const withCase = references.filter((ref) => ref.caseSlug)
 
@@ -127,17 +181,7 @@ export function ReferencesGrid() {
         </p>
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {withCase.map((ref) => (
-            <Link key={ref.name} href={`/ny-nettside/${ref.caseSlug}`} className={cardClass}>
-              <CardMedia
-                image={ref.image}
-                video={ref.video}
-                poster={ref.poster}
-                name={ref.name}
-                domain={ref.urlLabel ?? displayDomain(getCase(ref.caseSlug!)?.url)}
-                fill={ref.fill}
-              />
-              <CardFooter name={ref.name} external={false} label="Se kundecase" />
-            </Link>
+            <ReferenceCard key={ref.name} reference={ref} />
           ))}
         </div>
       </div>
@@ -155,30 +199,9 @@ export function ReferencesMoreProjects() {
           Flere prosjekter
         </p>
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {externalOnly.map((ref) => {
-            const domain =
-              ref.urlLabel ??
-              (ref.url ? new URL(ref.url).hostname.replace(/^www\./, "") : "")
-            return (
-              <a
-                key={ref.name}
-                href={ref.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cardClass}
-              >
-                <CardMedia
-                  image={ref.image}
-                  video={ref.video}
-                  poster={ref.poster}
-                  name={ref.name}
-                  domain={domain}
-                  fill={ref.fill}
-                />
-                <CardFooter name={ref.name} external label={domain} />
-              </a>
-            )
-          })}
+          {externalOnly.map((ref) => (
+            <ReferenceCard key={ref.name} reference={ref} />
+          ))}
         </div>
       </div>
     </section>
