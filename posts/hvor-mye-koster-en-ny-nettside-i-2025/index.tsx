@@ -33,7 +33,7 @@ export const post: Post = {
 <h2>Priser for utvikling av ny nettside</h2>
 <p>Når det kommer til prising av en ny nettside, finnes det flere ulike modeller som kan tilpasses prosjektets art og partene som er involvert. Hver modell tilbyr sine egne fordeler, avhengig av hva prosjektet krever.</p>
 <p>For små bedrifter eller enkeltpersoner kan bruk av en nettstedbygger være et kostnadseffektivt alternativ sammenlignet med å ansette en profesjonell designer eller et byrå. Men når behovene blir mer komplekse, blir det nødvendig å vurdere andre prismodeller.</p>
-<p>Reboot tilbyr faste <a href="/nettside-priser">priser for ny nettside</a> til 39 900 kroner og redesign av nettside til 29 900 kroner.</p>
+<p>Reboot tilbyr faste <a href="/nettside-priser">priser for ny nettside</a> fra 29&nbsp;900&nbsp;kr.</p>
 <figure><img src="/posts/hvor-mye-koster-en-ny-nettside-i-2025/3.webp" alt="Hvor mye koster en ny nettside i 2025" loading="lazy" /></figure>
 <h3>Prosjektbasert prising</h3>
 <p>I denne modellen avtaler kunden og leverandøren en fast pris før arbeidet begynner. Kostnaden bestemmes ut fra kundens behov og prosjektets spesifikasjoner. Denne metoden gir forutsigbarhet for begge parter, ettersom kunden vet nøyaktig hva de betaler for, inkludert kostnadene knyttet til utviklingen av nettsiden.</p>

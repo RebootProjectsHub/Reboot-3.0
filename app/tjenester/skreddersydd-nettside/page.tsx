@@ -30,7 +30,7 @@ const faqItems = [
       </p>
     ),
     plainAnswer:
-      "Det avhenger av omfang, antall sider og funksjonaliteten dere trenger. Vi jobber alltid med fastpris, så du vet nøyaktig hva det koster før vi starter. De skreddersydde nettsidene våre har en fastpris fra 29 900. Ta kontakt for et konkret tilbud. Er dere en nyetablert bedrift som trenger en mindre side, se startpakken.",
+      "Det avhenger av omfang, antall sider og funksjonaliteten dere trenger. Vi jobber alltid med fastpris, så du vet nøyaktig hva det koster før vi starter. De skreddersydde nettsidene våre har en fastpris fra 29 900. Ta kontakt for et konkret tilbud, eller se prisene våre for en pekepinn. Er dere en nyetablert bedrift som trenger en mindre side, se startpakken.",
   },
   {
     question: "Hvor lang tid tar det å lage en nettside?",
