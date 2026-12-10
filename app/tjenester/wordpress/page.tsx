@@ -81,7 +81,7 @@ const faqItems = [
       </p>
     ),
     plainAnswer:
-      "En ny nettside hos oss starter på 29 900,-, og vi jobber alltid med fastpris slik at du vet nøyaktig hva det koster før vi starter. Ta kontakt for et konkret tilbud.",
+      "En ny nettside hos oss starter på 29 900,-, og vi jobber alltid med fastpris slik at du vet nøyaktig hva det koster før vi starter. Se prisene våre eller ta kontakt for et konkret tilbud.",
   },
   {
     question: "Kan dere ta over en WordPress-side noen andre har laget?",
@@ -93,7 +93,7 @@ const faqItems = [
       </p>
     ),
     plainAnswer:
-      "Ja. Vi tar jevnlig over drift og videreutvikling av WordPress-sider bygget av andre. Vi starter med en gjennomgang av teknisk tilstand, sikkerhet og ytelse, og gir deg en tydelig anbefaling om veien videre.",
+      "Ja. Vi tar jevnlig over drift og videreutvikling av WordPress-sider bygget av andre. Vi starter med en gjennomgang av teknisk tilstand, sikkerhet og ytelse og gir deg en tydelig anbefaling om veien videre.",
   },
   {
     question: "Kan jeg oppdatere innholdet selv?",
@@ -105,7 +105,7 @@ const faqItems = [
       </p>
     ),
     plainAnswer:
-      "Ja, det er noe av det beste med WordPress. Du får redigeringstilgang og opplæring, slik at dere selv kan endre tekster, bilder og sider, helt uten å behøve noen teknisk forkunnskap.",
+      "Ja, det er noe av det beste med WordPress. Du får redigeringstilgang og opplæring, slik at dere selv kan endre tekster, bilder og sider – uten å kunne kode.",
   },
   {
     question: "Hva skjer etter lansering?",
@@ -121,7 +121,7 @@ const faqItems = [
       </p>
     ),
     plainAnswer:
-      "De fleste kundene våre fortsetter med en støtteavtale fra 990,- per måned. Da holder vi WordPress, temaer og plugins oppdatert, tar daglig backup og overvåker siden døgnet rundt.",
+      "De fleste kundene våre fortsetter med en support- og vedlikeholdsavtale fra 990,- per måned. Da holder vi WordPress, temaer og plugins oppdatert, tar daglig backup og overvåker siden døgnet rundt. Les mer om hva som inngår i en driftsavtale.",
   },
   {
     question: "WordPress eller Shopify – hva bør jeg velge?",
@@ -139,7 +139,7 @@ const faqItems = [
       </p>
     ),
     plainAnswer:
-      "For nettbutikker er Shopify en stabil alt-i-ett-løsning, mens WordPress med WooCommerce gir mer fleksibilitet og full kontroll. Vi jobber med begge og hjelper deg å velge riktig.",
+      "For nettbutikker er Shopify en stabil alt-i-ett-løsning, mens WordPress med WooCommerce gir mer fleksibilitet og full kontroll. Vi jobber med begge og hjelper deg å velge riktig. Les sammenligningen vår eller se hvordan vi jobber som Shopify-byrå.",
   },
 ]
 

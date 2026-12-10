@@ -54,7 +54,7 @@ const faqItems = [
       </p>
     ),
     plainAnswer:
-      "Det avhenger av design, antall produkter og hvilke integrasjoner dere trenger. Vi jobber alltid med fastpris, så du vet nøyaktig hva det koster før vi starter. Ta kontakt for et konkret tilbud.",
+      "Det avhenger av design, antall produkter og hvilke integrasjoner dere trenger. Vi jobber alltid med fastpris, så du vet nøyaktig hva det koster før vi starter. Ta kontakt for et konkret tilbud, eller se prisene våre for en pekepinn.",
   },
   {
     question: "Kan dere sette opp Vipps og BankID i Shopify?",
@@ -66,7 +66,7 @@ const faqItems = [
       </p>
     ),
     plainAnswer:
-      "Ja. Vi har satt opp både Vipps-betaling og BankID-innlogging i Shopify for norske nettbutikker, blant annet for Ditt Apotek.",
+      "Ja. Vi har satt opp både Vipps-betaling og BankID-innlogging i Shopify for norske nettbutikker – blant annet for Ditt Apotek.",
   },
   {
     question: "Kan dere flytte en eksisterende nettbutikk til Shopify?",
@@ -111,7 +111,7 @@ const faqItems = [
       </p>
     ),
     plainAnswer:
-      "Shopify passer best når dere vil ha en stabil alt-i-ett-løsning med lite teknisk vedlikehold, mens WooCommerce gir mer fleksibilitet hvis dere allerede bruker WordPress. Vi jobber med begge og hjelper dere å velge riktig.",
+      "Shopify passer best når dere vil ha en stabil alt-i-ett-løsning med lite teknisk vedlikehold, mens WooCommerce gir mer fleksibilitet hvis dere allerede bruker WordPress. Vi jobber med begge og hjelper dere å velge riktig. Les gjerne sammenligningen vår av Shopify og WooCommerce.",
   },
 ]
 

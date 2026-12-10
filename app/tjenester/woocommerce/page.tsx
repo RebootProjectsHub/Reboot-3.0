@@ -65,7 +65,7 @@ const faqItems = [
       </p>
     ),
     plainAnswer:
-      "Det avhenger av design, antall produkter og hvilke integrasjoner dere trenger. Vi jobber alltid med fastpris, så du vet nøyaktig hva det koster før vi starter. Ta kontakt for et konkret tilbud.",
+      "Det avhenger av design, antall produkter og hvilke integrasjoner dere trenger. Vi jobber alltid med fastpris, så du vet nøyaktig hva det koster før vi starter. Se prisene våre eller ta kontakt for et konkret tilbud.",
   },
   {
     question: "Trenger jeg WordPress for å bruke WooCommerce?",
@@ -78,7 +78,7 @@ const faqItems = [
       </p>
     ),
     plainAnswer:
-      "Ja, WooCommerce er en utvidelse av WordPress. Det er en fordel: du får nettbutikk og nettside i samme system, med full kontroll over design og innhold.",
+      "Ja, WooCommerce er en utvidelse av WordPress. Det er en fordel: du får nettbutikk og nettside i samme system, med full kontroll over design og innhold. Les mer om hvordan vi jobber som WordPress-byrå.",
   },
   {
     question: "Fungerer Vipps med WooCommerce?",
@@ -94,7 +94,7 @@ const faqItems = [
       </p>
     ),
     plainAnswer:
-      "Ja, WooCommerce har en egen Vipps-integrasjon, og vi har satt den opp for en rekke norske nettbutikker. Du kan også kombinere Vipps med kortbetaling i samme kasse.",
+      "Ja, WooCommerce har en egen Vipps-integrasjon, og vi har satt den opp for en rekke norske nettbutikker. Du kan også kombinere Vipps med kortbetaling i samme kasse. Les mer i artikkelen vår om Vipps-betaling på nettsiden.",
   },
   {
     question: "Kan WooCommerce håndtere medlemskap, abonnement og booking?",
@@ -109,7 +109,7 @@ const faqItems = [
       </p>
     ),
     plainAnswer:
-      "Ja. Med utvidelser som Memberships, Subscriptions og Bookings dekker WooCommerce langt mer enn klassisk netthandel – vi har bygget medlemsløsninger og bookingportaler på akkurat dette.",
+      "Ja. Med utvidelser som Memberships, Subscriptions og Bookings dekker WooCommerce langt mer enn klassisk netthandel – vi har bygget medlemsløsninger for Runner's World og en bookingportal for OBOS på akkurat dette.",
   },
   {
     question: "WooCommerce eller Shopify – hva bør jeg velge?",
@@ -126,7 +126,7 @@ const faqItems = [
       </p>
     ),
     plainAnswer:
-      "WooCommerce gir mest fleksibilitet og full kontroll, særlig hvis dere allerede bruker WordPress. Shopify er en enklere alt-i-ett-løsning med mindre teknisk vedlikehold. Vi jobber med begge og hjelper dere å velge.",
+      "WooCommerce gir mest fleksibilitet og full kontroll, særlig hvis dere allerede bruker WordPress. Shopify er en enklere alt-i-ett-løsning med mindre teknisk vedlikehold. Vi jobber med begge – les sammenligningen vår eller se hvordan vi jobber som Shopify-byrå.",
   },
 ]
 

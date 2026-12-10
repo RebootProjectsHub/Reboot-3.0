@@ -7,7 +7,7 @@ export const post: Post = {
   category: "Nettside priser",
   date: "21. november 2023",
   dateISO: "2023-11-21",
-  excerpt: "Hva får du egentlig for pengene når du kjøper nettside? Vi ser på sammenhengen mellom pris, kvalitet og verdiskaping – og hva du får hos oss.",
+  excerpt: "Hva får du egentlig for pengene når du kjøper nettside? Vi ser på sammenhengen mellom pris, kvalitet og verdiskaping, og hva du får hos oss.",
   image: "/posts/hvordan-priser-pa-nettsider-reflekterer-kvalitet-og-verdiskaping/featured.webp",
   imageAlt: "Nettside priser: Kvalitet og verdiskaping til riktige pris",
   contentHtml: `<p>Når man skal investere i en ny nettside, er det viktig å vite hva man får for pengene. Hos oss, får du ikke bare en nettside; du får en løsning som gjenspeiler din bedrifts identitet, er brukervennlig og ser moderne ut. Alt til faste, lave nettside-priser.</p>
