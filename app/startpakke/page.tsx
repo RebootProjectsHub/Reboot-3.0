@@ -338,10 +338,11 @@ export default function StartpakkePage() {
             ✦︎
           </span>
           <h2 className="mx-auto max-w-[620px] text-balance font-heading text-[clamp(30px,3.8vw,46px)] font-normal leading-[1.08] tracking-[-0.02em] text-foreground">
-            Klar for å komme på nett?
+            Klar for å komme i gang?
           </h2>
           <p className="mx-auto mt-4 max-w-[480px] text-pretty text-lg leading-relaxed text-foreground/70">
-            Ta kontakt, så avtaler vi en introduksjonsprat.
+            Helt uforpliktende, selvfølgelig. Ta en kaffe hos oss i Nydalen eller en prat online,
+            helt opp til dere.
           </p>
           <div data-nosnippet className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
             <a href="/kontakt" className={ctaButton}>
