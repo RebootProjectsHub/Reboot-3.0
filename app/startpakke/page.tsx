@@ -1,4 +1,3 @@
-import Image from "next/image"
 import { ArrowUpRight } from "lucide-react"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
@@ -43,9 +42,9 @@ const included: { text: string; side: "left" | "right"; top: number; x: number; 
 ]
 
 const steps = [
-  "Vi tar en prat på 20 minutter om bedriften og hva siden skal gjøre for dere.",
-  "Vi bygger siden og sender dere en forhåndsvisning. Dere får én runde med endringer.",
-  "Siden lanseres innen to uker etter praten.",
+  "Vi tar en introduksjonsprat om bedriften og hva siden skal gjøre for dere.",
+  "Vi bygger siden og sender dere en forhåndsvisning, så justerer vi etter tilbakemeldingene deres.",
+  "Siden lanseres innen to uker etter oppstartspraten.",
 ]
 
 const faqItems = [
@@ -100,14 +99,6 @@ const examples = [
   references.find((r) => r.name === "Vitalis Apotek"),
 ].filter((r) => r !== undefined)
 
-const team = [
-  { name: "Henrik", photo: "/henrik-dev3.jpg" },
-  { name: "Maria", photo: "/Maria-2.webp" },
-  { name: "Evgeniia", photo: "/Evgeniia-dev1.webp" },
-]
-
-const h2 =
-  "text-balance font-heading text-4xl font-normal leading-[1.05] tracking-[-0.02em] text-foreground md:text-[52px]"
 const ctaButton =
   "inline-flex items-center rounded-full bg-brand px-[30px] py-4 text-base font-light text-white transition-colors duration-200 hover:bg-[#F04A3A]"
 
@@ -308,7 +299,9 @@ export default function StartpakkePage() {
       {/* Eksempler */}
       <section className="px-4 pb-14 pt-14 sm:px-6 lg:px-10 lg:pb-20 lg:pt-20">
         <div className="mx-auto max-w-[1280px]">
-          <h2 className={h2}>Eksempler på sider vi har laget</h2>
+          <h2 className="text-balance font-heading text-[clamp(26px,3vw,38px)] font-normal leading-[1.15] tracking-[-0.02em] text-foreground">
+            Eksempler på sider vi har laget
+          </h2>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {examples.map((ref) => (
               <ReferenceCard key={ref.name} reference={ref} headingLevel="h3" />
@@ -344,24 +337,11 @@ export default function StartpakkePage() {
           >
             ✦︎
           </span>
-          {/* The people the visitor will actually talk to, as on /gratis-analyse */}
-          <div className="flex justify-center">
-            {team.map((m, i) => (
-              <Image
-                key={m.name}
-                src={m.photo}
-                alt={m.name}
-                width={56}
-                height={56}
-                className={`size-14 rounded-full border-[3px] border-[#fcf2ec] object-cover ${i > 0 ? "-ml-3" : ""}`}
-              />
-            ))}
-          </div>
-          <h2 className="mx-auto mt-6 max-w-[620px] text-balance font-heading text-[clamp(30px,3.8vw,46px)] font-normal leading-[1.08] tracking-[-0.02em] text-foreground">
-            Skal vi ta en prat?
+          <h2 className="mx-auto max-w-[620px] text-balance font-heading text-[clamp(30px,3.8vw,46px)] font-normal leading-[1.08] tracking-[-0.02em] text-foreground">
+            Klar for å komme på nett?
           </h2>
           <p className="mx-auto mt-4 max-w-[480px] text-pretty text-lg leading-relaxed text-foreground/70">
-            Fortell oss kort om bedriften, så finner vi et tidspunkt for en prat på 20 minutter.
+            Ta kontakt, så avtaler vi en introduksjonsprat.
           </p>
           <div data-nosnippet className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
             <a href="/kontakt" className={ctaButton}>
