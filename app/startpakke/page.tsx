@@ -1,3 +1,5 @@
+import Image from "next/image"
+import { ArrowUpRight } from "lucide-react"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { FaqList } from "@/components/faq-list"
@@ -98,6 +100,12 @@ const examples = [
   references.find((r) => r.name === "Vitalis Apotek"),
 ].filter((r) => r !== undefined)
 
+const team = [
+  { name: "Henrik", photo: "/henrik-dev3.jpg" },
+  { name: "Maria", photo: "/Maria-2.webp" },
+  { name: "Evgeniia", photo: "/Evgeniia-dev1.webp" },
+]
+
 const h2 =
   "text-balance font-heading text-4xl font-normal leading-[1.05] tracking-[-0.02em] text-foreground md:text-[52px]"
 const ctaButton =
@@ -193,31 +201,46 @@ export default function StartpakkePage() {
       />
       <SiteHeader />
 
-      {/* Hero */}
-      <section className="px-4 pb-12 pt-12 sm:px-6 lg:px-10 lg:pt-14">
-        <div className="mx-auto flex max-w-[1280px] flex-wrap items-end gap-x-16 gap-y-8">
-          <h1 className="min-w-0 flex-[999_1_560px] text-balance font-heading text-[clamp(40px,5.4vw,76px)] font-normal leading-none tracking-[-0.02em] text-foreground">
-            Nettside for nyetablerte bedrifter:{" "}
-            <span className="text-brand">990 kr per måned</span>
-          </h1>
-          <div className="flex max-w-[420px] flex-[1_1_340px] flex-col items-start gap-7 pb-2">
-            <p className="text-pretty text-[19px] leading-[1.55] text-foreground/75">
-              Ingen oppstartskostnad. Vi bygger siden, skriver tekstene og tar oss av driften.
-              Klar på to uker.
-            </p>
-            <a href="/kontakt" className={ctaButton}>
-              Book en uforpliktende prat
-            </a>
-          </div>
+      {/* Hero: same centred pattern as the /tjenester pages */}
+      <section className="relative mx-auto max-w-[820px] px-6 pb-14 pt-16 text-center sm:pb-16 sm:pt-24">
+        <span
+          aria-hidden
+          className="absolute left-[6%] top-10 hidden text-[26px] leading-none text-brand/45 md:block"
+        >
+          ✳︎
+        </span>
+        <span
+          aria-hidden
+          className="absolute right-[6%] top-14 hidden text-[20px] leading-none text-foreground/35 md:block"
+        >
+          ✦︎
+        </span>
+
+        <h1 className="mb-[22px] text-balance font-heading text-[clamp(38px,5vw,60px)] font-normal leading-[1.05] tracking-[-0.02em] text-foreground">
+          Nettside for nyetablerte bedrifter: 990 kr per måned
+        </h1>
+
+        <p className="mx-auto max-w-[600px] text-pretty text-[19px] leading-[1.6] text-foreground/70">
+          Ingen oppstartskostnad. Vi bygger siden, skriver tekstene og tar oss av driften. Klar
+          på to uker.
+        </p>
+
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+          <a href="/kontakt" className={ctaButton}>
+            Book en uforpliktende prat
+          </a>
         </div>
       </section>
 
-      {/* Dette får dere: the site itself, annotated */}
-      <section className="px-4 sm:px-6 lg:px-10">
-        <div className="mx-auto max-w-[1280px] rounded-[var(--radius)] bg-[#e3d2bf] px-5 pb-12 pt-10 sm:px-10 lg:pb-[72px] lg:pt-16">
-          <h2 className={`${h2} text-center`}>Dette får dere</h2>
+      {/* Dette får dere: the site itself, annotated, in the same card the
+          /tjenester pages use for their editorial intro */}
+      <section className="px-4 pb-14 pt-7 sm:px-6 lg:px-10">
+        <div className="mx-auto max-w-[1280px] rounded-[var(--radius)] bg-card px-5 pb-12 pt-12 sm:px-12 sm:pt-14 lg:px-16 lg:pb-16">
+          <h2 className="text-balance text-center font-heading text-[clamp(26px,3vw,38px)] font-normal leading-[1.15] tracking-[-0.02em] text-foreground">
+            Dette får dere
+          </h2>
 
-          <div className="relative mx-auto mt-10 w-full max-w-[640px] lg:mt-16">
+          <div className="relative mx-auto mt-10 w-full max-w-[640px] lg:mt-14">
             <SiteDrawing />
             <ul className="mt-7 grid gap-3.5 xl:absolute xl:inset-0 xl:mt-0 xl:block">
               {included.map((item) => {
@@ -240,7 +263,7 @@ export default function StartpakkePage() {
                   >
                     {/* Positioning is set via the custom properties above, so
                         the same markup works as a plain list below xl. */}
-                    <span className="size-[11px] shrink-0 rounded-full border-2 border-background bg-brand" />
+                    <span className="size-[11px] shrink-0 rounded-full border-2 border-card bg-brand" />
                     <span aria-hidden className="hidden h-px w-[var(--line)] shrink-0 bg-brand xl:block" />
                     <span
                       className={`xl:w-[220px] ${left ? "xl:mr-3 xl:text-right" : "xl:ml-3"}`}
@@ -255,84 +278,35 @@ export default function StartpakkePage() {
         </div>
       </section>
 
-      {/* Slik fungerer det: two weeks on one line */}
-      <section className="mt-16 rounded-t-[48px] bg-ink px-4 py-16 text-ink-foreground sm:px-6 lg:mt-28 lg:px-10 lg:py-24">
-        <div className="mx-auto max-w-[1280px]">
-          <h2 className={`${h2} text-ink-foreground`}>Slik fungerer det</h2>
+      {/* Slik fungerer det: a contained dark card, three steps */}
+      <section className="px-4 py-6 sm:px-6 lg:px-10">
+        <div className="relative mx-auto max-w-[1280px] overflow-hidden rounded-[var(--radius)] bg-ink px-8 py-12 text-ink-foreground sm:px-12 sm:py-14 lg:px-16 lg:py-16">
+          <span
+            aria-hidden
+            className="absolute right-8 top-8 hidden text-[30px] leading-none text-ink-foreground/20 lg:block"
+          >
+            ✦︎
+          </span>
+          <h2 className="text-balance font-heading text-[clamp(26px,3vw,38px)] font-normal leading-[1.15] tracking-[-0.02em] text-ink-foreground">
+            Slik fungerer det
+          </h2>
 
-          {/* Fourteen days, one tick each; dots at the chat, the preview and launch */}
-          <div aria-hidden className="relative mt-[72px] hidden h-6 lg:block">
-            <div className="absolute inset-x-0 top-[11px] h-px bg-ink-foreground/30" />
-            <div className="absolute inset-x-0 top-1.5 flex justify-between">
-              {Array.from({ length: 15 }, (_, i) => (
-                <span key={i} className="h-[11px] w-px bg-ink-foreground/30" />
-              ))}
-            </div>
-            <span className="absolute left-0 top-[3px] size-[18px] rounded-full bg-brand" />
-            <span className="absolute left-1/2 top-[3px] -ml-[9px] size-[18px] rounded-full bg-brand" />
-            <span className="absolute -top-[3px] right-0 size-[30px] rounded-full border-[6px] border-[#6b2b39] bg-brand" />
-          </div>
-
-          <ol className="mt-10 grid gap-7 lg:mt-8 lg:grid-cols-3 lg:gap-10">
-            {steps.map((step, i) => (
-              <li
-                key={step}
-                className={`max-w-[340px] border-l border-ink-foreground/25 pl-5 text-[22px] leading-[1.35] lg:border-0 lg:pl-0 ${
-                  i === 1 ? "lg:mx-auto lg:text-center" : i === 2 ? "lg:ml-auto lg:text-right" : ""
-                }`}
-              >
-                {step}
+          <ol className="mt-10 grid lg:mt-12 lg:grid-cols-3 lg:gap-10">
+            {steps.map((step) => (
+              <li key={step} className="relative border-t border-ink-foreground/20 py-6 lg:pb-0">
+                <span
+                  aria-hidden
+                  className="absolute -top-1.5 left-0 size-[11px] rounded-full bg-brand"
+                />
+                <p className="text-[19px] leading-[1.5] text-ink-foreground/90">{step}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      {/* Pris og vilkår + Dette er ikke inkludert */}
-      <section className="px-4 pt-16 sm:px-6 lg:px-10 lg:pt-28">
-        <div className="mx-auto max-w-[1280px]">
-          <div className="flex flex-wrap items-start gap-x-20 gap-y-6">
-            <h2 className={`${h2} flex-[1_1_260px] lg:pt-[18px]`}>Pris og vilkår</h2>
-            <div className="min-w-0 flex-[999_1_560px]">
-              <p className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
-                <span className="font-heading text-[clamp(80px,11vw,160px)] leading-[.9] tracking-[-0.045em]">
-                  990 kr
-                </span>
-                <span className="text-[clamp(22px,2.2vw,30px)] text-foreground/75">
-                  per måned eks. mva
-                </span>
-              </p>
-              <div className="mt-9 flex flex-wrap gap-x-10 gap-y-3 border-t border-border pt-6 text-[19px] leading-[1.45]">
-                <p className="flex gap-2.5">
-                  <span aria-hidden className="text-brand">
-                    ✳︎
-                  </span>
-                  Ingen oppstartskostnad
-                </p>
-                <p className="flex gap-2.5">
-                  <span aria-hidden className="text-brand">
-                    ✳︎
-                  </span>
-                  Faktureres årlig på forskudd, 11 880 kr eks. mva per år
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-12 flex flex-wrap items-baseline gap-x-12 gap-y-3 rounded-[var(--radius)] border-[1.5px] border-dashed border-foreground/25 px-6 py-6 sm:px-12 sm:py-9 lg:mt-20">
-            <h2 className="flex-[1_1_260px] font-heading text-[clamp(24px,2.4vw,30px)] font-normal leading-[1.15] tracking-[-0.01em] text-foreground">
-              Dette er ikke inkludert
-            </h2>
-            <p className="min-w-0 flex-[999_1_480px] text-lg leading-[1.6] text-foreground/75">
-              Booking, nettbutikk, integrasjoner og flere enn 5 sider er ikke med i startpakken.
-              Trenger dere dette, gir vi en fast pris før vi starter.
-            </p>
-          </div>
-        </div>
-      </section>
-
       {/* Eksempler */}
-      <section className="px-4 pb-14 pt-16 sm:px-6 lg:px-10 lg:pb-20 lg:pt-28">
+      <section className="px-4 pb-14 pt-14 sm:px-6 lg:px-10 lg:pb-20 lg:pt-20">
         <div className="mx-auto max-w-[1280px]">
           <h2 className={h2}>Eksempler på sider vi har laget</h2>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -370,12 +344,35 @@ export default function StartpakkePage() {
           >
             ✦︎
           </span>
-          <h2 className="mx-auto max-w-[620px] text-balance font-heading text-[clamp(30px,3.8vw,46px)] font-normal leading-[1.08] tracking-[-0.02em] text-foreground">
+          {/* The people the visitor will actually talk to, as on /gratis-analyse */}
+          <div className="flex justify-center">
+            {team.map((m, i) => (
+              <Image
+                key={m.name}
+                src={m.photo}
+                alt={m.name}
+                width={56}
+                height={56}
+                className={`size-14 rounded-full border-[3px] border-[#fcf2ec] object-cover ${i > 0 ? "-ml-3" : ""}`}
+              />
+            ))}
+          </div>
+          <h2 className="mx-auto mt-6 max-w-[620px] text-balance font-heading text-[clamp(30px,3.8vw,46px)] font-normal leading-[1.08] tracking-[-0.02em] text-foreground">
             Skal vi ta en prat?
           </h2>
-          <div className="mt-9">
+          <p className="mx-auto mt-4 max-w-[480px] text-pretty text-lg leading-relaxed text-foreground/70">
+            Fortell oss kort om bedriften, så finner vi et tidspunkt for en prat på 20 minutter.
+          </p>
+          <div data-nosnippet className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
             <a href="/kontakt" className={ctaButton}>
               Book en uforpliktende prat
+            </a>
+            <a
+              href="tel:+4797675848"
+              className="inline-flex items-center gap-2 text-base font-medium text-brand transition-[gap] duration-200 hover:gap-3.5"
+            >
+              97 67 58 48
+              <ArrowUpRight className="size-4" aria-hidden />
             </a>
           </div>
         </div>
