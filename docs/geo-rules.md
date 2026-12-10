@@ -1,6 +1,6 @@
 # GEO rules for reboot.no
 
-These rules apply to every new or changed page meant to get Reboot cited in ChatGPT, Google AI Mode and other AI answers. This includes /sporsmal/, /tjenester/ and blog posts. Read this file before writing anything.
+These rules apply to every new or changed page meant to get Reboot cited in ChatGPT, Google AI Mode and other AI answers. This includes /sporsmal/, /tjenester/, /startpakke and blog posts. Read this file before writing anything.
 
 ## 1. Inventory first, every time
 
@@ -23,11 +23,14 @@ For each page, note the question or intent it answers: what the searcher actuall
 ## 3. Facts must match the site
 
 - Prices, included hours, delivery times, notice periods and service names must match the pricing page (/nettside-priser) and the /tjenester pages exactly. If a page needs a fact the site doesn't state, leave it out and flag it to Henrik. Never invent one.
+- Startpakke facts (990 kr per måned eks. mva, ingen oppstartskostnad, inntil 5 sider, klar på to uker, avtale ett år om gangen) must match `app/startpakke/page.tsx` exactly wherever they are mentioned.
 - No made-up statistics, clients, quotes, reviews, rankings or results. Name a client only if a /cases page already exists for them.
 - Business details exactly as in the Google Business Profile: Reboot, Sandakerveien 138, 0484 Oslo, 97 67 58 48.
 - Never name Mediabooster. Name other competitors only where an existing page already does (for example the Coretrek page), and never negatively.
 
 ## 4. Page format (same as the existing Q&A pages)
+
+/startpakke is a landing page and keeps its own format: its H1 is not a question and it has more than three FAQ items. The rest of this section applies to it only where it fits (metadata, sitemap, FAQ schema).
 
 - The H1 is the question, in the words a customer would use.
 - The first two or three sentences answer the question directly, so they can be quoted on their own.

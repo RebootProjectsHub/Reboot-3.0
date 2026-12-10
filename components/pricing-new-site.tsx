@@ -48,6 +48,17 @@ export function PricingNewSite() {
                 Kontakt oss
               </a>
             </div>
+
+            {/* A separate, smaller offer: 990 here is the whole package (site
+                and drift), not the Standard support plan further down. */}
+            <p className="mt-6 border-t border-border pt-5 text-[14.5px] leading-[1.6] text-foreground/70">
+              Nystartet bedrift? Med{" "}
+              <a href="/startpakke/" className="text-brand underline-offset-4 hover:underline">
+                startpakken
+              </a>{" "}
+              får dere en mindre nettside på inntil 5 sider for 990&nbsp;kr per måned eks. mva,
+              uten oppstartskostnad. Prisen dekker både nettsiden og driften.
+            </p>
           </div>
 
           <div className="relative aspect-[4/3] overflow-hidden rounded-[20px]">

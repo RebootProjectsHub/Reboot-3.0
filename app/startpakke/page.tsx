@@ -212,8 +212,9 @@ export default function StartpakkePage() {
         </h1>
 
         <p className="mx-auto max-w-[600px] text-pretty text-[19px] leading-[1.6] text-foreground/70">
-          Ingen oppstartskostnad. Vi bygger siden, skriver tekstene og tar oss av driften. Klar
-          på to uker.
+          Startpakken er Reboots nettsidepakke for nyetablerte bedrifter: en ferdig nettside på
+          inntil 5 sider for 990&nbsp;kr per måned eks. mva, uten oppstartskostnad. Vi bygger
+          siden, skriver tekstene og tar oss av driften. Klar på to uker.
         </p>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
@@ -319,6 +320,22 @@ export default function StartpakkePage() {
           <div className="mt-8">
             <FaqList items={faqItems} />
           </div>
+          {/* Body links kept outside the FAQ so the visible answers stay
+              identical to the FAQPage schema (same pattern as /tjenester/seo-og-ai-svar). */}
+          <p className="mt-8 text-center text-[15.5px] leading-[1.65] text-foreground/70">
+            Les også:{" "}
+            <a
+              href="/sporsmal/hva-koster-en-nettside/"
+              className="text-brand underline-offset-4 hover:underline"
+            >
+              Hva koster en nettside for en liten bedrift i Norge?
+            </a>{" "}
+            Trenger dere en større side, se{" "}
+            <a href="/nettside-priser/" className="text-brand underline-offset-4 hover:underline">
+              prisene på skreddersydde nettsider
+            </a>
+            .
+          </p>
         </div>
       </section>
 

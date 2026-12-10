@@ -22,4 +22,4 @@ Short, single-line, imperative summary (e.g. "Update SNU reference image to SNU-
 
 ## GEO
 
-Before creating or changing any page under /sporsmal/, /tjenester/ or posts/, read docs/geo-rules.md and follow it. This applies to every session and every routine.
+Before creating or changing any page under /sporsmal/, /tjenester/, /startpakke or posts/, read docs/geo-rules.md and follow it. This applies to every session and every routine.
