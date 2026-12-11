@@ -26,6 +26,7 @@ const inputClass =
 export function SupportForm() {
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
+  const [phone, setPhone] = useState("")
   const [website, setWebsite] = useState("")
   const [category, setCategory] = useState(CATEGORIES[0])
   const [priority, setPriority] = useState("Normal")
@@ -55,6 +56,7 @@ export function SupportForm() {
           name: name.trim(),
           email: email.trim(),
           replyto: email.trim(),
+          ...(phone.trim() && { telefon: phone.trim() }),
           bedrift_nettside: website.trim(),
           type: category,
           hastegrad: priority,
@@ -148,20 +150,38 @@ export function SupportForm() {
           </div>
         </div>
 
-        <div className="grid gap-2">
-          <label htmlFor="website" className="text-sm font-medium text-foreground">
-            Bedrift / nettside
-          </label>
-          <input
-            id="website"
-            name="website"
-            type="text"
-            autoComplete="organization"
-            value={website}
-            onChange={(e) => setWebsite(e.target.value)}
-            className={inputClass}
-            placeholder="F.eks. dinbedrift.no"
-          />
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid gap-2">
+            <label htmlFor="phone" className="text-sm font-medium text-foreground">
+              Telefon <span className="font-normal text-foreground/50">(valgfritt)</span>
+            </label>
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              autoComplete="tel"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              className={inputClass}
+              placeholder="Ditt telefonnummer"
+            />
+          </div>
+
+          <div className="grid gap-2">
+            <label htmlFor="website" className="text-sm font-medium text-foreground">
+              Bedrift / nettside
+            </label>
+            <input
+              id="website"
+              name="website"
+              type="text"
+              autoComplete="organization"
+              value={website}
+              onChange={(e) => setWebsite(e.target.value)}
+              className={inputClass}
+              placeholder="F.eks. dinbedrift.no"
+            />
+          </div>
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2">

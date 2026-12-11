@@ -20,6 +20,7 @@ export function ContactForm() {
   const router = useRouter()
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
+  const [phone, setPhone] = useState("")
   const [message, setMessage] = useState("")
   const [errors, setErrors] = useState<Errors>({})
   const [status, setStatus] = useState<"idle" | "submitting" | "error">("idle")
@@ -66,6 +67,7 @@ export function ContactForm() {
           name: name.trim(),
           email: email.trim(),
           replyto: email.trim(),
+          ...(phone.trim() && { telefon: phone.trim() }),
           message: message.trim(),
         }),
       })
@@ -142,6 +144,22 @@ export function ContactForm() {
             placeholder="navn@epost.no"
           />
           {errors.email && <p className="text-sm text-brand">{errors.email}</p>}
+        </div>
+
+        <div className="grid gap-2">
+          <label htmlFor="phone" className="text-sm font-medium text-foreground">
+            Telefon <span className="font-normal text-foreground/50">(valgfritt)</span>
+          </label>
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            autoComplete="tel"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            className="rounded-xs border border-border bg-background px-4 py-3 text-foreground outline-none transition-colors placeholder:text-foreground/40 focus:border-brand"
+            placeholder="Ditt telefonnummer"
+          />
         </div>
 
         <div className="grid gap-2">
