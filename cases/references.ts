@@ -175,4 +175,9 @@ export const references: Reference[] = [
     url: "https://madgoats.no/",
     image: "/referanser/madgoats.webp",
   },
+  {
+    name: "Stavtjørn Alpin",
+    url: "https://stavtjornalpin.no/",
+    image: "/referanser/stavtjorn-alpin.webp",
+  },
 ]
