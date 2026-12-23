@@ -72,6 +72,20 @@ const faqItems = [
       "Vi bygger skreddersydde nettsider i moderne kode, og jobber også med WordPress og Shopify når det passer bedre for behovet deres. Vi hjelper dere å velge riktig plattform før vi starter.",
   },
   {
+    question: "Lager dere nettbutikker også?",
+    answer: (
+      <p>
+        Ja. Vi bygger nettbutikker på{" "}
+        <Link href="/tjenester/shopify">Shopify</Link> og{" "}
+        <Link href="/tjenester/woocommerce">WooCommerce</Link>, med Vipps og
+        kortbetaling i kassen. Vi hjelper dere å velge plattformen som passer
+        best før vi starter.
+      </p>
+    ),
+    plainAnswer:
+      "Ja. Vi bygger nettbutikker på Shopify og WooCommerce, med Vipps og kortbetaling i kassen. Vi hjelper dere å velge plattformen som passer best før vi starter.",
+  },
+  {
     question: "Kan jeg oppdatere innholdet selv etterpå?",
     answer: (
       <p>
@@ -156,8 +170,8 @@ export default function SkreddersyddNettsidePage() {
         </h1>
 
         <p className="mx-auto max-w-[600px] text-pretty text-[19px] leading-[1.6] text-foreground/70">
-          Raske, moderne nettsider som gjør besøkende til kunder. Ny side fra
-          bunnen eller nytt liv til den du har.
+          Raske, moderne nettsider og nettbutikker som gjør besøkende til
+          kunder. Ny side fra bunnen eller nytt liv til den du har.
         </p>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
@@ -199,7 +213,8 @@ export default function SkreddersyddNettsidePage() {
                   </h3>
                   <p className="mt-2.5 text-[16px] leading-[1.6] text-ink-foreground/80">
                     Fra bunnen av eller redesign av eksisterende side, leverer
-                    vi moderne, raske og skreddersydde nettsider.
+                    vi moderne, raske og skreddersydde nettsider og
+                    nettbutikker.
                   </p>
                 </div>
                 <div className="border-t border-ink-foreground/20 py-7">
