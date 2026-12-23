@@ -133,15 +133,23 @@ function PackageCard({
   )
 }
 
-function FeatureDetails() {
+function FeatureDetails({ wide = false }: { wide?: boolean }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null)
 
   return (
-    <div className="mx-auto mt-24 max-w-[700px]">
-      <h3 className="text-center font-heading text-[22px] font-normal text-foreground">
+    <div className={wide ? "mt-20 grid gap-x-10 gap-y-6 lg:mt-28 lg:grid-cols-12" : "mx-auto mt-24 max-w-[700px]"}>
+      <h3
+        className={
+          wide
+            ? "font-heading text-[28px] font-normal leading-[1.15] text-foreground lg:col-span-4 lg:text-[clamp(28px,2.1vw,36px)]"
+            : "text-center font-heading text-[22px] font-normal text-foreground"
+        }
+      >
         Hva er inkludert i pakkene?
       </h3>
-      <ul className="mt-6 divide-y divide-border border-y border-border">
+      <ul
+        className={`divide-y divide-border border-y border-border ${wide ? "lg:col-span-7 lg:col-start-6" : "mt-6"}`}
+      >
         {features.map((feature: Feature, i) => {
           const isOpen = openIndex === i
           return (
@@ -216,5 +224,64 @@ export function ServicesMaintenance() {
         <FeatureDetails />
       </div>
     </section>
+  )
+}
+
+/** Wide-layout version for the redesigned /tjenester page: same packages and
+    feature list, with the intro split across the container and the cards and
+    accordion using its full width. */
+export function ServicesMaintenanceWide() {
+  return (
+    <div className="home-band bg-background pb-7 lg:pb-10">
+      <section
+        id="vedlikehold-og-support"
+        className="home-wrap scroll-mt-24 py-16 lg:py-24"
+      >
+        <div className="grid items-end gap-x-10 gap-y-5 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <span data-reveal className="block font-mono text-xs uppercase tracking-[0.12em] text-brand">
+              Hosting, drift &amp; vedlikehold
+            </span>
+            <h2
+              data-reveal
+              style={{ "--d": "80ms" } as React.CSSProperties}
+              className="mt-4 text-balance font-heading text-4xl font-normal leading-[1.08] tracking-[-0.02em] text-foreground lg:text-[clamp(34px,2.5vw,44px)]"
+            >
+              Vedlikehold og support
+            </h2>
+          </div>
+          <p
+            data-reveal
+            style={{ "--d": "160ms" } as React.CSSProperties}
+            className="max-w-[440px] text-lg leading-relaxed text-foreground/70 lg:col-span-4 lg:col-start-9 lg:pb-1"
+          >
+            Vi tar oss av alt det tekniske på ditt nettsted og gir deg rask hjelp når
+            du trenger det.
+          </p>
+        </div>
+
+        <div className="mt-12 lg:mt-16">
+          <PricingCarousel
+            initialIndex={Math.max(
+              packages.findIndex((p) => p.highlighted),
+              0,
+            )}
+            cards={packages.map((pkg) => ({
+              key: pkg.name,
+              node: <PackageCard pkg={pkg} borderColor="border-brand" />,
+            }))}
+          />
+          <div className="hidden gap-6 sm:grid sm:grid-cols-3">
+            {packages.map((pkg, i) => (
+              <div key={pkg.name} data-reveal style={{ "--d": `${i * 100}ms` } as React.CSSProperties}>
+                <PackageCard pkg={pkg} />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <FeatureDetails wide />
+      </section>
+    </div>
   )
 }
