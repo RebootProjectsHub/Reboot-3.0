@@ -323,7 +323,7 @@ export default function AiRadgivningPage() {
       </section>
 
       {/* CTA */}
-      <section className="px-4 pb-[80px] pt-16 sm:px-6 lg:px-10 lg:pb-[100px]">
+      <section className="px-4 pb-[22px] pt-16 sm:px-6 lg:px-10">
         <div className="relative mx-auto max-w-[1280px] overflow-hidden rounded-[var(--radius)] border-[1.5px] border-border bg-[#fcf2ec] px-6 py-16 text-center sm:px-12">
           <span
             aria-hidden
@@ -358,6 +358,44 @@ export default function AiRadgivningPage() {
               className="inline-flex items-center gap-2 text-base font-medium text-brand transition-[gap] duration-200 hover:gap-3.5"
             >
               97 67 58 48
+              <ArrowUpRight className="size-4" aria-hidden />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Hurtighjelp */}
+      <section className="px-4 pb-[80px] sm:px-6 lg:px-10 lg:pb-[100px]">
+        <div className="mx-auto flex max-w-[1280px] flex-col gap-9 rounded-[var(--radius)] bg-ink px-8 py-10 text-ink-foreground sm:px-12 sm:py-12 lg:flex-row lg:items-center lg:gap-16 lg:px-16 lg:py-14">
+          <div className="min-w-0 flex-1">
+            <span className="font-mono text-xs uppercase tracking-[0.1em] text-brand">
+              Hurtighjelp
+            </span>
+            <h2 className="mt-4 max-w-[600px] text-balance font-heading text-[clamp(28px,3.2vw,40px)] font-normal leading-[1.15] tracking-[-0.02em] text-ink-foreground">
+              Har du allerede noe konkret du vil ha opp på siden din?
+            </h2>
+            <p className="mt-[18px] max-w-[520px] text-pretty text-lg leading-[1.6] text-ink-foreground/75">
+              Vi setter det opp for deg, til fastpris. En enkel funksjon, et
+              kontaktskjema og lignende. Kjøp, så fikser vi.
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-col items-start gap-1.5 border-t border-ink-foreground/15 pt-8 lg:border-l lg:border-t-0 lg:pl-14 lg:pt-0">
+            <span className="font-mono text-xs uppercase tracking-[0.1em] text-ink-foreground/70">
+              Fastpris
+            </span>
+            <p className="flex items-baseline gap-3">
+              <span className="font-heading text-[clamp(64px,7vw,92px)] font-normal leading-none tracking-[-0.03em] text-brand">
+                790,-
+              </span>
+              <span className="text-[15px] text-ink-foreground/70">
+                eks.&nbsp;mva
+              </span>
+            </p>
+            <a
+              href="/kontakt"
+              className="mt-[22px] inline-flex items-center gap-2.5 rounded-full bg-brand px-[30px] py-4 text-base font-light text-white transition-colors duration-200 hover:bg-[#F04A3A]"
+            >
+              Kjøp hurtighjelp
               <ArrowUpRight className="size-4" aria-hidden />
             </a>
           </div>
