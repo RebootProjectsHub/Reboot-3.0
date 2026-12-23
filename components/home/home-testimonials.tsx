@@ -58,8 +58,8 @@ export function HomeTestimonials() {
                   “{t.quote}”
                 </blockquote>
                 <figcaption className="mt-7">
-                  <p className="font-semibold text-foreground">{t.name}</p>
-                  <p className="text-sm text-muted-foreground">{t.role}</p>
+                  <p className="text-sm font-medium text-foreground/80">{t.name}</p>
+                  <p className="mt-0.5 text-[13px] text-muted-foreground">{t.role}</p>
                 </figcaption>
               </figure>
             ))}
