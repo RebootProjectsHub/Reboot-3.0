@@ -34,7 +34,7 @@ export function SiteFooter() {
           snippet pool without hiding it from indexing or ranking. The address
           and org.nr go too: the entity signals Google needs for those are in the
           Organization JSON-LD in app/layout.tsx, not in this markup. */}
-      <div data-nosnippet className="mx-auto max-w-[1280px] px-4 py-14 sm:px-6 lg:px-10 lg:pt-28">
+      <div data-nosnippet className="mx-auto max-w-[1280px] wide:max-w-[1440px] px-4 py-14 sm:px-6 lg:px-10 lg:pt-28">
         <div className="grid gap-12 md:grid-cols-[1.5fr_1fr_1fr]">
           <div>
             <Image

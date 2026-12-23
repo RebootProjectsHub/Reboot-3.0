@@ -1,17 +1,14 @@
 import { SiteHeader } from "@/components/site-header"
-import { Hero } from "@/components/hero"
-import { TeamBand } from "@/components/team-band"
-import { ClientLogosMobile } from "@/components/client-logos"
-import { WhatWeDo } from "@/components/what-we-do"
-import { Services } from "@/components/services"
-import { WhoWeAre } from "@/components/who-we-are"
-import { Projects } from "@/components/projects"
-import { WorkWithUs } from "@/components/work-with-us"
-import { Testimonials } from "@/components/testimonials"
+import { GuideLines, HomeHero } from "@/components/home/home-hero"
+import { HomeServices } from "@/components/home/home-services"
+import { HomeDarkBand } from "@/components/home/home-dark-band"
+import { HomeCoffee } from "@/components/home/home-coffee"
+import { HomeTestimonials } from "@/components/home/home-testimonials"
 import { Articles } from "@/components/articles"
 import { Cta } from "@/components/cta"
 import { SiteFooter } from "@/components/site-footer"
 import { VideoBubble } from "@/components/video-bubble"
+import { RevealObserver } from "@/components/reveal"
 import { pageMetadata } from "@/lib/seo"
 
 export const metadata = {
@@ -27,20 +24,25 @@ export const metadata = {
 
 export default function Page() {
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className="page-wide relative min-h-screen bg-background text-foreground">
+      <RevealObserver />
       <SiteHeader />
-      <Hero />
-      <TeamBand />
-      <ClientLogosMobile />
-      <WhatWeDo />
-      <Services />
-      <WhoWeAre />
-      <Projects />
-      <WorkWithUs />
-      <Testimonials />
-      <Articles />
-      <Cta />
-      <SiteFooter />
+      <GuideLines />
+      <HomeHero />
+      {/* Everything below slides up over the pinned hero photo. */}
+      <div className="relative z-10">
+        <HomeServices />
+        <HomeDarkBand />
+        <HomeCoffee />
+        <HomeTestimonials />
+        <div className="home-band bg-background pb-7 pt-6 lg:pb-10 lg:pt-10">
+          <Articles />
+          <Cta />
+        </div>
+        <div className="home-band overflow-hidden bg-ink">
+          <SiteFooter />
+        </div>
+      </div>
       <VideoBubble />
     </main>
   )

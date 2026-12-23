@@ -1,4 +1,4 @@
-const clients = [
+export const clients = [
   { name: "OBOS", src: "/logos/obos.svg", width: 850, height: 180 },
   { name: "Höegh Evi", src: "/logos/hoegh-evi.svg", width: 111.55, height: 19.34 },
   { name: "Oslo City Legesenter", src: "/logos/osloc.svg", width: 481.41, height: 50 },
@@ -8,7 +8,7 @@ const clients = [
   { name: "Akademikerne pluss", src: "/logos/akademikerne-pluss.svg", width: 481.41, height: 60.7 },
 ]
 
-function ClientLogo({
+export function ClientLogo({
   client,
   sizeClassName,
 }: {

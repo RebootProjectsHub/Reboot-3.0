@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import { posts } from "@/posts"
+import { Words, delay } from "@/components/reveal-text"
 
 const solidVariants = [
   {
@@ -43,11 +44,11 @@ export function Articles() {
   const [featured, ...rest] = latest
 
   return (
-    <section id="aktuelt" className="px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
-      <div className="mx-auto max-w-[1280px]">
+    <section id="aktuelt" className="px-4 py-12 sm:px-6 lg:px-10 lg:py-16 wide:lg:py-28">
+      <div className="mx-auto max-w-[1280px] wide:max-w-[1360px]">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-          <h2 className="max-w-2xl text-balance font-heading text-4xl font-normal leading-[1.1] text-foreground md:text-5xl">
-            Aktuelt fra Reboot
+          <h2 data-reveal="words" className="max-w-2xl text-balance font-heading text-4xl font-normal leading-[1.1] text-foreground md:text-5xl wide:lg:text-[clamp(34px,2.5vw,44px)] wide:lg:leading-[1.04] wide:lg:tracking-[-0.02em]">
+            <Words text="Aktuelt fra Reboot" />
           </h2>
           <a
             href="/trender"
@@ -71,10 +72,14 @@ export function Articles() {
             ))}
           </div>
           <div className="relative mt-3 grid grid-cols-4 items-center gap-5">
-            <div className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-foreground/20" />
+            <div className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2">
+              <div data-reveal="line" className="size-full origin-left bg-foreground/20" />
+            </div>
             {latest.map((post, i) => (
               <span
                 key={post.slug}
+                data-reveal="pop"
+                style={delay(i * 250)}
                 className={`relative block rounded-full ${i === 0 ? "size-3 bg-brand" : "size-2.5 border border-foreground bg-background"}`}
               />
             ))}
@@ -85,6 +90,7 @@ export function Articles() {
           {featured && (
             <Link
               href={`/trender/${featured.slug}`}
+              data-reveal
               className="group flex flex-col overflow-hidden rounded-[var(--radius)] border border-border bg-card transition-colors hover:border-brand"
             >
               <div className="relative aspect-[4/3] overflow-hidden">
@@ -118,6 +124,8 @@ export function Articles() {
               <Link
                 key={post.slug}
                 href={`/trender/${post.slug}`}
+                data-reveal
+                style={delay((i + 1) * 90)}
                 className={`group flex flex-col justify-between rounded-[var(--radius)] p-7 transition-opacity hover:opacity-90 ${variant.card}`}
               >
                 <div className="flex items-center justify-between gap-3">
@@ -133,7 +141,9 @@ export function Articles() {
                 <h3 className="mt-10 font-heading text-2xl font-normal leading-snug">
                   {post.title}
                 </h3>
-                <ArrowUpRight className={`mt-6 size-6 transition-colors ${variant.arrow}`} />
+                <ArrowUpRight
+                  className={`mt-6 size-6 transition-[color,transform] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 ${variant.arrow}`}
+                />
               </Link>
             )
           })}

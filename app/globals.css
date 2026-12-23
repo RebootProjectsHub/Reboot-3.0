@@ -254,3 +254,234 @@
     max-width: none;
   }
 }
+
+/* ------------------------------------------------------------------
+   "Alive" trial (front page only for now).
+   `wide:` utilities apply only inside a .page-wide wrapper, so shared
+   components keep their old widths on every other page.
+   ------------------------------------------------------------------ */
+@custom-variant wide (.page-wide &);
+
+/* Front page: content stays in one container (same inner width as the header),
+   while the coloured bands and photos behind it run the full window width.
+   Each band has rounded top corners and overlaps the one before it. */
+.home-band {
+  position: relative;
+  margin-top: -1.75rem;
+  border-top-left-radius: 28px;
+  border-top-right-radius: 28px;
+}
+@media (min-width: 1024px) {
+  .home-band {
+    margin-top: -2.5rem;
+    border-top-left-radius: 40px;
+    border-top-right-radius: 40px;
+  }
+}
+@keyframes rv-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.logo-marquee {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .logo-marquee > div {
+    animation: rv-marquee 55s linear infinite;
+  }
+  .logo-marquee:hover > div {
+    animation-play-state: paused;
+  }
+}
+
+.home-wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1440px;
+  padding-inline: 1rem;
+}
+@media (min-width: 640px) {
+  .home-wrap {
+    padding-inline: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .home-wrap {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Word-by-word headline reveal. clip-path (not overflow) keeps the
+   baseline untouched; the negative insets leave room for descenders. */
+.rv-word {
+  display: inline-block;
+  clip-path: inset(-0.15em -0.06em -0.24em);
+}
+.rv-word > span {
+  display: inline-block;
+}
+
+@keyframes rv-word-up {
+  from {
+    transform: translateY(130%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes rv-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes rv-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes rv-scroll-zoom {
+  from {
+    transform: scale(1.14);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+/* Hero quote card: rises a little as the page scrolls. */
+@keyframes rv-hero-float {
+  to {
+    transform: translateY(-64px);
+  }
+}
+@keyframes rv-scroll-drift {
+  from {
+    transform: translateY(-4%) scale(1.1);
+  }
+  to {
+    transform: translateY(4%) scale(1.1);
+  }
+}
+@keyframes rv-sway {
+  from {
+    transform: rotate(-12deg) scale(0.96);
+  }
+  to {
+    transform: rotate(12deg) scale(1.04);
+  }
+}
+@keyframes rv-wave {
+  from {
+    transform: translateX(-5px);
+  }
+  to {
+    transform: translateX(5px);
+  }
+}
+@keyframes rv-steam {
+  0% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero: plays once on load, pure CSS so nothing waits for JS. */
+  .hero-words .rv-word > span {
+    animation: rv-word-up 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 70ms + 80ms);
+  }
+  .hero-fade {
+    animation: rv-fade-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  /* Opacity only: a transform here would re-anchor the absolutely
+     positioned logo row inside it. */
+  .hero-fade-in {
+    animation: rv-fade-in 1s ease-out both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  /* Scroll reveals. Elements are only hidden once components/reveal.tsx
+     has put .reveal-on on <html>, so without JS everything stays visible. */
+  html.reveal-on [data-reveal]:not([data-reveal='words']):not([data-reveal='line']):not(.is-in) {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  html.reveal-on [data-reveal='fade']:not(.is-in) {
+    transform: none;
+  }
+  html.reveal-on [data-reveal='pop']:not(.is-in) {
+    transform: scale(0.4);
+  }
+  html.reveal-on [data-reveal].is-in {
+    transition:
+      opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms),
+      transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms);
+  }
+  html.reveal-on [data-reveal='line']:not(.is-in) {
+    transform: scaleX(0);
+  }
+  html.reveal-on [data-reveal='line'].is-in {
+    transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms);
+  }
+  html.reveal-on [data-reveal='words']:not(.is-in) .rv-word > span {
+    transform: translateY(130%);
+  }
+  html.reveal-on [data-reveal='words'].is-in .rv-word > span {
+    transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1)
+      calc(var(--i, 0) * 45ms + var(--d, 0ms));
+  }
+
+  /* Doodles: slow, small idle movement. */
+  .doodle-sway {
+    display: inline-block;
+    animation: rv-sway 7s ease-in-out infinite alternate;
+  }
+  .doodle-wave {
+    display: inline-block;
+    animation: rv-wave 5s ease-in-out infinite alternate;
+  }
+  .steam path {
+    animation: rv-steam 3.2s ease-in-out infinite;
+  }
+  .steam path + path {
+    animation-delay: 1.1s;
+  }
+
+  /* Scroll-linked image movement where the browser supports it. */
+  @supports (animation-timeline: view()) {
+    .scroll-zoom {
+      animation: rv-scroll-zoom linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 55%;
+    }
+    .scroll-drift {
+      animation: rv-scroll-drift linear both;
+      animation-timeline: view();
+    }
+    .hero-float {
+      animation: rv-hero-float linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 900px;
+    }
+  }
+}
+

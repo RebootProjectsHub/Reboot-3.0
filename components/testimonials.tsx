@@ -1,7 +1,7 @@
 import { ArrowUpRight, Star } from "lucide-react"
 import { TestimonialsSlider } from "@/components/testimonials-slider"
 
-const testimonials = [
+export const testimonials = [
   {
     quote:
       "Vi er veldig fornøyde med vår nye nettside og partner for drift og vedlikehold. Profesjonaliteten og oppfølgingen anbefales på det varmeste!",
