@@ -75,15 +75,17 @@ const faqItems = [
     question: "Lager dere nettbutikker også?",
     answer: (
       <p>
-        Ja. Vi bygger nettbutikker på{" "}
+        Ja. Reboot bygger nettbutikker på{" "}
         <Link href="/tjenester/shopify">Shopify</Link> og{" "}
         <Link href="/tjenester/woocommerce">WooCommerce</Link>, med Vipps og
-        kortbetaling i kassen. Vi hjelper dere å velge plattformen som passer
-        best før vi starter.
+        kortbetaling i samme kasse. WooCommerce passer godt når butikken skal
+        ha medlemskap, abonnement eller booking på en WordPress-side. Shopify
+        passer når dere vil ha en ren nettbutikk med lite vedlikehold. Vi
+        hjelper dere å velge før vi starter.
       </p>
     ),
     plainAnswer:
-      "Ja. Vi bygger nettbutikker på Shopify og WooCommerce, med Vipps og kortbetaling i kassen. Vi hjelper dere å velge plattformen som passer best før vi starter.",
+      "Ja. Reboot bygger nettbutikker på Shopify og WooCommerce, med Vipps og kortbetaling i samme kasse. WooCommerce passer godt når butikken skal ha medlemskap, abonnement eller booking på en WordPress-side. Shopify passer når dere vil ha en ren nettbutikk med lite vedlikehold. Vi hjelper dere å velge før vi starter.",
   },
   {
     question: "Kan jeg oppdatere innholdet selv etterpå?",
