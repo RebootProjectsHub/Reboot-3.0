@@ -65,12 +65,26 @@ export function SiteHeader() {
     }
   }, [])
 
+  // The open mobile menu covers the screen: stop the page behind it from
+  // scrolling, and close it if the window grows to the desktop layout.
+  useEffect(() => {
+    if (!open) return
+    const desktop = window.matchMedia("(min-width: 1024px)")
+    const onChange = () => desktop.matches && setOpen(false)
+    desktop.addEventListener("change", onChange)
+    document.body.style.overflow = "hidden"
+    return () => {
+      desktop.removeEventListener("change", onChange)
+      document.body.style.overflow = ""
+    }
+  }, [open])
+
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transform-gpu bg-background transition-transform duration-300 ease-in-out lg:translate-y-0 ${
-          hidden && !open ? "-translate-y-full" : "translate-y-0"
-        }`}
+        className={`fixed inset-x-0 top-0 z-50 transform-gpu transition-transform duration-300 ease-in-out lg:translate-y-0 ${
+          open ? "bg-ink lg:bg-background" : "bg-background"
+        } ${hidden && !open ? "-translate-y-full" : "translate-y-0"}`}
       >
         <div className="relative mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-6 px-4 sm:px-6 lg:px-10">
           <a href="/" className="flex items-center" aria-label="Reboot forside">
@@ -79,9 +93,18 @@ export function SiteHeader() {
               alt="Reboot"
               width={200}
               height={52}
-              className="h-8 w-auto"
+              className={`h-8 w-auto ${open ? "max-lg:hidden" : ""}`}
               priority
             />
+            {open && (
+              <Image
+                src="/Reboot-cream.svg"
+                alt="Reboot"
+                width={200}
+                height={52}
+                className="h-8 w-auto lg:hidden"
+              />
+            )}
           </a>
 
           <nav className="hidden items-center gap-7 lg:flex" aria-label="Hovedmeny">
@@ -195,7 +218,9 @@ export function SiteHeader() {
           <div className="flex items-center gap-3 lg:hidden">
             <a
               href="/kontakt"
-              className="inline-flex w-fit items-center gap-1.5 rounded-full border border-foreground/20 px-5 py-2.5 text-sm font-normal text-foreground transition-colors hover:bg-secondary"
+className={`w-fit items-center gap-1.5 rounded-full border border-foreground/20 px-5 py-2.5 text-sm font-normal text-foreground transition-colors hover:bg-secondary ${
+                open ? "hidden" : "inline-flex"
+              }`}
             >
               Kontakt oss
             </a>
@@ -203,7 +228,9 @@ export function SiteHeader() {
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
-              className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-border text-foreground"
+className={`inline-flex size-11 shrink-0 items-center justify-center rounded-full border ${
+                open ? "border-ink-foreground/25 text-ink-foreground" : "border-border text-foreground"
+              }`}
               aria-label={open ? "Lukk meny" : "Åpne meny"}
               aria-expanded={open}
             >
@@ -213,23 +240,29 @@ export function SiteHeader() {
         </div>
 
         {open && (
-          <div className="border-t border-border bg-background lg:hidden">
-            <nav className="mx-auto flex max-w-[1440px] flex-col gap-1 px-4 py-4" aria-label="Mobilmeny">
-              {navLinks.map((link) =>
-                link.children ? (
-                  <div key={link.label}>
-                    <div className="flex items-center">
-                      <a
-                        href={link.href}
-                        onClick={() => setOpen(false)}
-                        className="flex-1 rounded-2xl px-4 py-3 text-base font-medium text-foreground/85 transition-colors hover:bg-secondary"
-                      >
-                        {link.label}
-                      </a>
+          // Full-screen dark panel under the header bar. Absolute, not fixed:
+          // the header's transform makes it the containing block either way.
+          <div className="absolute inset-x-0 top-full flex h-[calc(100dvh-5rem)] flex-col overflow-y-auto bg-ink text-ink-foreground lg:hidden">
+            <nav className="flex flex-col px-4 pt-4 sm:px-6" aria-label="Mobilmeny">
+              {navLinks.map((link, i) => (
+                <div
+                  key={link.label}
+                  style={{ "--d": `${i * 60}ms` } as React.CSSProperties}
+                  className="hero-fade border-b border-ink-foreground/15"
+                >
+                  <div className="flex items-center">
+                    <a
+                      href={link.href}
+                      onClick={() => setOpen(false)}
+                      className="flex-1 py-5 font-heading text-[26px] font-normal leading-none tracking-[-0.01em] text-ink-foreground"
+                    >
+                      {link.label}
+                    </a>
+                    {link.children && (
                       <button
                         type="button"
                         onClick={() => setSubOpen((v) => !v)}
-                        className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-foreground/70 transition-colors hover:bg-secondary"
+                        className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-ink-foreground/20 text-ink-foreground/80"
                         aria-label={subOpen ? "Skjul undermeny" : "Vis undermeny"}
                         aria-expanded={subOpen}
                       >
@@ -238,40 +271,53 @@ export function SiteHeader() {
                           className={`size-5 transition-transform duration-200 ${subOpen ? "-rotate-180" : ""}`}
                         />
                       </button>
-                    </div>
-
-                    {subOpen && (
-                      <div className="mb-1 ml-4 flex flex-col gap-0.5 border-l border-border pl-3">
-                        {link.children.map((child) => (
-                          <a
-                            key={child.href}
-                            href={child.href}
-                            onClick={() => setOpen(false)}
-                            className="flex items-center gap-3.5 rounded-[8px] px-4 py-2.5 transition-colors hover:bg-secondary"
-                          >
-                            <span className="w-5 shrink-0 font-mono text-[0.72rem] font-bold text-muted-foreground">
-                              {child.number}
-                            </span>
-                            <span className="text-[0.95rem] font-medium text-foreground/85">
-                              {child.label}
-                            </span>
-                          </a>
-                        ))}
-                      </div>
                     )}
                   </div>
-                ) : (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    onClick={() => setOpen(false)}
-                    className="rounded-2xl px-4 py-3 text-base font-medium text-foreground/85 transition-colors hover:bg-secondary"
-                  >
-                    {link.label}
-                  </a>
-                ),
-              )}
+
+                  {link.children && subOpen && (
+                    <div className="flex flex-col pb-4">
+                      {link.children.map((child) => (
+                        <a
+                          key={child.href}
+                          href={child.href}
+                          onClick={() => setOpen(false)}
+                          className="flex items-center gap-4 py-2.5"
+                        >
+                          <span className="w-6 shrink-0 font-mono text-[0.72rem] tracking-[0.08em] text-brand">
+                            {child.number}
+                          </span>
+                          <span className="text-[17px] text-ink-foreground/80">
+                            {child.label}
+                          </span>
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
             </nav>
+
+            {/* Bare phone number: keep it out of search snippets. */}
+            <div
+              data-nosnippet
+              style={{ "--d": `${navLinks.length * 60 + 60}ms` } as React.CSSProperties}
+              className="hero-fade mt-auto flex flex-wrap items-center gap-x-6 gap-y-4 px-4 pb-8 pt-10 sm:px-6"
+            >
+              <a
+                href="/kontakt"
+                onClick={() => setOpen(false)}
+                className="inline-flex items-center rounded-full bg-brand px-7 py-3.5 text-base font-light text-white"
+              >
+                Kontakt oss
+              </a>
+              <a
+                href="tel:+4797675848"
+                className="inline-flex items-center gap-2 text-base font-medium text-ink-foreground/85"
+              >
+                97 67 58 48
+                <ArrowUpRight className="size-4 text-brand" aria-hidden />
+              </a>
+            </div>
           </div>
         )}
       </header>
