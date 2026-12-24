@@ -1,10 +1,13 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, ArrowUpRight } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { Breadcrumbs } from "@/components/breadcrumbs"
-import { ServicesCta } from "@/components/services-cta"
+import { TjenesterCta } from "@/components/tjenester/tjenester-cta"
+import { RevealObserver } from "@/components/reveal"
+import { Words, delay } from "@/components/reveal-text"
+import { GuideLines } from "@/components/home/home-hero"
 import { FaqList } from "@/components/faq-list"
 import { pageMetadata } from "@/lib/seo"
 
@@ -138,45 +141,55 @@ const faqSchema = {
   })),
 }
 
+const benefits = [
+  {
+    kicker: "Ny hjemmeside & redesign",
+    title: "Ny side eller redesign",
+    text: "Fra bunnen av eller redesign av eksisterende side, leverer vi moderne, raske og skreddersydde nettsider og nettbutikker.",
+  },
+  {
+    kicker: "SEO og AI-søk",
+    title: "Synlig fra dag én",
+    text: "Vi bygger inn synlighet fra start, så dere blir funnet både hos Google og når folk spør ChatGPT eller Gemini.",
+  },
+  {
+    kicker: "Rask og sikker",
+    title: "Bygget for å konvertere",
+    text: "Struktur og tekst som leder besøkende dit du vil ha dem, på en side du oppdaterer selv.",
+  },
+]
+
 export default function SkreddersyddNettsidePage() {
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className="page-wide relative min-h-screen bg-background text-foreground">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
+      <RevealObserver />
+      <GuideLines />
       <SiteHeader />
       <Breadcrumbs items={[{ label: "Tjenester", href: "/tjenester" }, { label: "Ny nettside" }]} />
 
-      {/* Hero */}
-      <section className="relative mx-auto max-w-[820px] px-6 pb-14 pt-16 text-center sm:pb-16 sm:pt-24">
+      {/* Hero: one left-aligned stack */}
+      <section className="home-wrap pb-16 pt-10 lg:pb-28 lg:pt-16">
         <span
-          aria-hidden
-          className="absolute left-[6%] top-10 hidden text-[26px] leading-none text-brand/45 md:block"
+          style={delay(0)}
+          className="hero-fade inline-flex items-center rounded-full bg-secondary px-4 py-2 font-mono text-xs uppercase tracking-[0.18em] text-foreground"
         >
-          ✳︎
-        </span>
-        <span
-          aria-hidden
-          className="absolute right-[6%] top-14 hidden text-[20px] leading-none text-foreground/35 md:block"
-        >
-          ✦︎
-        </span>
-
-        <span className="inline-flex items-center rounded-full bg-secondary px-4 py-2 font-mono text-xs uppercase tracking-[0.18em] text-foreground">
           Ny nettside &amp; redesign
         </span>
-
-        <h1 className="mt-[18px] mb-[22px] text-balance font-heading text-[clamp(38px,5vw,60px)] font-normal leading-[1.05] tracking-[-0.02em] text-foreground">
-          Skreddersydde nettsider
+        <h1 className="hero-words mt-6 font-heading text-[clamp(38px,8vw,56px)] font-normal leading-[1.02] tracking-[-0.02em] text-foreground lg:mt-7 lg:text-[clamp(52px,3.9vw,68px)]">
+          <Words text="Skreddersydde nettsider" />
         </h1>
-
-        <p className="mx-auto max-w-[600px] text-pretty text-[19px] leading-[1.6] text-foreground/70">
+        <p
+          style={delay(350)}
+          className="hero-fade mt-5 max-w-[640px] text-pretty text-[19px] leading-[1.55] text-foreground/70 lg:mt-6 lg:text-xl lg:leading-[1.55]"
+        >
           Raske, moderne nettsider og nettbutikker som gjør besøkende til
           kunder. Ny side fra bunnen eller nytt liv til den du har.
         </p>
-
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+        <div style={delay(500)} className="hero-fade mt-8 flex flex-wrap items-center gap-6">
           <a
             href="/kontakt"
             className="inline-flex items-center rounded-full bg-brand px-[30px] py-4 text-base font-light text-white transition-colors duration-200 hover:bg-[#F04A3A]"
@@ -192,153 +205,131 @@ export default function SkreddersyddNettsidePage() {
         </div>
       </section>
 
-      {/* What you get */}
-      <section className="px-4 pb-14 pt-4 sm:px-6 sm:pb-16 sm:pt-6 lg:px-10">
-        <div className="mx-auto max-w-[1280px]">
-          <div className="relative overflow-hidden rounded-[var(--radius)] bg-ink px-6 py-10 text-ink-foreground sm:px-10 sm:py-12 lg:p-16">
-            <span
-              aria-hidden
-              className="absolute right-8 top-8 hidden text-[26px] leading-none text-ink-foreground/25 md:block"
+      <div className="relative z-10">
+        {/* What you get: full-width dark band, photo then three columns */}
+        <div className="home-band bg-ink pb-7 text-ink-foreground max-lg:overflow-hidden lg:pb-10">
+          <section className="home-wrap py-16 lg:py-24">
+            <div
+              data-reveal
+              className="band-bleed relative aspect-[4/3] overflow-hidden rounded-[22px] max-lg:-mt-16 sm:aspect-[16/9] lg:aspect-[21/9] lg:rounded-[28px]"
             >
-              ✦︎
-            </span>
+              <Image
+                src="/skreddersydd-nettside-laptop.webp"
+                alt="Sølvfarget bærbar PC på en beige puff foran lyse gardiner. Foto: Karolina Grabowska / Unsplash"
+                fill
+                priority
+                className="scroll-zoom object-cover object-[50%_58%]"
+                sizes="(max-width: 1440px) 100vw, 1360px"
+              />
+            </div>
 
-            <div className="grid gap-10 lg:grid-cols-[1fr_420px] lg:gap-16">
-              {/* Text stack */}
-              <div className="order-2 flex flex-col lg:order-1">
-                <div className="pb-7">
-                  <span className="font-mono text-xs uppercase tracking-[0.1em] text-brand">
-                    Ny hjemmeside &amp; redesign
-                  </span>
-                  <h3 className="mt-3 font-heading text-[30px] font-normal leading-[1.14] tracking-[-0.01em]">
-                    Ny side eller redesign
-                  </h3>
-                  <p className="mt-2.5 text-[16px] leading-[1.6] text-ink-foreground/80">
-                    Fra bunnen av eller redesign av eksisterende side, leverer
-                    vi moderne, raske og skreddersydde nettsider og
-                    nettbutikker.
-                  </p>
-                </div>
-                <div className="border-t border-ink-foreground/20 py-7">
-                  <span className="font-mono text-xs uppercase tracking-[0.1em] text-brand">
-                    SEO og AI-søk
-                  </span>
-                  <h3 className="mt-3 font-heading text-[30px] font-normal leading-[1.14] tracking-[-0.01em]">
-                    Synlig fra dag én
-                  </h3>
-                  <p className="mt-2.5 text-[16px] leading-[1.6] text-ink-foreground/80">
-                    Vi bygger inn synlighet fra start, så dere blir funnet
-                    både hos Google og når folk spør ChatGPT eller Gemini.
-                  </p>
-                </div>
-                <div className="border-t border-ink-foreground/20 pt-7">
-                  <span className="font-mono text-xs uppercase tracking-[0.1em] text-brand">
-                    Rask og sikker
-                  </span>
-                  <h3 className="mt-3 font-heading text-[30px] font-normal leading-[1.14] tracking-[-0.01em]">
-                    Bygget for å konvertere
-                  </h3>
-                  <p className="mt-2.5 text-[16px] leading-[1.6] text-ink-foreground/80">
-                    Struktur og tekst som leder besøkende dit du vil ha dem,
-                    på en side du oppdaterer selv.
-                  </p>
-                </div>
-              </div>
-
-              {/* Photo + CTA */}
-              <div className="order-1 flex flex-col gap-5 lg:order-2">
-                <div className="relative min-h-[280px] flex-1 overflow-hidden rounded-[22px] lg:min-h-[380px]">
-                  <Image
-                    src="/posts/hvor-mye-koster-en-ny-nettside-i-2025/6.webp"
-                    alt="Bærbar PC og kaffekopp på et trebord i et lyst rom"
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 420px"
-                  />
-                </div>
-                <a
-                  href="/kontakt"
-                  className="inline-flex items-center justify-center rounded-full bg-[#ffffff21] px-[30px] py-4 text-base font-light text-white transition-colors duration-200 hover:bg-[#F04A3A]"
+            <div className="mt-12 grid gap-y-10 lg:mt-16 lg:grid-cols-3 lg:gap-x-10">
+              {benefits.map((item, i) => (
+                <div
+                  key={item.title}
+                  data-reveal
+                  style={delay(i * 100)}
+                  className="border-t border-ink-foreground/20 pt-7"
                 >
-                  Kontakt oss
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="px-6 pb-16 pt-14 sm:pt-16">
-        <div className="mx-auto max-w-[700px]">
-          <h2 className="text-center font-heading text-[clamp(26px,3vw,36px)] font-normal leading-[1.15] tracking-[-0.02em] text-foreground">
-            Vanlige spørsmål
-          </h2>
-          <div className="mt-8">
-            <FaqList
-              items={faqItems.map(({ question, answer }) => ({ question, answer }))}
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Case band: Höegh Evi */}
-      <section className="px-4 pb-6 pt-14 sm:px-6 sm:pb-8 sm:pt-16 lg:px-10">
-        <div className="mx-auto max-w-[1280px]">
-          <div className="relative overflow-hidden rounded-[var(--radius)] bg-ink text-ink-foreground">
-            <div className="relative grid lg:grid-cols-2 lg:items-stretch">
-              <div className="relative min-h-[260px] lg:min-h-[420px]">
-                <Image
-                  src="/ny-nettside/hoegh-evi/hero.webp"
-                  alt="Nettsiden til Höegh Evi på ulike enheter"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                />
-              </div>
-
-              <div className="flex min-w-0 flex-col justify-center px-8 py-10 sm:px-14 sm:py-12 lg:py-20 lg:pl-16 lg:pr-20">
-                <span className="font-mono text-xs uppercase tracking-[0.1em] text-brand">
-                  Kundecase · Skreddersydd nettside
-                </span>
-                <h2 className="mt-5 text-balance font-heading text-[clamp(28px,3.2vw,40px)] font-normal leading-[1.12] tracking-[-0.02em]">
-                  Nettside for Höegh Evi
-                </h2>
-                                <blockquote className="mt-6 text-[17px] italic leading-[1.6] text-ink-foreground/70">
-                  «Takk for utmerket arbeid. Reboot har vært gjennomgående
-                  positive og løsningsorienterte!»
-                  <footer className="mt-2 not-italic text-[13.5px] text-ink-foreground/55">
-                    Per Øystein Feet, Global Operations &amp; Infrastructure,
-                    Höegh Evi
-                  </footer>
-                </blockquote>
-                <ul className="mt-6 flex flex-wrap gap-2">
-                  {["WordPress", "Webdesign", "Hosting & drift"].map((chip) => (
-                    <li
-                      key={chip}
-                      className="rounded-full bg-ink-foreground/10 px-3.5 py-1.5 text-[13.5px] text-ink-foreground/85"
-                    >
-                      {chip}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-8">
-                  <Link
-                    href="/ny-nettside/hoegh-evi"
-                    className="inline-flex items-center gap-2 text-base font-medium text-brand transition-[gap] duration-200 hover:gap-3.5"
-                  >
-                    Les hele caset
-                    <ArrowUpRight className="size-4" aria-hidden />
-                  </Link>
+                  <span className="font-mono text-xs uppercase tracking-[0.1em] text-brand">
+                    {item.kicker}
+                  </span>
+                  <h3 className="mt-3 font-heading text-[30px] font-normal leading-[1.14] tracking-[-0.01em]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2.5 max-w-[42ch] text-[16px] leading-[1.6] text-ink-foreground/80">
+                    {item.text}
+                  </p>
                 </div>
+              ))}
+            </div>
+
+            <a
+              data-reveal
+              href="/kontakt"
+              className="mt-12 inline-flex items-center justify-center rounded-full bg-[#ffffff21] px-[30px] py-4 text-base font-light text-white transition-colors duration-200 hover:bg-[#F04A3A]"
+            >
+              Kontakt oss
+            </a>
+          </section>
+        </div>
+
+        {/* FAQ: heading left, list right */}
+        <div className="home-band bg-background pb-7 lg:pb-10">
+          <section className="home-wrap grid gap-x-10 gap-y-8 py-16 lg:grid-cols-12 lg:py-24">
+            <h2
+              data-reveal
+              className="font-heading text-4xl font-normal leading-[1.08] tracking-[-0.02em] text-foreground lg:sticky lg:top-28 lg:col-span-4 lg:self-start lg:text-[clamp(34px,2.5vw,44px)]"
+            >
+              Vanlige spørsmål
+            </h2>
+            <div data-reveal style={delay(120)} className="lg:col-span-7 lg:col-start-6">
+              <FaqList
+                items={faqItems.map(({ question, answer }) => ({ question, answer }))}
+              />
+            </div>
+          </section>
+        </div>
+
+        {/* Case band: Höegh Evi */}
+        <div className="home-band bg-ink pb-7 text-ink-foreground max-lg:overflow-hidden lg:pb-10">
+          <section className="home-wrap grid items-center gap-x-10 gap-y-10 py-16 lg:grid-cols-12 lg:py-24">
+            <div
+              data-reveal
+              className="band-bleed relative aspect-[16/10] overflow-hidden rounded-[22px] max-lg:-mt-16 lg:col-span-7 lg:rounded-[28px]"
+            >
+              <Image
+                src="/ny-nettside/hoegh-evi/hero.webp"
+                alt="Nettsiden til Höegh Evi på ulike enheter"
+                fill
+                className="scroll-zoom object-cover"
+                sizes="(max-width: 1024px) 100vw, 58vw"
+              />
+            </div>
+
+            <div data-reveal style={delay(120)} className="min-w-0 lg:col-span-5 lg:pl-4">
+              <span className="font-mono text-xs uppercase tracking-[0.1em] text-brand">
+                Kundecase · Skreddersydd nettside
+              </span>
+              <h2 className="mt-5 text-balance font-heading text-4xl font-normal leading-[1.08] tracking-[-0.02em] lg:text-[clamp(34px,2.5vw,44px)]">
+                Nettside for Höegh Evi
+              </h2>
+              <blockquote className="mt-6 text-[17px] italic leading-[1.6] text-ink-foreground/70">
+                «Takk for utmerket arbeid. Reboot har vært gjennomgående
+                positive og løsningsorienterte!»
+                <footer className="mt-2 not-italic text-[13.5px] text-ink-foreground/55">
+                  Per Øystein Feet, Global Operations &amp; Infrastructure,
+                  Höegh Evi
+                </footer>
+              </blockquote>
+              <ul className="mt-6 flex flex-wrap gap-2">
+                {["WordPress", "Webdesign", "Hosting & drift"].map((chip) => (
+                  <li
+                    key={chip}
+                    className="rounded-full bg-ink-foreground/10 px-3.5 py-1.5 text-[13.5px] text-ink-foreground/85"
+                  >
+                    {chip}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8">
+                <Link
+                  href="/ny-nettside/hoegh-evi"
+                  className="inline-flex items-center gap-2 text-base font-medium text-brand transition-[gap] duration-200 hover:gap-3.5"
+                >
+                  Les hele caset
+                  <ArrowUpRight className="size-4" aria-hidden />
+                </Link>
               </div>
             </div>
-          </div>
+          </section>
         </div>
-      </section>
 
-      <ServicesCta />
-      <SiteFooter />
+        <TjenesterCta />
+        <div className="home-band overflow-hidden bg-ink">
+          <SiteFooter />
+        </div>
+      </div>
     </main>
   )
 }

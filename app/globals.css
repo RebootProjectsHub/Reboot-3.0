@@ -278,6 +278,21 @@
     border-top-right-radius: 40px;
   }
 }
+/* A photo inside a band on phones and tablets: it runs to the band's edges
+   and takes the band's rounded top, instead of sitting as an inset card.
+   Put it first in the band, pull it up over the section padding with a
+   negative top margin, and give the band overflow hidden. */
+@media (max-width: 1023.98px) {
+  .band-bleed {
+    margin-inline: -1rem;
+    border-radius: 0;
+  }
+}
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .band-bleed {
+    margin-inline: -1.5rem;
+  }
+}
 @keyframes rv-marquee {
   to {
     transform: translateX(-50%);
@@ -484,4 +499,3 @@
     }
   }
 }
-

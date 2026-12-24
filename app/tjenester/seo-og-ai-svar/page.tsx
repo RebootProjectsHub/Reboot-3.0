@@ -6,6 +6,10 @@ import { Breadcrumbs } from "@/components/breadcrumbs"
 import { SiteFooter } from "@/components/site-footer"
 import { FaqList } from "@/components/faq-list"
 import { PricingCarousel } from "@/components/pricing-carousel"
+import { TjenesterCta } from "@/components/tjenester/tjenester-cta"
+import { RevealObserver } from "@/components/reveal"
+import { Words, delay } from "@/components/reveal-text"
+import { GuideLines } from "@/components/home/home-hero"
 import { pageMetadata } from "@/lib/seo"
 
 export const metadata = pageMetadata({
@@ -198,43 +202,35 @@ const faqSchema = {
 
 export default function SeoOgAiSvarPage() {
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className="page-wide relative min-h-screen bg-background text-foreground">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
+      <RevealObserver />
+      <GuideLines />
       <SiteHeader />
       <Breadcrumbs items={[{ label: "Tjenester", href: "/tjenester" }, { label: "SEO og AI-søk" }]} />
 
-      {/* Hero */}
-      <section className="relative mx-auto max-w-[820px] px-6 pb-14 pt-16 text-center sm:pb-16 sm:pt-24">
+      {/* Hero: one left-aligned stack */}
+      <section className="home-wrap pb-16 pt-10 lg:pb-28 lg:pt-16">
         <span
-          aria-hidden
-          className="absolute left-[6%] top-10 hidden text-[26px] leading-none text-brand/45 md:block"
+          style={delay(0)}
+          className="hero-fade inline-flex items-center rounded-full bg-secondary px-4 py-2 font-mono text-xs uppercase tracking-[0.18em] text-foreground"
         >
-          ✳︎
-        </span>
-        <span
-          aria-hidden
-          className="absolute right-[6%] top-14 hidden text-[20px] leading-none text-foreground/35 md:block"
-        >
-          ✦︎
-        </span>
-
-        <span className="inline-flex items-center rounded-full bg-secondary px-4 py-2 font-mono text-xs uppercase tracking-[0.18em] text-foreground">
           Synlighet &amp; søk
         </span>
-
-        <h1 className="mt-[18px] mb-[22px] text-balance font-heading text-[clamp(38px,5vw,60px)] font-normal leading-[1.05] tracking-[-0.02em] text-foreground">
-          SEO og AI-søk
+        <h1 className="hero-words mt-6 font-heading text-[clamp(38px,8vw,56px)] font-normal leading-[1.02] tracking-[-0.02em] text-foreground lg:mt-7 lg:text-[clamp(52px,3.9vw,68px)]">
+          <Words text="SEO og AI-søk" />
         </h1>
-
-        <p className="mx-auto max-w-[600px] text-pretty text-[19px] leading-[1.6] text-foreground/70">
+        <p
+          style={delay(350)}
+          className="hero-fade mt-5 max-w-[640px] text-pretty text-[19px] leading-[1.55] text-foreground/70 lg:mt-6 lg:text-xl lg:leading-[1.55]"
+        >
           God rangering på Google er ikke lenger nok. Vi sørger for at dere
           også dukker opp når folk spør ChatGPT, Claude og Gemini.
         </p>
-
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+        <div style={delay(500)} className="hero-fade mt-8">
           <a
             href="/gratis-analyse/"
             className="inline-flex items-center rounded-full bg-brand px-[30px] py-4 text-base font-light text-white transition-colors duration-200 hover:bg-[#F04A3A]"
@@ -244,21 +240,32 @@ export default function SeoOgAiSvarPage() {
         </div>
       </section>
 
-      {/* Editorial intro with stats */}
-      <section className="px-4 pt-7 pb-14 sm:px-6 lg:px-10">
-        <div className="mx-auto max-w-[1280px]">
-          <div className="relative overflow-hidden rounded-[var(--radius)] bg-ink px-8 py-12 text-ink-foreground sm:px-12 sm:py-14 lg:px-16">
-            <span
-              aria-hidden
-              className="absolute right-8 top-8 hidden text-[30px] leading-none text-ink-foreground/20 lg:block"
+      <div className="relative z-10">
+        {/* Why: full-width dark band, phone photo then the pitch */}
+        <div className="home-band bg-ink pb-7 text-ink-foreground max-lg:overflow-hidden lg:pb-10">
+          <section className="home-wrap py-16 lg:py-24">
+            <div
+              data-reveal
+              className="band-bleed relative aspect-[4/3] overflow-hidden rounded-[22px] max-lg:-mt-16 sm:aspect-[16/9] lg:aspect-[21/9] lg:rounded-[28px]"
             >
-              ✦︎
-            </span>
-            <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
-              <h2 className="text-balance font-heading text-[clamp(26px,3vw,38px)] font-normal leading-[1.15] tracking-[-0.02em] text-ink-foreground">
-                Bli funnet der kundene faktisk leter
+              <Image
+                src="/seo-ai-telefon.webp"
+                alt="Mobiltelefon på et trefat som viser et svar fra Gemini om hvilke tjenester Reboot leverer. Foto: Anita Austvika / Unsplash"
+                fill
+                priority
+                className="scroll-zoom object-cover object-[50%_12%]"
+                sizes="(max-width: 1440px) 100vw, 1360px"
+              />
+            </div>
+
+            <div className="mt-12 grid gap-x-10 gap-y-8 lg:mt-16 lg:grid-cols-12">
+              <h2
+                data-reveal="words"
+                className="text-balance font-heading text-4xl font-normal leading-[1.08] tracking-[-0.02em] lg:col-span-5 lg:text-[clamp(34px,2.5vw,44px)]"
+              >
+                <Words text="Bli funnet der kundene faktisk leter" />
               </h2>
-              <div>
+              <div data-reveal style={delay(150)} className="lg:col-span-6 lg:col-start-7">
                 <p className="text-[17px] leading-[1.7] text-ink-foreground/80">
                   Søk er i endring. Kundene dine googler fortsatt, men stadig
                   flere spør ChatGPT, Claude eller Gemini rett ut hvem de bør
@@ -272,212 +279,201 @@ export default function SeoOgAiSvarPage() {
                 </p>
               </div>
             </div>
-            <div className="mt-12 grid gap-8 border-t border-ink-foreground/15 pt-10 sm:grid-cols-3">
+
+            <div className="mt-14 grid gap-y-10 lg:mt-20 lg:grid-cols-3 lg:gap-x-10">
               {whyAiPoints.map((point, i) => (
-                <div key={point.title}>
-                  <span className="font-mono text-xs font-bold uppercase tracking-[0.1em] text-ink-foreground/45">
+                <div
+                  key={point.title}
+                  data-reveal
+                  style={delay(i * 100)}
+                  className="border-t border-ink-foreground/20 pt-7"
+                >
+                  <span className="font-mono text-xs tracking-[0.1em] text-brand">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <p className="mt-2 font-medium text-ink-foreground">
+                  <p className="mt-3 font-heading text-[24px] font-normal leading-[1.18] tracking-[-0.01em]">
                     {point.title}
                   </p>
-                  <p className="mt-1.5 text-[14.5px] leading-[1.6] text-ink-foreground/70">
+                  <p className="mt-2.5 max-w-[42ch] text-[15.5px] leading-[1.6] text-ink-foreground/75">
                     {point.body}
                   </p>
                 </div>
               ))}
             </div>
-          </div>
+          </section>
         </div>
-      </section>
 
-      {/* Numbered services list */}
-      <section className="px-4 py-6 sm:px-6 lg:px-10">
-        <div className="mx-auto max-w-[1280px]">
-          <span className="font-mono text-xs uppercase tracking-[0.12em] text-brand">
-            Spesialister på synlighet
-          </span>
-          <h2 className="mt-4 max-w-[720px] text-balance font-heading text-[clamp(28px,3.4vw,42px)] font-normal leading-[1.12] tracking-[-0.02em] text-foreground">
-            SEO- og GEO-tjenester fra Reboot
-          </h2>
-          <div className="mt-14 grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:items-center lg:gap-20">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius)] lg:sticky lg:top-24">
-              <Image
-                src="/team-whiteboard.jpg"
-                alt="Planlegging ved en tavle"
-                fill
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 40vw"
-              />
-              <span
-                aria-hidden
-                className="absolute -bottom-3 -right-3 hidden text-[46px] leading-none text-brand md:block"
-              >
-                ✦︎
+        {/* Services: sand band, photo beside the numbered list */}
+        <div className="home-band bg-card pb-7 max-lg:overflow-hidden lg:pb-10">
+          <section className="home-wrap py-16 max-lg:flex max-lg:flex-col lg:py-24">
+            <div className="max-lg:mt-12">
+              <span data-reveal className="block font-mono text-xs uppercase tracking-[0.12em] text-brand">
+                Spesialister på synlighet
               </span>
+              <h2
+                data-reveal="words"
+                className="mt-4 text-balance font-heading text-4xl font-normal leading-[1.08] tracking-[-0.02em] text-foreground lg:text-[clamp(34px,2.5vw,44px)]"
+              >
+                <Words text="SEO- og GEO-tjenester fra Reboot" />
+              </h2>
             </div>
-            <ol className="divide-y divide-border border-y border-border">
-              {services.map((service, i) => (
-                <li key={service.title} className="flex gap-6 py-7 sm:gap-10">
-                  <span className="font-mono text-xl font-normal leading-[1.3] text-brand sm:text-2xl">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <div>
-                    <h3 className="font-heading text-[20px] font-normal leading-[1.25] text-foreground sm:text-[22px]">
-                      {service.title}
-                    </h3>
-                    <p className="mt-2.5 text-[15.5px] leading-[1.65] text-foreground/70">
-                      {service.body}
-                    </p>
+
+            <div className="mt-12 grid gap-x-10 max-lg:contents lg:mt-16 lg:grid-cols-12 lg:items-start">
+              <div
+                data-reveal
+                className="band-bleed relative aspect-[4/3] overflow-hidden rounded-[22px] max-lg:order-first max-lg:-mt-16 sm:max-lg:aspect-[16/9] lg:sticky lg:top-28 lg:col-span-5 lg:aspect-[4/5] lg:rounded-[28px]"
+              >
+                <Image
+                  src="/team-whiteboard.jpg"
+                  alt="Planlegging ved en tavle"
+                  fill
+                  className="scroll-zoom object-cover"
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                />
+              </div>
+              <ol className="divide-y divide-foreground/15 border-y border-foreground/15 max-lg:mt-10 lg:col-span-6 lg:col-start-7">
+                {services.map((service, i) => (
+                  <li
+                    key={service.title}
+                    data-reveal
+                    style={delay(i * 80)}
+                    className="flex gap-6 py-7 sm:gap-10 lg:py-9"
+                  >
+                    <span className="font-mono text-xs leading-[2.2] tracking-[0.1em] text-brand">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <div>
+                      <h3 className="font-heading text-[22px] font-normal leading-[1.2] text-foreground lg:text-[26px]">
+                        {service.title}
+                      </h3>
+                      <p className="mt-2.5 max-w-[52ch] text-[15.5px] leading-[1.65] text-foreground/70">
+                        {service.body}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+        </div>
+
+        {/* Pricing */}
+        <div className="home-band bg-background pb-7 lg:pb-10">
+          <section id="priser" className="home-wrap scroll-mt-24 py-16 lg:py-24">
+            <div className="grid items-end gap-x-10 gap-y-5 lg:grid-cols-12">
+              <div className="lg:col-span-7">
+                <span data-reveal className="block font-mono text-xs uppercase tracking-[0.12em] text-brand">
+                  Synlighet &amp; vekst
+                </span>
+                <h2
+                  data-reveal
+                  style={delay(80)}
+                  className="mt-4 text-balance font-heading text-4xl font-normal leading-[1.08] tracking-[-0.02em] text-foreground lg:text-[clamp(34px,2.5vw,44px)]"
+                >
+                  Velg SEO-pakken som passer dere
+                </h2>
+              </div>
+              <p
+                data-reveal
+                style={delay(160)}
+                className="text-[17px] leading-[1.6] text-foreground/70 lg:col-span-5 lg:pb-1"
+              >
+                Vi tar oss av synlighet i både Google og AI-svar. Valg av pakke avgjør hvor raskt dere ser resultater og hvor godt posisjonene sitter over tid.
+              </p>
+            </div>
+
+            <div className="mt-12 lg:mt-16">
+              <PricingCarousel
+                initialIndex={Math.max(
+                  packages.findIndex((p) => p.highlighted),
+                  0,
+                )}
+                cards={packages.map((pkg) => ({
+                  key: pkg.name,
+                  node: <SeoPackageCard pkg={pkg} borderColor="border-brand" />,
+                }))}
+              />
+              <div className="hidden gap-6 sm:grid sm:grid-cols-3">
+                {packages.map((pkg, i) => (
+                  <div key={pkg.name} data-reveal style={delay(i * 100)}>
+                    <SeoPackageCard pkg={pkg} />
                   </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      {/* Pricing */}
-      <section id="priser" className="scroll-mt-24 px-4 py-14 sm:px-6 lg:px-10">
-        <div className="mx-auto max-w-[1280px]">
-          <span className="font-mono text-xs uppercase tracking-[0.12em] text-brand">
-            Synlighet &amp; vekst
-          </span>
-          <h2 className="mt-4 text-balance font-heading text-[clamp(28px,3.4vw,42px)] font-normal leading-[1.12] tracking-[-0.02em] text-foreground">
-            Velg SEO-pakken som passer dere
-          </h2>
-          <p className="mt-3 max-w-[56ch] text-[17px] leading-[1.6] text-foreground/70">
-            Vi tar oss av synlighet i både Google og AI-svar. Valg av pakke avgjør hvor raskt dere ser resultater og hvor godt posisjonene sitter over tid.
-          </p>
-
-          <div className="mt-10">
-            <PricingCarousel
-              initialIndex={Math.max(
-                packages.findIndex((p) => p.highlighted),
-                0,
-              )}
-              cards={packages.map((pkg) => ({
-                key: pkg.name,
-                node: <SeoPackageCard pkg={pkg} borderColor="border-brand" />,
-              }))}
-            />
-            <div className="hidden gap-[22px] sm:grid sm:grid-cols-3">
-              {packages.map((pkg) => (
-                <SeoPackageCard key={pkg.name} pkg={pkg} />
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
+          </section>
         </div>
-      </section>
 
-      {/* Referanse */}
-      <section className="px-4 py-14 sm:px-6 lg:px-10">
-        <div className="mx-auto grid max-w-[1180px] gap-12 lg:grid-cols-2 lg:items-center lg:gap-[60px]">
-          <div className="relative">
-            <div className="aspect-[4/3] overflow-hidden rounded-[var(--radius)]">
+        {/* Referanse: full-width dark band */}
+        <div className="home-band bg-ink pb-7 text-ink-foreground max-lg:overflow-hidden lg:pb-10">
+          <section className="home-wrap grid items-center gap-x-10 gap-y-10 py-16 lg:grid-cols-12 lg:py-24">
+            <div
+              data-reveal
+              className="band-bleed relative aspect-[4/3] overflow-hidden rounded-[22px] max-lg:-mt-16 sm:max-lg:aspect-[16/9] lg:col-span-6 lg:rounded-[28px]"
+            >
               <Image
                 src="/posts/synlighet-i-ai-svar/1.webp"
                 alt="Mobil med en mappe av AI-apper som ChatGPT, Gemini og Claude"
-                width={1200}
-                height={900}
-                className="size-full object-cover"
+                fill
+                className="scroll-zoom object-cover"
+                sizes="(max-width: 1024px) 100vw, 50vw"
               />
             </div>
-            <span
-              aria-hidden
-              className="absolute -left-2 -top-2 hidden text-[40px] leading-none text-foreground/50 md:block"
-            >
-              ✳︎
-            </span>
-          </div>
-          <div>
-            <blockquote className="text-balance font-heading text-[clamp(22px,2.6vw,28px)] leading-[1.35] tracking-[-0.01em] text-foreground">
-              «Vi dukker opp der vi skal nå og flere nye kunder har sagt at de fant oss via ChatGPT.»
-            </blockquote>
-            <p className="mt-6 font-medium text-foreground">
-              Arild Ramberg
-            </p>
-            <p className="mt-0.5 text-[14.5px] text-foreground/60">Ability Media</p>
-            <div className="mt-6">
-              <Link
-                href="/referanser"
-                className="inline-flex items-center gap-2 text-base font-medium text-brand transition-[gap] duration-200 hover:gap-3.5"
-              >
-                Se referanser
-                <ArrowUpRight className="size-4" aria-hidden />
-              </Link>
+            <div data-reveal style={delay(120)} className="lg:col-span-5 lg:col-start-8">
+              <blockquote className="text-balance font-heading text-[26px] font-light leading-[1.3] tracking-[-0.01em] lg:text-[clamp(26px,2.1vw,34px)]">
+                «Vi dukker opp der vi skal nå og flere nye kunder har sagt at de fant oss via ChatGPT.»
+              </blockquote>
+              <p className="mt-7 text-sm font-medium text-ink-foreground/85">Arild Ramberg</p>
+              <p className="mt-0.5 text-[13px] text-ink-foreground/55">Ability Media</p>
+              <div className="mt-7">
+                <Link
+                  href="/referanser"
+                  className="inline-flex items-center gap-2 text-base font-medium text-brand transition-[gap] duration-200 hover:gap-3.5"
+                >
+                  Se referanser
+                  <ArrowUpRight className="size-4" aria-hidden />
+                </Link>
+              </div>
             </div>
-          </div>
+          </section>
         </div>
-      </section>
 
-      {/* FAQ */}
-      <section className="px-6 pt-7 pb-16">
-        <div className="mx-auto max-w-[700px]">
-          <h2 className="text-center font-heading text-[clamp(26px,3vw,36px)] font-normal leading-[1.15] tracking-[-0.02em] text-foreground">
-            Ofte stilte spørsmål om SEO og AI-svar
-          </h2>
-          <div className="mt-8">
-            <FaqList
-              items={faqItems.map(({ question, answer }) => ({ question, answer }))}
-            />
-          </div>
-          <p className="mt-8 text-center text-[15.5px] leading-[1.65] text-foreground/70">
-            Les også:{" "}
-            <Link href="/sporsmal/synlig-i-chatgpt-og-ai-sok" className="text-brand underline-offset-4 hover:underline">
-              Hvorfor vises ikke bedriften min når folk spør ChatGPT?
-            </Link>{" "}
-            og{" "}
-            <Link href="/sporsmal/hjelp-til-synlighet-i-chatgpt-oslo" className="text-brand underline-offset-4 hover:underline">
-              Hvem kan hjelpe en liten bedrift i Oslo med å bli synlig i ChatGPT?
-            </Link>
-          </p>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="px-4 pb-[80px] pt-16 sm:px-6 lg:px-10 lg:pb-[100px]">
-        <div className="relative mx-auto max-w-[1280px] overflow-hidden rounded-[var(--radius)] border-[1.5px] border-border bg-[#fcf2ec] px-6 py-16 text-center sm:px-12">
-          <span
-            aria-hidden
-            className="absolute left-[8%] top-10 hidden text-[38px] leading-none text-brand/40 lg:block"
-          >
-            ✳︎
-          </span>
-          <span
-            aria-hidden
-            className="absolute bottom-8 right-[8%] hidden text-[30px] leading-none text-foreground/35 lg:block"
-          >
-            ✦︎
-          </span>
-
-          <h2 className="mx-auto max-w-[620px] text-balance font-heading text-[clamp(30px,3.8vw,46px)] font-normal leading-[1.08] tracking-[-0.02em] text-foreground">
-            Klar for å bli mer synlig?
-          </h2>
-          <p className="mx-auto mt-4 max-w-[460px] text-pretty text-lg leading-relaxed text-foreground/70">
-            Send oss en melding, så svarer vi i løpet av dagen. Uforpliktende,
-            selvfølgelig.
-          </p>
-
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
-            <a
-              href="/gratis-analyse/"
-              className="inline-flex items-center rounded-full bg-brand px-[30px] py-4 text-base font-light text-white transition-colors duration-200 hover:bg-[#F04A3A]"
+        {/* FAQ: heading left, list right */}
+        <div className="home-band bg-background pb-7 lg:pb-10">
+          <section className="home-wrap grid gap-x-10 gap-y-8 py-16 lg:grid-cols-12 lg:py-24">
+            <h2
+              data-reveal
+              className="text-balance font-heading text-4xl font-normal leading-[1.08] tracking-[-0.02em] text-foreground lg:sticky lg:top-28 lg:col-span-4 lg:self-start lg:text-[clamp(34px,2.5vw,44px)]"
             >
-              Få gratis synlighetsanalyse
-            </a>
-            <a
-              href="tel:+4797675848"
-              className="inline-flex items-center gap-2 text-base font-medium text-brand transition-[gap] duration-200 hover:gap-3.5"
-            >
-              97 67 58 48
-              <ArrowUpRight className="size-4" aria-hidden />
-            </a>
-          </div>
+              Ofte stilte spørsmål om SEO og AI-svar
+            </h2>
+            <div data-reveal style={delay(120)} className="lg:col-span-7 lg:col-start-6">
+              <FaqList
+                items={faqItems.map(({ question, answer }) => ({ question, answer }))}
+              />
+              <p className="mt-8 text-[15.5px] leading-[1.65] text-foreground/70">
+                Les også:{" "}
+                <Link href="/sporsmal/synlig-i-chatgpt-og-ai-sok" className="text-brand underline-offset-4 hover:underline">
+                  Hvorfor vises ikke bedriften min når folk spør ChatGPT?
+                </Link>{" "}
+                og{" "}
+                <Link href="/sporsmal/hjelp-til-synlighet-i-chatgpt-oslo" className="text-brand underline-offset-4 hover:underline">
+                  Hvem kan hjelpe en liten bedrift i Oslo med å bli synlig i ChatGPT?
+                </Link>
+              </p>
+            </div>
+          </section>
         </div>
-      </section>
 
-      <SiteFooter />
+        <TjenesterCta
+          title="Klar for å bli mer synlig?"
+          buttonLabel="Få gratis synlighetsanalyse"
+          buttonHref="/gratis-analyse/"
+        />
+        <div className="home-band overflow-hidden bg-ink">
+          <SiteFooter />
+        </div>
+      </div>
     </main>
   )
 }

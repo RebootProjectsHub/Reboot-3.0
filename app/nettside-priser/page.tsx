@@ -1,11 +1,14 @@
 import { SiteHeader } from "@/components/site-header"
 import { Breadcrumbs } from "@/components/breadcrumbs"
-import { PricingHero } from "@/components/pricing-hero"
-import { PricingNewSite } from "@/components/pricing-new-site"
-import { ServicesMaintenance } from "@/components/services-maintenance"
-import { PricingVisibilityCta } from "@/components/pricing-visibility-cta"
-import { PricingCta } from "@/components/pricing-cta"
+import { ServicesMaintenanceWide } from "@/components/services-maintenance"
 import { SiteFooter } from "@/components/site-footer"
+import { AnchorHighlight } from "@/components/anchor-highlight"
+import { RevealObserver } from "@/components/reveal"
+import { GuideLines } from "@/components/home/home-hero"
+import { PriserHero } from "@/components/priser/priser-hero"
+import { PriserNewSite } from "@/components/priser/priser-new-site"
+import { PriserVisibility } from "@/components/priser/priser-visibility"
+import { TjenesterCta } from "@/components/tjenester/tjenester-cta"
 import { pageMetadata } from "@/lib/seo"
 
 export const metadata = {
@@ -20,15 +23,22 @@ export const metadata = {
 
 export default function NettsidePriserPage() {
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className="page-wide relative min-h-screen bg-background text-foreground">
+      <RevealObserver />
+      <AnchorHighlight />
+      <GuideLines />
       <SiteHeader />
       <Breadcrumbs items={[{ label: "Priser" }]} />
-      <PricingHero />
-      <PricingNewSite />
-      <ServicesMaintenance />
-      <PricingVisibilityCta />
-      <PricingCta />
-      <SiteFooter />
+      <PriserHero />
+      <div className="relative z-10">
+        <PriserNewSite />
+        <ServicesMaintenanceWide />
+        <PriserVisibility />
+        <TjenesterCta />
+        <div className="home-band overflow-hidden bg-ink">
+          <SiteFooter />
+        </div>
+      </div>
     </main>
   )
 }
