@@ -1,10 +1,12 @@
 import { GoogleAnalytics } from '@next/third-parties/google'
 import type { Metadata, Viewport } from 'next'
 import { Space_Mono } from 'next/font/google'
+import Script from 'next/script'
 import { OpenAiMailtoLeads, OpenAiPixelPageViews } from '@/components/openai-pixel'
 import './globals.css'
 
 const GA_ID = 'G-MXHZHBQVMB'
+const CLARITY_ID = 'wjsym1p8l2'
 const OPENAI_PIXEL_ID = 'XW21DTQw698Emg3CaaF6P7'
 
 const spaceMono = Space_Mono({
@@ -112,6 +114,15 @@ export default function RootLayout({
         {process.env.NODE_ENV === 'production' && <OpenAiPixelPageViews />}
         {process.env.NODE_ENV === 'production' && <OpenAiMailtoLeads />}
         {children}
+        {process.env.NODE_ENV === 'production' && (
+          <Script id="clarity-script" strategy="afterInteractive">
+            {`(function(c,l,a,r,i,t,y){
+                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(window, document, "clarity", "script", "${CLARITY_ID}");`}
+          </Script>
+        )}
       </body>
       {process.env.NODE_ENV === 'production' && <GoogleAnalytics gaId={GA_ID} />}
     </html>
