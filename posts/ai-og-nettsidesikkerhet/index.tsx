@@ -135,7 +135,7 @@ export const post: Post = {
         .
       </p>
 
-      <PostImage src={`${IMG}/2.webp`} alt="Kvinne med målebånd rundt halsen som jobber på en bærbar PC i et syatelier" />
+      <PostImage src={`${IMG}/3.webp`} alt="Bærbar PC og mus på et mørkt trebord med en hvit stol foran" />
 
       <h2>Hva gjør du hvis du ikke vil følge med på dette selv?</h2>
       <p>
