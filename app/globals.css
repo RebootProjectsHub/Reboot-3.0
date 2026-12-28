@@ -56,18 +56,18 @@
 
 :root {
   color-scheme: light;
-  --background: #f4ece3;
+  --background: #fffaf5;
   --foreground: #4a1522;
   --white: #ffffff;
-  --card: #eee1d0;
+  --card: #f4ece3;
   --card-foreground: #4a1522;
-  --popover: #eee1d0;
+  --popover: #f4ece3;
   --popover-foreground: #4a1522;
   --primary: #4a1522;
   --primary-foreground: #f4ece3;
-  --secondary: #efdfce;
+  --secondary: #f4ece3;
   --secondary-foreground: #4a1522;
-  --muted: #efdfce;
+  --muted: #f4ece3;
   --muted-foreground: #7c5460;
   --accent: #f0604d;
   --accent-foreground: #4a1522;

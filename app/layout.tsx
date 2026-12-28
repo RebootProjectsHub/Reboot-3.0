@@ -72,7 +72,7 @@ const organizationSchema = {
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#F4ECE3',
+  themeColor: '#FFFAF5',
 }
 
 export default function RootLayout({
