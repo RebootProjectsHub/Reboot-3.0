@@ -14,7 +14,7 @@ export const post: Post = {
   excerpt: "AI har ikke skapt nye typer angrep på vanlige nettsider, men de kjente går raskere. Se hva tallene sier og fem ting en liten bedrift bør ha på plass.",
   image: `${IMG}/featured.webp`,
   thumbnail: `${IMG}/thumb.webp`,
-  imageAlt: "Rødt og hvitt fyrtårn og hvite trehus på et svaberg som speiler seg i vannet. Foto: Vidar Nordli-Mathisen / Unsplash",
+  imageAlt: "Rødt og hvitt fyrtårn med hvite hus på et skjær i havet, med fjell i bakgrunnen. Foto: Vidar Nordli-Mathisen / Unsplash",
   content: (
     <>
       <p>
