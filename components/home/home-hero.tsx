@@ -21,7 +21,7 @@ export function GuideLines() {
 export function HomeHero() {
   return (
     <>
-      <section id="top" className="home-wrap pb-12 pt-10 lg:pb-16 lg:pt-16">
+      <section id="top" className="home-wrap pb-14 pt-12 lg:pb-24 lg:pt-[88px]">
         <div className="grid items-end gap-x-10 gap-y-8 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <span
@@ -47,10 +47,10 @@ export function HomeHero() {
             >
               Moderne nettsider med fokus på synlighet på Google og AI-svar.
             </p>
-            <div style={delay(650)} className="hero-fade mt-7 flex flex-wrap items-center gap-[26px]">
+            <div style={delay(650)} className="hero-fade mt-7 flex items-center gap-4 sm:gap-[26px]">
               <a
                 href="/tjenester"
-                className="inline-flex items-center rounded-full bg-brand px-[30px] py-4 text-base font-light text-white transition-colors duration-200 hover:bg-[#F04A3A]"
+                className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-brand px-[22px] py-4 text-base font-light text-white transition-colors duration-200 hover:bg-[#F04A3A] sm:px-[30px]"
               >
                 Se våre tjenester
               </a>
@@ -59,7 +59,7 @@ export function HomeHero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="5,0 av 5 stjerner på Google – se anmeldelsene"
-                className="group inline-flex items-center gap-3.5 text-left"
+                className="group inline-flex min-w-0 items-center gap-3.5 text-left"
               >
                 <span className="flex flex-col items-start gap-[3px]">
                   <span aria-hidden className="flex items-center gap-1.5 text-[20px] leading-none text-brand">
@@ -77,7 +77,7 @@ export function HomeHero() {
                       </span>
                     </span>
                   </span>
-                  <span className="text-[13px] font-medium leading-[1.2] text-foreground/70">
+                  <span className="text-[12px] font-medium leading-[1.2] text-foreground/70 sm:text-[13px]">
                     Se anmeldelsene på Google
                   </span>
                 </span>
