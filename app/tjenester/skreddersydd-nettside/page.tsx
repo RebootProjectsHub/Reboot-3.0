@@ -229,7 +229,7 @@ export default function SkreddersyddNettsidePage() {
                   key={item.title}
                   data-reveal
                   style={delay(i * 100)}
-                  className="border-t border-ink-foreground/20 pt-7"
+                  className={`border-t border-ink-foreground/20 pt-7 ${i === 0 ? "max-lg:border-t-0 max-lg:pt-0" : ""}`}
                 >
                   <span className="font-mono text-xs uppercase tracking-[0.1em] text-brand">
                     {item.kicker}
