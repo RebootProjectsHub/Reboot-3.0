@@ -1,4 +1,5 @@
 import type { Post } from "@/posts/types"
+import { PostImage } from "@/components/post-image"
 import { PostCta } from "@/components/post-cta"
 
 const IMG = "/posts/ai-og-nettsidesikkerhet"
@@ -58,6 +59,8 @@ export const post: Post = {
         gir ingen grunn til panikk: Av 1&nbsp;061 sårbarheter funnet med hjelp av AI kunne
         VulnCheck bekrefte at 14 var utnyttet i virkelige angrep.
       </p>
+
+      <PostImage src={`${IMG}/1.webp`} alt="Gamle nøkler som henger tett i tett på en hvit vegg" />
 
       <h2>Norske myndigheter har hevet risikonivået</h2>
       <p>
@@ -131,6 +134,8 @@ export const post: Post = {
         </a>
         .
       </p>
+
+      <PostImage src={`${IMG}/2.webp`} alt="Kvinne med målebånd rundt halsen som jobber på en bærbar PC i et syatelier" />
 
       <h2>Hva gjør du hvis du ikke vil følge med på dette selv?</h2>
       <p>
