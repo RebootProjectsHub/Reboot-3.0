@@ -6,7 +6,7 @@ const IMG = "/posts/ai-og-nettsidesikkerhet"
 
 export const post: Post = {
   slug: "ai-og-nettsidesikkerhet",
-  title: "Nettsidesikkerhet for små bedrifter",
+  title: "Nettsidesikkerhet for bedrifter",
   metaTitle: "AI og nettsidesikkerhet",
   category: "Kunstig intelligens",
   date: "28. desember 2026",
