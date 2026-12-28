@@ -89,6 +89,10 @@ export function SiteHeader({ invertOverHero = false }: { invertOverHero?: boolea
     }
   }, [open])
 
+  // Submenu text colours: cream on the dark bar, ink on the light one.
+  const subText = inverted ? "text-ink-foreground" : "text-foreground"
+  const subMuted = inverted ? "text-ink-foreground/65" : "text-muted-foreground"
+
   return (
     <>
       <header
@@ -149,22 +153,30 @@ export function SiteHeader({ invertOverHero = false }: { invertOverHero?: boolea
                         (--radius-xs) corners. Intro column plus three image
                         cards; the intro is narrower below xl so the cards keep
                         a usable width at 1024px. */}
-                    <div className="grid grid-cols-[240px_repeat(3,minmax(0,1fr))] gap-2 rounded-xs border border-border bg-[#fcf2ec] p-2 xl:grid-cols-[300px_repeat(3,minmax(0,1fr))]">
-                      <div className="mr-2 flex flex-col justify-between border-r border-border py-3 pl-4 pr-6 xl:pr-8">
+                    <div
+                      className={`grid grid-cols-[240px_repeat(3,minmax(0,1fr))] gap-2 rounded-xs border p-2 xl:grid-cols-[300px_repeat(3,minmax(0,1fr))] ${
+                        inverted ? "border-ink-foreground/15 bg-ink" : "border-border bg-[#fcf2ec]"
+                      }`}
+                    >
+                      <div
+                        className={`mr-2 flex flex-col justify-between border-r py-3 pl-4 pr-6 xl:pr-8 ${
+                          inverted ? "border-ink-foreground/15" : "border-border"
+                        }`}
+                      >
                         <div>
-                          <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
+                          <span className={`font-mono text-[11px] uppercase tracking-[0.12em] ${subMuted}`}>
                             Reboot
                           </span>
-                          <p className="mb-2.5 mt-3 font-heading text-[26px] font-medium leading-[1.1] tracking-[-0.01em] text-foreground xl:text-[28px]">
+                          <p className={`mb-2.5 mt-3 font-heading text-[26px] font-medium leading-[1.1] tracking-[-0.01em] xl:text-[28px] ${subText}`}>
                             Våre tjenester
                           </p>
-                          <p className="max-w-[250px] text-[15px] leading-[1.5] text-muted-foreground">
+                          <p className={`max-w-[250px] text-[15px] leading-[1.5] ${subMuted}`}>
                             Nettside, synlighet i Google og AI-svar, alt fra ett team.
                           </p>
                         </div>
                         <a
                           href={link.href}
-                          className="w-fit text-[15px] font-medium text-foreground transition-colors hover:text-brand"
+                          className={`w-fit text-[15px] font-medium transition-colors hover:text-brand ${subText}`}
                         >
                           Se alle tjenester
                         </a>
@@ -173,7 +185,9 @@ export function SiteHeader({ invertOverHero = false }: { invertOverHero?: boolea
                         <a
                           key={child.href}
                           href={child.href}
-                          className="group/item flex flex-col gap-3 rounded-[8px] p-2 transition-colors hover:bg-secondary"
+                          className={`group/item flex flex-col gap-3 rounded-[8px] p-2 transition-colors ${
+                            inverted ? "hover:bg-ink-foreground/10" : "hover:bg-secondary"
+                          }`}
                         >
                           <Image
                             src={child.image}
@@ -184,16 +198,16 @@ export function SiteHeader({ invertOverHero = false }: { invertOverHero?: boolea
                           />
                           <span className="flex items-center justify-between gap-2 px-1 pb-1.5">
                             <span className="inline-flex items-baseline gap-2.5">
-                              <span className="shrink-0 font-mono text-[0.72rem] font-bold text-muted-foreground">
+                              <span className={`shrink-0 font-mono text-[0.72rem] font-bold ${subMuted}`}>
                                 {child.number}
                               </span>
-                              <span className="whitespace-nowrap text-[1.125rem] font-medium text-foreground transition-colors group-hover/item:text-brand">
+                              <span className={`whitespace-nowrap text-[1.125rem] font-medium transition-colors group-hover/item:text-brand ${subText}`}>
                                 {child.label}
                               </span>
                             </span>
                             <ArrowUpRight
                               aria-hidden
-                              className="size-4 shrink-0 text-foreground transition-colors group-hover/item:text-brand"
+                              className={`size-4 shrink-0 transition-colors group-hover/item:text-brand ${subText}`}
                             />
                           </span>
                         </a>

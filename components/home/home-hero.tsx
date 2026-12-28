@@ -15,18 +15,19 @@ export function GuideLines() {
   )
 }
 
-/** The text sits on the team photo, which starts right under the dark header
-    and fills the screen. From desktop up it pins there and the next band
-    slides up over it. */
+/** Dark hero under the dark header. From desktop up the text sits on the team
+    photo, which fills the screen, pins there and lets the next band slide up
+    over it. On smaller screens the photo is a block at the top that fades
+    into the dark colour, with the text below it. */
 export function HomeHero() {
   return (
     // The outer box is dark on desktop so the photo's curved corners sit on
     // the same colour as the dark header above it.
-    <div className="h-[calc(100svh-3.25rem)] min-h-[560px] bg-ink lg:sticky lg:top-20 lg:h-[calc(100svh-2.5rem)] lg:max-h-[1140px] lg:min-h-[640px]">
-    <div className="relative h-full overflow-hidden rounded-t-[28px] lg:rounded-t-[40px]">
+    <div className="bg-ink lg:sticky lg:top-20 lg:h-[calc(100svh-2.5rem)] lg:max-h-[1140px] lg:min-h-[640px]">
+    <div className="relative flex flex-col overflow-hidden rounded-t-[28px] lg:block lg:h-full lg:rounded-t-[40px]">
       <section
         id="top"
-        className="home-wrap absolute inset-x-0 bottom-[136px] z-10 sm:bottom-[68px] lg:bottom-[112px] lg:flex lg:items-end lg:justify-between lg:gap-10"
+        className="home-wrap relative z-10 -mt-14 pb-[68px] lg:absolute lg:inset-x-0 lg:bottom-[112px] lg:mt-0 lg:flex lg:items-end lg:justify-between lg:gap-10 lg:pb-0"
       >
         <div className="lg:max-w-[760px]">
           <span
@@ -51,7 +52,7 @@ export function HomeHero() {
           </p>
           <div style={delay(650)} className="hero-fade mt-7 flex items-center gap-4 sm:gap-[26px] lg:mt-8">
             <a
-              href="#tjenester"
+              href="/tjenester"
               className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-brand px-[22px] py-4 text-base font-light text-white transition-colors duration-200 hover:bg-[#F04A3A] sm:px-[30px]"
             >
               Se våre tjenester
@@ -87,7 +88,7 @@ export function HomeHero() {
           </div>
         </div>
 
-        <div className="hero-float hidden w-[420px] shrink-0 rounded-[20px] bg-card p-6 lg:block">
+        <div className="hidden w-[420px] shrink-0 rounded-[20px] bg-card p-6 lg:block">
           <div className="mb-[18px] flex items-center justify-between gap-4">
             <div className="flex gap-[3px]" aria-hidden="true">
               {Array.from({ length: 5 }).map((_, i) => (
@@ -122,10 +123,11 @@ export function HomeHero() {
         </div>
       </section>
 
-      {/* Photo: the whole stage. */}
+      {/* Photo: a block above the text on small screens, the whole stage from
+          desktop up. */}
       <div
         style={delay(700)}
-        className="hero-fade-in absolute inset-0 overflow-hidden"
+        className="hero-fade-in relative h-[32svh] min-h-[200px] overflow-hidden max-lg:order-first lg:absolute lg:inset-0 lg:h-auto"
       >
         <Image
           src="/team-band.webp"
@@ -138,7 +140,7 @@ export function HomeHero() {
         {/* Dark wash so the cream text reads on the photo. */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(42,12,20,0.9),rgba(42,12,20,0.66)_38%,rgba(42,12,20,0.3)_62%,rgba(42,12,20,0.05)_88%)]"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,#4a1522,rgba(74,21,34,0.7)_22%,rgba(74,21,34,0)_60%)] lg:bg-[linear-gradient(to_top,rgba(42,12,20,0.9),rgba(42,12,20,0.66)_38%,rgba(42,12,20,0.3)_62%,rgba(42,12,20,0.05)_88%)]"
         />
       </div>
     </div>
