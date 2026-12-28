@@ -101,8 +101,14 @@ export function HomeHero() {
           className="scroll-zoom aspect-[4/3] size-full object-cover object-[50%_22%] sm:aspect-[16/9] lg:aspect-auto"
         />
 
+        {/* Soft dark wash, strongest at the bottom, so the review box stands out. */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(to_top,rgba(42,12,20,0.5),rgba(42,12,20,0.14)_55%,rgba(42,12,20,0.04))] md:block"
+        />
+
         <div className="home-wrap absolute inset-x-0 bottom-16 hidden md:block lg:bottom-20">
-          <div className="hero-float max-w-[420px] rounded-[20px] bg-background p-6">
+          <div className="hero-float max-w-[420px] rounded-[20px] bg-card p-6">
             <div className="mb-[18px] flex items-center justify-between gap-4">
               <div className="flex gap-[3px]" aria-hidden="true">
                 {Array.from({ length: 5 }).map((_, i) => (
