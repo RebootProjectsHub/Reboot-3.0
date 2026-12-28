@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/tjenester/ai-radgivning/`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/tjenester/wordpress/`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/tjenester/woocommerce/`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE}/tjenester/vipps/`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/nettside-priser/`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE}/referanser/`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/om-oss/`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },

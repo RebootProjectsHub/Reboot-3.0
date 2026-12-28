@@ -9,4 +9,6 @@ export const techPages: Record<string, string> = {
   // Both spellings occur in case data and the tjenester chip list.
   WooCommerce: "/tjenester/woocommerce",
   Woocommerce: "/tjenester/woocommerce",
+  Vipps: "/tjenester/vipps",
+  "Vipps-abonnement": "/tjenester/vipps",
 }

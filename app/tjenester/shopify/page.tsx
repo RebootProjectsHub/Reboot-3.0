@@ -62,11 +62,13 @@ const faqItems = [
       <p>
         Ja. Vi har satt opp både Vipps-betaling og BankID-innlogging i Shopify
         for norske nettbutikker – blant annet for{" "}
-        <Link href="/ny-nettside/ditt-apotek-opera">Ditt Apotek</Link>.
+        <Link href="/ny-nettside/ditt-apotek-opera">Ditt Apotek</Link>. Se
+        hvordan vi setter opp{" "}
+        <Link href="/tjenester/vipps">Vipps-integrasjon</Link>.
       </p>
     ),
     plainAnswer:
-      "Ja. Vi har satt opp både Vipps-betaling og BankID-innlogging i Shopify for norske nettbutikker – blant annet for Ditt Apotek.",
+      "Ja. Vi har satt opp både Vipps-betaling og BankID-innlogging i Shopify for norske nettbutikker – blant annet for Ditt Apotek. Se hvordan vi setter opp Vipps-integrasjon.",
   },
   {
     question: "Kan dere flytte en eksisterende nettbutikk til Shopify?",

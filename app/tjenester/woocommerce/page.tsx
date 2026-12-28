@@ -86,7 +86,9 @@ const faqItems = [
       <p>
         Ja, WooCommerce har en egen Vipps-integrasjon, og vi har satt den opp
         for en rekke norske nettbutikker. Du kan også kombinere Vipps med
-        kortbetaling i samme kasse. Les mer i artikkelen vår om{" "}
+        kortbetaling i samme kasse. Se hvordan vi setter opp{" "}
+        <Link href="/tjenester/vipps">Vipps-integrasjon</Link>, eller les
+        artikkelen vår om{" "}
         <Link href="/trender/nettside-med-vipps-betaling">
           Vipps-betaling på nettsiden
         </Link>
@@ -94,7 +96,7 @@ const faqItems = [
       </p>
     ),
     plainAnswer:
-      "Ja, WooCommerce har en egen Vipps-integrasjon, og vi har satt den opp for en rekke norske nettbutikker. Du kan også kombinere Vipps med kortbetaling i samme kasse. Les mer i artikkelen vår om Vipps-betaling på nettsiden.",
+      "Ja, WooCommerce har en egen Vipps-integrasjon, og vi har satt den opp for en rekke norske nettbutikker. Du kan også kombinere Vipps med kortbetaling i samme kasse. Se hvordan vi setter opp Vipps-integrasjon, eller les artikkelen vår om Vipps-betaling på nettsiden.",
   },
   {
     question: "Kan WooCommerce håndtere medlemskap, abonnement og booking?",

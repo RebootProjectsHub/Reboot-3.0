@@ -93,7 +93,8 @@ export const post: Post = {
         inkludert testing og tilpasning.
       </p>
       <p>
-        Vi hjelper gjerne med hele prosessen, fra aktivering til ferdig integrasjon. I
+        Vi hjelper gjerne med hele prosessen, fra aktivering til ferdig{" "}
+        <a href="/tjenester/vipps">Vipps-integrasjon</a>. I
         noen tilfeller setter vi også opp testmiljøer slik at kunden selv kan prøve
         betalingsflyten før lansering.
       </p>
