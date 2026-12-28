@@ -327,7 +327,7 @@ export default function SeoOgAiSvarPage() {
                   src="/team-whiteboard.jpg"
                   alt="Planlegging ved en tavle"
                   fill
-                  className="scroll-zoom object-cover"
+                  className="scroll-zoom object-cover max-lg:object-[50%_22%]"
                   sizes="(max-width: 1024px) 100vw, 40vw"
                 />
               </div>
