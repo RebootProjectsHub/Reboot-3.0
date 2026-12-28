@@ -26,11 +26,11 @@ export default function Page() {
   return (
     <main className="page-wide relative min-h-screen bg-background text-foreground">
       <RevealObserver />
-      <SiteHeader />
+      <SiteHeader invertOverHero />
       <GuideLines />
       <HomeHero />
       {/* Everything below slides up over the pinned hero photo. */}
-      <div className="relative z-10">
+      <div data-header-light className="relative z-10">
         <HomeServices />
         <HomeDarkBand />
         <HomeCoffee />

@@ -42,20 +42,30 @@ const navLinks: NavLink[] = [
   { label: "Om oss", href: "/om-oss" },
 ]
 
-export function SiteHeader() {
+/** `invertOverHero`: the bar is dark with cream text until the element marked
+    `data-header-light` reaches it, then it turns light like on other pages. */
+export function SiteHeader({ invertOverHero = false }: { invertOverHero?: boolean }) {
   const [open, setOpen] = useState(false)
   const [subOpen, setSubOpen] = useState(true)
   const [hidden, setHidden] = useState(false)
+  const [inverted, setInverted] = useState(invertOverHero)
   const lastScrollY = useRef(0)
 
   useEffect(() => {
     let raf = 0
+    const updateInverted = () => {
+      if (!invertOverHero) return
+      const light = document.querySelector("[data-header-light]")
+      setInverted(light ? light.getBoundingClientRect().top > 80 : false)
+    }
+    updateInverted()
     const handleScroll = () => {
       cancelAnimationFrame(raf)
       raf = requestAnimationFrame(() => {
         const currentY = window.scrollY
         setHidden(currentY > 80 && currentY > lastScrollY.current)
         lastScrollY.current = currentY
+        updateInverted()
       })
     }
     window.addEventListener("scroll", handleScroll, { passive: true })
@@ -63,7 +73,7 @@ export function SiteHeader() {
       window.removeEventListener("scroll", handleScroll)
       cancelAnimationFrame(raf)
     }
-  }, [])
+  }, [invertOverHero])
 
   // The open mobile menu covers the screen: stop the page behind it from
   // scrolling, and close it if the window grows to the desktop layout.
@@ -82,8 +92,8 @@ export function SiteHeader() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transform-gpu transition-transform duration-300 ease-in-out lg:translate-y-0 ${
-          open ? "bg-ink lg:bg-background" : "bg-background"
+        className={`fixed inset-x-0 top-0 z-50 transform-gpu transition-[transform,background-color] duration-300 ease-in-out lg:translate-y-0 ${
+          inverted ? "bg-ink" : open ? "bg-ink lg:bg-background" : "bg-background"
         } ${hidden && !open ? "-translate-y-full" : "translate-y-0"}`}
       >
         <div className="relative mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-6 px-4 sm:px-6 lg:px-10">
@@ -93,16 +103,16 @@ export function SiteHeader() {
               alt="Reboot"
               width={200}
               height={52}
-              className={`h-8 w-auto ${open ? "max-lg:hidden" : ""}`}
+              className={`h-8 w-auto ${inverted ? "hidden" : open ? "max-lg:hidden" : ""}`}
               priority
             />
-            {open && (
+            {(open || inverted) && (
               <Image
                 src="/Reboot-cream.svg"
                 alt="Reboot"
                 width={200}
                 height={52}
-                className="h-8 w-auto lg:hidden"
+                className={`h-8 w-auto ${inverted ? "" : "lg:hidden"}`}
               />
             )}
           </a>
@@ -118,7 +128,9 @@ export function SiteHeader() {
                 <div key={link.label} className="group flex h-20 items-center">
                   <a
                     href={link.href}
-                    className="inline-flex items-center gap-1 text-[0.95rem] font-medium text-foreground/80 transition-colors hover:text-brand group-hover:text-brand group-focus-within:text-brand"
+                    className={`inline-flex items-center gap-1 text-[0.95rem] font-medium transition-colors hover:text-brand group-hover:text-brand group-focus-within:text-brand ${
+                      inverted ? "text-ink-foreground/85" : "text-foreground/80"
+                    }`}
                   >
                     {link.label}
                     <ChevronDown
@@ -193,7 +205,9 @@ export function SiteHeader() {
                 <a
                   key={link.label}
                   href={link.href}
-                  className="text-[0.95rem] font-medium text-foreground/80 transition-colors hover:text-brand"
+                  className={`text-[0.95rem] font-medium transition-colors hover:text-brand ${
+                    inverted ? "text-ink-foreground/85" : "text-foreground/80"
+                  }`}
                 >
                   {link.label}
                 </a>
@@ -204,7 +218,9 @@ export function SiteHeader() {
           <div className="hidden items-center lg:flex">
             <a
               href="/kontakt"
-              className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-normal text-ink-foreground transition-opacity hover:opacity-85"
+              className={`group inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-normal transition-[opacity,background-color,color] duration-300 hover:opacity-85 ${
+                inverted ? "bg-ink-foreground text-ink" : "bg-ink text-ink-foreground"
+              }`}
             >
               <span aria-hidden="true" className="doodle-sparkle text-brand">
                 <span className="doodle-star">✦︎</span>
@@ -218,7 +234,11 @@ export function SiteHeader() {
           <div className="flex items-center gap-3 lg:hidden">
             <a
               href="/kontakt"
-className={`w-fit items-center gap-1.5 rounded-full border border-foreground/20 px-5 py-2.5 text-sm font-normal text-foreground transition-colors hover:bg-secondary ${
+className={`w-fit items-center gap-1.5 rounded-full border px-5 py-2.5 text-sm font-normal transition-colors ${
+                inverted
+                  ? "border-ink-foreground/25 text-ink-foreground"
+                  : "border-foreground/20 text-foreground hover:bg-secondary"
+              } ${
                 open ? "hidden" : "inline-flex"
               }`}
             >
@@ -229,7 +249,7 @@ className={`w-fit items-center gap-1.5 rounded-full border border-foreground/20 
               type="button"
               onClick={() => setOpen((v) => !v)}
 className={`inline-flex size-11 shrink-0 items-center justify-center rounded-full border ${
-                open ? "border-ink-foreground/25 text-ink-foreground" : "border-border text-foreground"
+                open || inverted ? "border-ink-foreground/25 text-ink-foreground" : "border-border text-foreground"
               }`}
               aria-label={open ? "Lukk meny" : "Åpne meny"}
               aria-expanded={open}

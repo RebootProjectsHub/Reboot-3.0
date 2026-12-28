@@ -15,15 +15,18 @@ export function GuideLines() {
   )
 }
 
-/** From desktop up the text sits on the team photo, which starts right under
-    the header, pins there and lets the next band slide up over it. On smaller
-    screens the text comes first on the page colour and the photo follows. */
+/** The text sits on the team photo, which starts right under the dark header
+    and fills the screen. From desktop up it pins there and the next band
+    slides up over it. */
 export function HomeHero() {
   return (
-    <div className="relative lg:sticky lg:top-20 lg:h-[calc(100svh-2.5rem)] lg:max-h-[1140px] lg:min-h-[640px] lg:overflow-hidden lg:rounded-t-[40px]">
+    // The outer box is dark on desktop so the photo's curved corners sit on
+    // the same colour as the dark header above it.
+    <div className="h-[calc(100svh-3.25rem)] min-h-[560px] bg-ink lg:sticky lg:top-20 lg:h-[calc(100svh-2.5rem)] lg:max-h-[1140px] lg:min-h-[640px]">
+    <div className="relative h-full overflow-hidden rounded-t-[28px] lg:rounded-t-[40px]">
       <section
         id="top"
-        className="home-wrap pb-14 pt-12 lg:absolute lg:inset-x-0 lg:bottom-[112px] lg:z-10 lg:flex lg:items-end lg:justify-between lg:gap-10 lg:py-0"
+        className="home-wrap absolute inset-x-0 bottom-[136px] z-10 sm:bottom-[68px] lg:bottom-[112px] lg:flex lg:items-end lg:justify-between lg:gap-10"
       >
         <div className="lg:max-w-[760px]">
           <span
@@ -32,7 +35,7 @@ export function HomeHero() {
           >
             Nydalen, Oslo
           </span>
-          <h1 className="hero-words mt-6 text-balance font-heading text-[clamp(36px,6vw,52px)] font-normal leading-[1.03] tracking-[-0.02em] text-foreground lg:mt-7 lg:text-[clamp(54px,4.2vw,72px)] lg:text-ink-foreground">
+          <h1 className="hero-words mt-6 text-balance font-heading text-[clamp(36px,6vw,52px)] font-normal leading-[1.03] tracking-[-0.02em] text-ink-foreground lg:mt-7 lg:text-[clamp(54px,4.2vw,72px)]">
             <span className="lg:block">
               <Words text="Én partner for alt" />
             </span>
@@ -42,7 +45,7 @@ export function HomeHero() {
           </h1>
           <p
             style={delay(500)}
-            className="hero-fade mt-5 max-w-[460px] text-pretty text-[19px] leading-[1.55] text-foreground/70 lg:mt-6 lg:text-ink-foreground/90"
+            className="hero-fade mt-5 max-w-[460px] text-pretty text-[19px] leading-[1.55] text-ink-foreground/90 lg:mt-6"
           >
             Moderne nettsider med fokus på synlighet på Google og AI-svar.
           </p>
@@ -76,7 +79,7 @@ export function HomeHero() {
                     </span>
                   </span>
                 </span>
-                <span className="text-[12px] font-medium leading-[1.2] text-foreground/70 sm:text-[13px] lg:text-ink-foreground/90">
+                <span className="text-[12px] font-medium leading-[1.2] text-ink-foreground/90 sm:text-[13px]">
                   Se anmeldelsene på Google
                 </span>
               </span>
@@ -119,11 +122,10 @@ export function HomeHero() {
         </div>
       </section>
 
-      {/* Photo: a block under the text on small screens, the whole stage from
-          desktop up. */}
+      {/* Photo: the whole stage. */}
       <div
         style={delay(700)}
-        className="hero-fade-in relative overflow-hidden rounded-t-[28px] lg:absolute lg:inset-0 lg:rounded-none"
+        className="hero-fade-in absolute inset-0 overflow-hidden"
       >
         <Image
           src="/team-band.webp"
@@ -131,14 +133,15 @@ export function HomeHero() {
           width={1966}
           height={1002}
           priority
-          className="scroll-zoom aspect-[4/3] size-full object-cover object-[50%_22%] sm:aspect-[16/9] lg:aspect-auto lg:object-[50%_18%]"
+          className="scroll-zoom size-full origin-top object-cover object-[62%_18%] lg:object-top"
         />
         {/* Dark wash so the cream text reads on the photo. */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(to_top,rgba(42,12,20,0.9),rgba(42,12,20,0.66)_38%,rgba(42,12,20,0.3)_62%,rgba(42,12,20,0.05)_88%)] lg:block"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(42,12,20,0.9),rgba(42,12,20,0.66)_38%,rgba(42,12,20,0.3)_62%,rgba(42,12,20,0.05)_88%)]"
         />
       </div>
+    </div>
     </div>
   )
 }
