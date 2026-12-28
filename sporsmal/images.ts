@@ -104,4 +104,11 @@ export const qaImages: Record<string, QaImage> = {
     "bloudekp",
     "wHYmI9rFF2c",
   ),
+  "hjelp-med-sikkerhet-wordpress-oslo": unsplash(
+    "hjelp-med-sikkerhet-wordpress-oslo",
+    "Rusten hengelås på en blåmalt tredør",
+    "Jornada Produtora",
+    "jornadaprodutora",
+    "q2Zk10NBnsA",
+  ),
 }
