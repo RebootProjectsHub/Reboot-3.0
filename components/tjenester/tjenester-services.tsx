@@ -1,9 +1,8 @@
-import Image from "next/image"
-import { ArrowUpRight } from "lucide-react"
 import { delay } from "@/components/reveal-text"
+import { TjenesterServiceList, type TjenesterService } from "@/components/tjenester/tjenester-service-list"
 import { techPages } from "@/lib/tech-links"
 
-const services = [
+const services: TjenesterService[] = [
   {
     id: "skreddersydd-nettside",
     number: "01",
@@ -11,6 +10,9 @@ const services = [
     title: "Skreddersydd nettside",
     href: "/tjenester/skreddersydd-nettside",
     image: "/meny/ny-nettside.webp",
+    description:
+      "Raske, moderne nettsider og nettbutikker som gjør besøkende til kunder. Ny side fra bunnen eller nytt liv til den du har.",
+    largeImage: "/skreddersydd-nettside-laptop.webp",
   },
   {
     id: "seo-og-ai-svar",
@@ -19,6 +21,9 @@ const services = [
     title: "SEO og AI-svar",
     href: "/tjenester/seo-og-ai-svar",
     image: "/meny/seo-geo.webp",
+    description:
+      "God rangering på Google er ikke lenger nok. Vi sørger for at dere også dukker opp når folk spør ChatGPT, Claude og Gemini.",
+    largeImage: "/seo-ai-telefon.webp",
   },
   {
     id: "ai-radgivning",
@@ -27,6 +32,9 @@ const services = [
     title: "AI-rådgivning",
     href: "/tjenester/ai-radgivning",
     image: "/team-meeting.webp",
+    description:
+      "Bruker dere AI, men uten en felles plan? Vi hjelper små og mellomstore bedrifter å finne ut hvor AI faktisk gir verdi.",
+    largeImage: "/team-meeting.webp",
   },
 ]
 
@@ -44,57 +52,12 @@ const digitalTech = [
 const chipClass =
   "inline-flex rounded-full border px-5 py-2.5 text-[15px] font-medium text-foreground/85"
 
-/** Full-width dark band: the three services as large rows, each with its
-    photo, inside the container. The ids are anchor targets from other pages. */
+/** Full-width dark band: the three services with one large photo. */
 export function TjenesterServices() {
   return (
     <div className="home-band bg-ink pb-7 text-ink-foreground lg:pb-10">
-      <section className="home-wrap py-10 lg:py-16">
-        {services.map((service, i) => (
-          <div key={service.id}>
-            {i > 0 && (
-              <span
-                aria-hidden
-                data-reveal="line"
-                className="block h-px origin-left bg-ink-foreground/15"
-              />
-            )}
-            <a
-              id={service.id}
-              href={service.href}
-              data-reveal
-              style={delay(i * 100)}
-              className="group grid scroll-mt-28 grid-cols-[104px_1fr_auto] items-center gap-x-5 rounded-[22px] border-[1.5px] border-transparent py-6 sm:grid-cols-[180px_1fr_auto] sm:gap-x-8 lg:grid-cols-12 lg:gap-x-10 lg:py-9"
-            >
-              <span
-                aria-hidden
-                className="hidden font-mono text-xs tracking-[0.12em] text-brand lg:col-span-1 lg:block"
-              >
-                {service.number}
-              </span>
-              <span className="relative block aspect-[16/11] overflow-hidden rounded-[14px] lg:col-span-3 lg:rounded-[18px]">
-                <Image
-                  src={service.image}
-                  alt=""
-                  fill
-                  sizes="(max-width: 1024px) 180px, 25vw"
-                  className="object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-[1.05]"
-                />
-              </span>
-              <span className="block transition-transform duration-300 ease-out lg:col-span-6 lg:col-start-6 lg:group-hover:translate-x-2">
-                <span className="block font-mono text-[11px] uppercase tracking-[0.12em] text-brand sm:text-xs">
-                  {service.kicker}
-                </span>
-                <h3 className="mt-2 font-heading text-[22px] font-normal leading-[1.12] tracking-[-0.01em] sm:text-[30px] lg:mt-3 lg:text-[clamp(34px,2.6vw,46px)]">
-                  {service.title}
-                </h3>
-              </span>
-              <span className="inline-flex size-10 shrink-0 items-center justify-center justify-self-end rounded-full bg-ink-foreground/10 text-ink-foreground transition-[background-color,transform] duration-300 group-hover:rotate-45 group-hover:bg-brand group-hover:text-white lg:col-span-1 lg:size-12">
-                <ArrowUpRight className="size-[18px] lg:size-5" aria-hidden />
-              </span>
-            </a>
-          </div>
-        ))}
+      <section className="home-wrap py-10 lg:py-20">
+        <TjenesterServiceList services={services} />
       </section>
     </div>
   )
