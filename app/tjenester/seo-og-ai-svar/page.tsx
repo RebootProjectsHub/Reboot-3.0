@@ -259,7 +259,7 @@ export default function SeoOgAiSvarPage() {
             </div>
             <p
               data-reveal
-              className="mt-5 font-mono text-xs uppercase tracking-[0.14em] text-ink-foreground/60"
+              className="mt-4 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-foreground/60 sm:mt-5 sm:text-xs sm:tracking-[0.14em]"
             >
               Kunden vår Ved På Døra, anbefalt av KI
             </p>
