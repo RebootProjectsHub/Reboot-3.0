@@ -49,6 +49,7 @@ export function SiteHeader({ invertOverHero = false }: { invertOverHero?: boolea
   const [subOpen, setSubOpen] = useState(true)
   const [hidden, setHidden] = useState(false)
   const [inverted, setInverted] = useState(invertOverHero)
+  const [atTop, setAtTop] = useState(true)
   const lastScrollY = useRef(0)
 
   useEffect(() => {
@@ -65,6 +66,7 @@ export function SiteHeader({ invertOverHero = false }: { invertOverHero?: boolea
         const currentY = window.scrollY
         setHidden(currentY > 80 && currentY > lastScrollY.current)
         lastScrollY.current = currentY
+        setAtTop(currentY < 4)
         updateInverted()
       })
     }
@@ -100,6 +102,24 @@ export function SiteHeader({ invertOverHero = false }: { invertOverHero?: boolea
           inverted ? "bg-ink" : open ? "bg-ink lg:bg-background" : "bg-background"
         } ${hidden && !open ? "-translate-y-full" : "translate-y-0"}`}
       >
+        {/* The hero photo casts a shadow up onto the dark bar. The box
+            sits where the photo's rounded top is; only its shadow shows. Below
+            lg the photo scrolls away, so there it shows at the page top only. */}
+        {invertOverHero && (
+          // The wrapper fades in with the photo (same animation and delay as
+          // in home-hero); the inner box handles showing and hiding after that.
+          <div
+            aria-hidden
+            style={{ "--d": "700ms" } as React.CSSProperties}
+            className="hero-fade-in pointer-events-none absolute inset-x-0 top-full h-10 [clip-path:inset(-80px_0_20px_0)]"
+          >
+            <div
+              className={`size-full rounded-t-[28px] shadow-[0_-10px_30px_rgba(18,4,9,0.38)] transition-opacity duration-300 lg:rounded-t-[40px] ${
+                !inverted || open ? "opacity-0" : atTop ? "opacity-100" : "opacity-0 lg:opacity-100"
+              }`}
+            />
+          </div>
+        )}
         <div className="relative mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-6 px-4 sm:px-6 lg:px-10">
           <a href="/" className="flex items-center" aria-label="Reboot forside">
             <Image
