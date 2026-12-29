@@ -250,7 +250,7 @@ export default function SeoOgAiSvarPage() {
             >
               <Image
                 src="/seo-ai-telefon.webp"
-                alt="Mobiltelefon på et trefat som viser et svar fra Gemini om hvilke tjenester Reboot leverer. Foto: Anita Austvika / Unsplash"
+                alt="Mobiltelefon på et trefat der Gemini anbefaler Ved På Døra til en som spør hvem som leverer ved hjem i Oslo. Foto: Anita Austvika / Unsplash"
                 fill
                 priority
                 className="scroll-zoom object-cover object-[50%_12%]"
