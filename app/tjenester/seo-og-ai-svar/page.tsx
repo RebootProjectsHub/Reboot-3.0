@@ -257,6 +257,12 @@ export default function SeoOgAiSvarPage() {
                 sizes="(max-width: 1440px) 100vw, 1360px"
               />
             </div>
+            <p
+              data-reveal
+              className="mt-5 font-mono text-xs uppercase tracking-[0.14em] text-ink-foreground/60"
+            >
+              Kunden vår Ved På Døra, anbefalt av KI
+            </p>
 
             <div className="mt-12 grid gap-x-10 gap-y-8 lg:mt-16 lg:grid-cols-12">
               <h2
