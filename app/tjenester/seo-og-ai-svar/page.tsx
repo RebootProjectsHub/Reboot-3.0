@@ -261,7 +261,9 @@ export default function SeoOgAiSvarPage() {
               data-reveal
               className="mt-4 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-foreground/60 sm:mt-5 sm:text-xs sm:tracking-[0.14em]"
             >
-              Kunden vår Ved På Døra, anbefalt av KI
+              Kunden vår{" "}
+              <span className="font-medium text-ink-foreground">Ved På Døra</span>,
+              anbefalt av KI
             </p>
 
             <div className="mt-12 grid gap-x-10 gap-y-8 lg:mt-16 lg:grid-cols-12">
