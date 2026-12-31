@@ -5,18 +5,18 @@ import { references } from "@/cases/references"
 import { getCase } from "@/cases"
 import { Words, delay } from "@/components/reveal-text"
 
-/** Desktop column spans, repeating every five cases: a row of two (7 + 5),
-    a row of three, then a row of two the other way round (5 + 7), a row of
+/** Desktop column spans, repeating every five cases: a row of two (5 + 7),
+    a row of three, then a row of two the other way round (7 + 5), a row of
     three, and so on. `row` is the card's place in its row, for the reveal
     stagger. */
 const layout = [
-  { span: "lg:col-span-7", row: 0 },
-  { span: "lg:col-span-5", row: 1 },
+  { span: "lg:col-span-5", row: 0 },
+  { span: "lg:col-span-7", row: 1 },
   { span: "lg:col-span-4", row: 0 },
   { span: "lg:col-span-4", row: 1 },
   { span: "lg:col-span-4", row: 2 },
-  { span: "lg:col-span-5", row: 0 },
-  { span: "lg:col-span-7", row: 1 },
+  { span: "lg:col-span-7", row: 0 },
+  { span: "lg:col-span-5", row: 1 },
   { span: "lg:col-span-4", row: 0 },
   { span: "lg:col-span-4", row: 1 },
   { span: "lg:col-span-4", row: 2 },
