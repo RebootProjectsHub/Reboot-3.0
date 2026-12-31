@@ -42,9 +42,14 @@ export function HomeTestimonials() {
           </div>
         </div>
 
-        <figure data-reveal style={delay(120)} className="min-w-0 lg:col-span-8">
+        <figure
+          data-reveal
+          style={delay(120)}
+          className="min-w-0 border-t border-foreground/15 pt-8 lg:col-span-8 lg:border-0 lg:pt-0"
+        >
           <div className="flex items-center gap-4">
-            <div className="flex" aria-hidden="true">
+            {/* Stacked under the Google rating these would be a second row of stars. */}
+            <div className="hidden lg:flex" aria-hidden="true">
               {Array.from({ length: 5 }).map((_, i) => (
                 <Star key={i} className="size-5 fill-brand text-brand" />
               ))}
