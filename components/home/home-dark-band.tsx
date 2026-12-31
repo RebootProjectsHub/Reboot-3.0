@@ -26,10 +26,9 @@ const projects: Project[] = [
   {
     kicker: "Ditt Apotek",
     title: "Shopify nettbutikk med Vipps og BankID for Ditt Apotek",
-    image: "/ny-nettside/ditt-apotek-opera/skjerm-1.webp",
+    image: "/referanser/ditt-apotek-card.webp",
     href: "/ny-nettside/ditt-apotek-opera",
     span: "lg:col-span-7",
-    position: "object-top",
   },
   {
     kicker: "Höegh EVI",
