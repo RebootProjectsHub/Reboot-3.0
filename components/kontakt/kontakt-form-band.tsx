@@ -6,18 +6,18 @@ import { delay } from "@/components/reveal-text"
 const MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=Reboot+Norge+AS%2C+Sandakerveien+138%2C+0484+Oslo"
 
-/** Full-width dark band with two equal halves: the contact form, and the
+/** Full-width cream band with two equal halves: the contact form, and the
     photo of the office building with the address on a small card. From
     desktop up the photo fills its half and the card lies in its lower left
     corner; below that the address follows under the photo. */
 export function KontaktFormBand() {
   return (
-    <div className="home-band bg-ink pb-7 lg:pb-10">
+    <div className="home-band bg-card pb-7 lg:pb-10">
       <section
         id="kontakt"
         className="home-wrap grid scroll-mt-28 gap-5 py-10 lg:grid-cols-2 lg:gap-6 lg:py-20"
       >
-        <div data-reveal className="[&>form]:h-full">
+        <div data-reveal className="[&>form]:h-full [&>form]:bg-background">
           <ContactForm />
         </div>
 
