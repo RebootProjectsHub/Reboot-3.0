@@ -6,8 +6,8 @@ const valueClass =
   "mt-2 block font-heading text-[26px] font-normal leading-[1.15] tracking-[-0.01em] lg:mt-3 lg:text-[clamp(28px,2.3vw,38px)]"
 const rowClass = "border-t border-ink-foreground/15 py-6 lg:py-8"
 
-/** Full-width dark band: e-mail, phone and org. number as large open text on
-    the left, the contact form on the right. */
+/** Full-width dark band: e-mail and phone as large open text on the left with
+    the org. number as a small line under them, the contact form on the right. */
 export function KontaktFormBand() {
   return (
     <div className="home-band bg-ink pb-7 text-ink-foreground lg:pb-10">
@@ -38,9 +38,9 @@ export function KontaktFormBand() {
               </a>
             </dd>
           </div>
-          <div data-reveal style={delay(200)} className={rowClass}>
+          <div data-reveal style={delay(200)} className="border-t border-ink-foreground/15 py-5 lg:py-6">
             <dt className={labelClass}>Org.nr.</dt>
-            <dd className={valueClass}>929 57 8139</dd>
+            <dd className="mt-1.5 text-lg text-ink-foreground/85">929 57 8139</dd>
           </div>
         </dl>
 
