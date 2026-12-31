@@ -24,7 +24,12 @@ export default function KontaktPage() {
       <KontaktHero />
       <div className="relative z-10">
         <KontaktFormBand />
-        <div className="home-band overflow-hidden border-t border-background/20 bg-ink">
+        {/* Same colour as the band above, so a rule at content width marks
+            where the footer starts (the footer's own bottom rule, repeated). */}
+        <div className="bg-ink">
+          <div className="home-wrap">
+            <div className="border-t border-ink-foreground/15" />
+          </div>
           <SiteFooter />
         </div>
       </div>
