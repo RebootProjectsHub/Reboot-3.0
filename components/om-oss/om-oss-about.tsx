@@ -13,8 +13,8 @@ const stats: { value: string; star?: boolean; label: string; href?: string }[] =
   { value: "1:1", label: "Kundeoppfølging" },
 ]
 
-/** Full-width dark band: who we are on the left, the whiteboard photo on the
-    right, and the three figures in a row under a hairline. */
+/** Full-width dark band: who we are on the left with the three small figures
+    under the text, the whiteboard photo on the right. */
 export function OmOssAbout() {
   return (
     <div className="home-band bg-ink pb-7 text-ink-foreground lg:pb-10">
@@ -51,6 +51,37 @@ export function OmOssAbout() {
               vi oss av selv. Vi holder til i Nydalen i Oslo og hjelper deg med alt fra
               webdesign til SEO.
             </p>
+
+            <div data-reveal style={delay(420)} className="mt-9 flex flex-wrap gap-x-10 gap-y-5 lg:mt-10">
+              {stats.map((stat) => {
+                const content = (
+                  <>
+                    <span className="flex items-center gap-1.5 font-heading text-[26px] font-normal leading-none">
+                      {stat.value}
+                      {stat.star && <Star aria-hidden className="size-4 fill-brand text-brand" />}
+                    </span>
+                    <span className="mt-2 block font-mono text-[11px] uppercase tracking-[0.08em] text-ink-foreground/70">
+                      {stat.label}
+                    </span>
+                  </>
+                )
+                return stat.href ? (
+                  <a
+                    key={stat.label}
+                    href={stat.href}
+                    {...(stat.href.startsWith("http") && {
+                      target: "_blank",
+                      rel: "noopener noreferrer",
+                    })}
+                    className="block transition-colors duration-200 hover:text-brand"
+                  >
+                    {content}
+                  </a>
+                ) : (
+                  <div key={stat.label}>{content}</div>
+                )
+              })}
+            </div>
           </div>
 
           <div data-reveal className="lg:col-span-6 lg:col-start-7">
@@ -66,48 +97,6 @@ export function OmOssAbout() {
           </div>
         </div>
 
-        <div className="relative mt-14 lg:mt-24">
-          <span
-            aria-hidden
-            data-reveal="line"
-            className="absolute inset-x-0 top-0 h-px origin-left bg-ink-foreground/15"
-          />
-          <div className="grid grid-cols-3 gap-x-3 pt-8 lg:gap-x-10 lg:pt-10">
-            {stats.map((stat, i) => {
-              const content = (
-                <>
-                  <p className="flex items-center gap-2 font-heading text-[34px] font-light leading-none tracking-[-0.02em] lg:text-[clamp(44px,3.6vw,60px)]">
-                    {stat.value}
-                    {stat.star && (
-                      <Star aria-hidden className="size-5 fill-brand text-brand lg:size-7" />
-                    )}
-                  </p>
-                  <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.04em] text-ink-foreground/70 sm:text-[11px] sm:tracking-[0.1em] lg:mt-4 lg:text-xs">
-                    {stat.label}
-                  </p>
-                </>
-              )
-              return (
-                <div key={stat.label} data-reveal style={delay(i * 100)} className="flex">
-                  {stat.href ? (
-                    <a
-                      href={stat.href}
-                      {...(stat.href.startsWith("http") && {
-                        target: "_blank",
-                        rel: "noopener noreferrer",
-                      })}
-                      className="flex flex-col transition-colors duration-200 hover:text-brand"
-                    >
-                      {content}
-                    </a>
-                  ) : (
-                    <div className="flex flex-col">{content}</div>
-                  )}
-                </div>
-              )
-            })}
-          </div>
-        </div>
       </section>
     </div>
   )

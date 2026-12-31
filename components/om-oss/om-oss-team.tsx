@@ -36,8 +36,8 @@ const team = [
   },
 ]
 
-/** Light band: the four of us side by side as large portraits, with role,
-    name and contact details as open text under each. */
+/** Light band: the four of us in columns under a hairline, each with a small
+    round portrait, role, name and contact details as open text. */
 export function OmOssTeam() {
   return (
     <div className="home-band bg-background pb-7 lg:pb-10">
@@ -53,22 +53,27 @@ export function OmOssTeam() {
           <Words text="Menneskene bak nettsidene" />
         </h2>
 
-        <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-12 lg:mt-16 lg:grid-cols-4 lg:gap-x-6">
+        <ul className="mt-10 grid grid-cols-2 gap-x-5 lg:mt-16 lg:grid-cols-4 lg:gap-x-10">
           {team.map((member, i) => (
-            <li key={member.email} data-reveal style={delay(i * 100)}>
-              <div className="relative aspect-square overflow-hidden rounded-[18px] bg-card lg:rounded-[24px]">
+            <li
+              key={member.email}
+              data-reveal
+              style={delay(i * 100)}
+              className="border-t border-foreground/15 pb-10 pt-6 lg:pb-0 lg:pt-8"
+            >
+              <div className="relative size-20 overflow-hidden rounded-full bg-card lg:size-24">
                 <Image
                   src={member.photo}
                   alt={member.name}
                   fill
                   className="object-cover object-top"
-                  sizes="(max-width: 1024px) 50vw, 340px"
+                  sizes="96px"
                 />
               </div>
               <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.1em] text-brand lg:mt-6 lg:text-xs">
                 {member.role}
               </p>
-              <h3 className="mt-2 font-heading text-[21px] font-normal leading-[1.2] tracking-[-0.01em] text-foreground lg:text-[clamp(22px,1.6vw,26px)]">
+              <h3 className="mt-2 font-heading text-[20px] font-normal leading-[1.2] tracking-[-0.01em] text-foreground lg:text-[clamp(21px,1.5vw,24px)]">
                 {member.name}
               </h3>
               <p className="mt-3 flex flex-col items-start gap-0.5 text-[15px] lg:text-base">
