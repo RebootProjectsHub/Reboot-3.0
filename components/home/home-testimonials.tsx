@@ -63,7 +63,7 @@ export function HomeTestimonials() {
         </figure>
       </div>
 
-      <TestimonialsSlider testimonials={rest} />
+      <TestimonialsSlider testimonials={rest} cardBorderClassName="border-foreground/25" />
 
       <div className="hidden gap-x-8 sm:mt-14 sm:grid sm:grid-cols-2 md:grid-cols-3 lg:mt-[88px] lg:grid-cols-5">
         {rest.map((t, i) => (

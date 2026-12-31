@@ -7,7 +7,14 @@ type Testimonial = { quote: string; name: string; role: string }
 
 // Mobile-only scroll-snap slider with indicator pills echoing the logo's
 // underline (Progress.svg), same motif as the pricing slider.
-export function TestimonialsSlider({ testimonials }: { testimonials: Testimonial[] }) {
+export function TestimonialsSlider({
+  testimonials,
+  cardBorderClassName = "border-border",
+}: {
+  testimonials: Testimonial[]
+  /** Border colour of the cards, for bands where the default is too faint. */
+  cardBorderClassName?: string
+}) {
   const scrollRef = useRef<HTMLDivElement>(null)
   const cardRefs = useRef<(HTMLElement | null)[]>([])
   const [centerIndex, setCenterIndex] = useState(0)
@@ -63,7 +70,7 @@ export function TestimonialsSlider({ testimonials }: { testimonials: Testimonial
             ref={(el) => {
               cardRefs.current[i] = el
             }}
-            className="flex w-[85%] shrink-0 snap-center flex-col rounded-[var(--radius)] border border-border bg-card p-7"
+            className={`flex w-[85%] shrink-0 snap-center flex-col rounded-[var(--radius)] border bg-card p-7 ${cardBorderClassName}`}
           >
             <div className="flex" aria-hidden="true">
               {Array.from({ length: 5 }).map((_, i) => (
