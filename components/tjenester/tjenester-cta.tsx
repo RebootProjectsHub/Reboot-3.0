@@ -2,14 +2,16 @@ import { ArrowUpRight } from "lucide-react"
 import { Words, delay } from "@/components/reveal-text"
 
 /** Closing band: question on the left, the two ways to reach us on the right.
-    The heading and button can be swapped per page; the defaults are the
-    general contact version. */
+    The heading, text and button can be swapped per page; the defaults are
+    the general contact version. */
 export function TjenesterCta({
   title = "Klar for å komme i gang?",
+  text = "Send oss en melding, så svarer vi i løpet av dagen. Uforpliktende, selvfølgelig.",
   buttonLabel = "Send oss en melding",
   buttonHref = "/kontakt",
 }: {
   title?: string
+  text?: string
   buttonLabel?: string
   buttonHref?: string
 }) {
@@ -28,8 +30,7 @@ export function TjenesterCta({
             style={delay(150)}
             className="mt-4 max-w-[460px] text-pretty text-lg leading-relaxed text-foreground/70"
           >
-            Send oss en melding, så svarer vi i løpet av dagen. Uforpliktende,
-            selvfølgelig.
+            {text}
           </p>
         </div>
 

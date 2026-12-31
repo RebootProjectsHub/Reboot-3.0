@@ -1,10 +1,12 @@
 import { SiteHeader } from "@/components/site-header"
 import { Breadcrumbs } from "@/components/breadcrumbs"
-import { AboutHero } from "@/components/about-hero"
-import { AboutTeamBand } from "@/components/about-team-band"
-import { AboutTeamGrid } from "@/components/about-team-grid"
-import { AboutCta } from "@/components/about-cta"
 import { SiteFooter } from "@/components/site-footer"
+import { RevealObserver } from "@/components/reveal"
+import { GuideLines } from "@/components/home/home-hero"
+import { OmOssHero } from "@/components/om-oss/om-oss-hero"
+import { OmOssAbout } from "@/components/om-oss/om-oss-about"
+import { OmOssTeam } from "@/components/om-oss/om-oss-team"
+import { TjenesterCta } from "@/components/tjenester/tjenester-cta"
 import { pageMetadata } from "@/lib/seo"
 
 export const metadata = pageMetadata({
@@ -16,14 +18,23 @@ export const metadata = pageMetadata({
 
 export default function OmOssPage() {
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className="page-wide relative min-h-screen bg-background text-foreground">
+      <RevealObserver />
+      <GuideLines />
       <SiteHeader />
       <Breadcrumbs items={[{ label: "Om oss" }]} />
-      <AboutHero />
-      <AboutTeamBand />
-      <AboutTeamGrid />
-      <AboutCta />
-      <SiteFooter />
+      <OmOssHero />
+      <div className="relative z-10">
+        <OmOssAbout />
+        <OmOssTeam />
+        <TjenesterCta
+          title="Vi hører gjerne fra deg"
+          text="Enten du har et konkret prosjekt eller bare en idé, send oss en melding, så svarer vi i løpet av dagen."
+        />
+        <div className="home-band overflow-hidden bg-ink">
+          <SiteFooter />
+        </div>
+      </div>
     </main>
   )
 }
