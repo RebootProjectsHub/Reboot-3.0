@@ -1,7 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, ArrowUpRight } from "lucide-react"
-import { references } from "@/cases/references"
 import { getCase } from "@/cases"
 import { ScrollVideo } from "@/components/scroll-video"
 import type { Reference } from "@/cases/types"
@@ -167,43 +166,5 @@ export function ReferenceCard({
       />
       <CardFooter name={ref.name} external label={domain} headingLevel={headingLevel} />
     </a>
-  )
-}
-
-export function ReferencesGrid() {
-  const withCase = references.filter((ref) => ref.caseSlug)
-
-  return (
-    <section className="px-4 pb-16 sm:px-6 lg:px-10 lg:pb-24">
-      <div className="mx-auto max-w-[1280px]">
-        <p className="font-heading text-sm font-medium uppercase tracking-[0.18em] text-brand">
-          Kundecaser
-        </p>
-        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {withCase.map((ref) => (
-            <ReferenceCard key={ref.name} reference={ref} />
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-export function ReferencesMoreProjects() {
-  const externalOnly = references.filter((ref) => !ref.caseSlug)
-
-  return (
-    <section className="px-4 pb-16 sm:px-6 lg:px-10 lg:pb-24">
-      <div className="mx-auto max-w-[1280px]">
-        <p className="font-heading text-sm font-medium uppercase tracking-[0.18em] text-brand">
-          Flere prosjekter
-        </p>
-        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {externalOnly.map((ref) => (
-            <ReferenceCard key={ref.name} reference={ref} />
-          ))}
-        </div>
-      </div>
-    </section>
   )
 }

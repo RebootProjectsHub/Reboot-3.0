@@ -1,9 +1,13 @@
 import { SiteHeader } from "@/components/site-header"
 import { Breadcrumbs } from "@/components/breadcrumbs"
-import { ReferencesHero } from "@/components/references-hero"
-import { ReferencesGrid, ReferencesMoreProjects } from "@/components/references-grid"
-import { ReferencesTestimonials } from "@/components/references-testimonials"
 import { SiteFooter } from "@/components/site-footer"
+import { RevealObserver } from "@/components/reveal"
+import { GuideLines } from "@/components/home/home-hero"
+import { ReferanserHero } from "@/components/referanser/referanser-hero"
+import { ReferanserCases } from "@/components/referanser/referanser-cases"
+import { ReferanserQuotes } from "@/components/referanser/referanser-quotes"
+import { ReferanserMore } from "@/components/referanser/referanser-more"
+import { TjenesterCta } from "@/components/tjenester/tjenester-cta"
 import { pageMetadata } from "@/lib/seo"
 
 export const metadata = pageMetadata({
@@ -15,14 +19,21 @@ export const metadata = pageMetadata({
 
 export default function ReferanserPage() {
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className="page-wide relative min-h-screen bg-background text-foreground">
+      <RevealObserver />
+      <GuideLines />
       <SiteHeader />
       <Breadcrumbs items={[{ label: "Kundecaser" }]} />
-      <ReferencesHero />
-      <ReferencesGrid />
-      <ReferencesTestimonials />
-      <ReferencesMoreProjects />
-      <SiteFooter />
+      <ReferanserHero />
+      <div className="relative z-10">
+        <ReferanserCases />
+        <ReferanserQuotes />
+        <ReferanserMore />
+        <TjenesterCta />
+        <div className="home-band overflow-hidden bg-ink">
+          <SiteFooter />
+        </div>
+      </div>
     </main>
   )
 }
