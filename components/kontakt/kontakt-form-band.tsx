@@ -1,51 +1,60 @@
+import Image from "next/image"
+import { ArrowUpRight } from "lucide-react"
 import { ContactForm } from "@/components/contact-form"
 import { delay } from "@/components/reveal-text"
 
-const labelClass = "font-mono text-xs uppercase tracking-[0.14em] text-ink-foreground/70"
-const valueClass =
-  "mt-2 block font-heading text-[26px] font-normal leading-[1.15] tracking-[-0.01em] lg:mt-3 lg:text-[clamp(28px,2.3vw,38px)]"
-const rowClass = "border-t border-ink-foreground/15 py-6 lg:py-8"
+const MAPS_URL =
+  "https://www.google.com/maps/search/?api=1&query=Reboot+Norge+AS%2C+Sandakerveien+138%2C+0484+Oslo"
 
-/** Full-width dark band: e-mail and phone as large open text on the left with
-    the org. number as a small line under them, the contact form on the right. */
+/** Full-width dark band with two equal halves: the contact form, and the
+    photo of the office building with the address on a small card. From
+    desktop up the photo fills its half and the card lies in its lower left
+    corner; below that the address follows under the photo. */
 export function KontaktFormBand() {
   return (
-    <div className="home-band bg-ink pb-7 text-ink-foreground lg:pb-10">
+    <div className="home-band bg-ink pb-7 lg:pb-10">
       <section
         id="kontakt"
-        className="home-wrap grid scroll-mt-28 gap-x-10 gap-y-12 py-14 lg:grid-cols-12 lg:py-24"
+        className="home-wrap grid scroll-mt-28 gap-5 py-10 lg:grid-cols-2 lg:gap-6 lg:py-20"
       >
-        <dl className="border-b border-ink-foreground/15 lg:col-span-5 lg:self-start">
-          <div data-reveal className={rowClass}>
-            <dt className={labelClass}>E-post</dt>
-            <dd>
-              <a
-                href="mailto:hallo@reboot.no"
-                className={`${valueClass} transition-colors duration-200 hover:text-brand`}
-              >
-                hallo@reboot.no
-              </a>
-            </dd>
-          </div>
-          <div data-reveal style={delay(100)} className={rowClass}>
-            <dt className={labelClass}>Telefon</dt>
-            <dd>
-              <a
-                href="tel:+4797675848"
-                className={`${valueClass} transition-colors duration-200 hover:text-brand`}
-              >
-                97 67 58 48
-              </a>
-            </dd>
-          </div>
-          <div data-reveal style={delay(200)} className="border-t border-ink-foreground/15 py-5 lg:py-6">
-            <dt className={labelClass}>Org.nr.</dt>
-            <dd className="mt-1.5 text-lg text-ink-foreground/85">929 57 8139</dd>
-          </div>
-        </dl>
-
-        <div data-reveal style={delay(150)} className="lg:col-span-6 lg:col-start-7">
+        <div data-reveal className="[&>form]:h-full">
           <ContactForm />
+        </div>
+
+        <div
+          data-reveal
+          style={delay(120)}
+          className="relative overflow-hidden rounded-[var(--radius)] bg-background"
+        >
+          <div className="relative aspect-[4/3] lg:absolute lg:inset-0 lg:aspect-auto">
+            <Image
+              src="/Felles5.webp"
+              alt="Lyst kontorbygg med trapp og sittegrupper"
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
+            />
+          </div>
+
+          <div className="relative p-7 text-foreground lg:absolute lg:bottom-5 lg:left-5 lg:rounded-[20px] lg:bg-background lg:px-7 lg:py-6">
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-brand">Adresse</p>
+            <address className="mt-3 text-[17px] not-italic leading-[1.55] text-foreground">
+              Reboot Norge AS <br />
+              <i>Business Village Nydalen</i> <br />
+              Sandakerveien 138 <br />
+              0484 Oslo
+            </address>
+            <p className="mt-2 text-sm text-foreground/60">Org.nr. 929 57 8139</p>
+            <a
+              href={MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex items-center gap-2 whitespace-nowrap text-[15px] font-medium text-brand transition-[gap] duration-200 hover:gap-3.5"
+            >
+              Vis i Google Maps
+              <ArrowUpRight className="size-4" aria-hidden />
+            </a>
+          </div>
         </div>
       </section>
     </div>

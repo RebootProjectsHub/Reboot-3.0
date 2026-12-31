@@ -5,7 +5,6 @@ import { RevealObserver } from "@/components/reveal"
 import { GuideLines } from "@/components/home/home-hero"
 import { KontaktHero } from "@/components/kontakt/kontakt-hero"
 import { KontaktFormBand } from "@/components/kontakt/kontakt-form-band"
-import { KontaktVisit } from "@/components/kontakt/kontakt-visit"
 import { pageMetadata } from "@/lib/seo"
 
 export const metadata = pageMetadata({
@@ -25,7 +24,6 @@ export default function KontaktPage() {
       <KontaktHero />
       <div className="relative z-10">
         <KontaktFormBand />
-        <KontaktVisit />
         <div className="home-band overflow-hidden bg-ink">
           <SiteFooter />
         </div>
