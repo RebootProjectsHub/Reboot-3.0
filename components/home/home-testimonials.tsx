@@ -58,7 +58,7 @@ export function HomeTestimonials() {
               {FEATURED_DATE}
             </p>
           </div>
-          <blockquote className="mt-6 text-pretty font-heading text-[22px] font-light leading-[1.3] tracking-[-0.01em] text-foreground sm:text-[28px] lg:mt-7 lg:text-[clamp(26px,2.2vw,34px)]">
+          <blockquote className="mt-6 text-pretty font-heading text-[22px] font-light leading-[1.3] tracking-[-0.01em] text-foreground sm:text-[28px] lg:mt-7 lg:text-[clamp(23px,1.8vw,28px)]">
             “{featured.quote}”
           </blockquote>
           <figcaption className="mt-6 lg:mt-7">
