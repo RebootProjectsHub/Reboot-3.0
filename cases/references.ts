@@ -54,10 +54,9 @@ export const references: Reference[] = [
     fill: true,
   },
   {
-    name: "Studio Pietra",
-    url: "https://studio.vbku.no/",
-    video: "/referanser/studio-pietra.mp4",
-    poster: "/referanser/studio-pietra-poster.webp",
+    name: "FAM",
+    url: "https://fam.no/",
+    image: "/referanser/fam.webp",
   },
   {
     name: "Romerikes Råeste",
@@ -66,9 +65,10 @@ export const references: Reference[] = [
     image: "/referanser/romerikes-raeste.webp",
   },
   {
-    name: "FAM",
-    url: "https://fam.no/",
-    image: "/referanser/fam.webp",
+    name: "Studio Pietra",
+    url: "https://studio.vbku.no/",
+    video: "/referanser/studio-pietra.mp4",
+    poster: "/referanser/studio-pietra-poster.webp",
   },
   {
     name: "Ability Media",
@@ -171,13 +171,13 @@ export const references: Reference[] = [
     image: "/referanser/frysja-33.webp",
   },
   {
-    name: "Mad Goats",
-    url: "https://madgoats.no/",
-    image: "/referanser/madgoats.webp",
-  },
-  {
     name: "Stavtjørn Alpin",
     url: "https://stavtjornalpin.no/",
     image: "/referanser/stavtjorn-alpin.webp",
+  },
+  {
+    name: "Mad Goats",
+    url: "https://madgoats.no/",
+    image: "/referanser/madgoats.webp",
   },
 ]

@@ -1,10 +1,10 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useLayoutEffect, useRef } from "react"
 import Image from "next/image"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react"
 import { references } from "@/cases/references"
-import { Words, delay } from "@/components/reveal-text"
+import { Words } from "@/components/reveal-text"
 
 /** References without a case page: they link out to the client's own site. */
 const projects = references
@@ -16,109 +16,159 @@ const projects = references
     image: ref.poster ?? ref.image ?? "/placeholder.jpg",
   }))
 
-/** From desktop up: the projects as a plain list on the right and one large
-    screenshot on the left that follows the page and swaps to the project
-    under the pointer (or with keyboard focus). On smaller screens each row
-    carries its own small screenshot. */
-export function ReferanserMore() {
-  const [active, setActive] = useState(0)
-  // Screenshots are only fetched once their row has been pointed at.
-  const [seen, setSeen] = useState<number[]>([0])
+/** The row holds the projects three times over. The page shows the middle
+    copy; the two others are only there so the row can loop. */
+const COPIES = [0, 1, 2]
 
-  function show(i: number) {
-    setActive(i)
-    setSeen((s) => (s.includes(i) ? s : [...s, i]))
+const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect
+
+const buttonClass =
+  "inline-flex size-12 items-center justify-center rounded-full border border-foreground/20 text-foreground transition-colors duration-200 hover:border-brand hover:bg-brand hover:text-white"
+
+/** One row of large screenshots running across the whole window, scrolled
+    sideways by swipe, trackpad or the two arrows. The row loops: the first
+    project lines up with the heading, with the last one showing to its left
+    where the window is wider than the content. */
+export function ReferanserMore() {
+  const rail = useRef<HTMLUListElement>(null)
+  const heading = useRef<HTMLHeadingElement>(null)
+
+  /** Width of one full copy of the projects. */
+  function copyWidth(el: HTMLUListElement) {
+    const items = el.children
+    return (
+      (items[projects.length] as HTMLElement).offsetLeft - (items[0] as HTMLElement).offsetLeft
+    )
+  }
+
+  // Start on the middle copy, with its first card under the heading.
+  useIsomorphicLayoutEffect(() => {
+    const el = rail.current
+    if (!el || !heading.current) return
+    const inset = heading.current.getBoundingClientRect().left - el.getBoundingClientRect().left
+    el.scrollLeft = copyWidth(el) - inset
+  }, [])
+
+  // Once scrolling has come to rest outside the middle copy, jump one copy
+  // width back or forward. Every copy looks the same, so nothing moves on
+  // screen and the row never runs out in either direction.
+  useEffect(() => {
+    const el = rail.current
+    if (!el) return
+    let timer: number | undefined
+    function settle() {
+      if (!el) return
+      const width = copyWidth(el)
+      if (el.scrollLeft < width * 0.5) el.scrollLeft += width
+      else if (el.scrollLeft >= width * 1.5) el.scrollLeft -= width
+    }
+    function onScroll() {
+      window.clearTimeout(timer)
+      timer = window.setTimeout(settle, 140)
+    }
+    el.addEventListener("scroll", onScroll, { passive: true })
+    return () => {
+      window.clearTimeout(timer)
+      el.removeEventListener("scroll", onScroll)
+    }
+  }, [])
+
+  function step(direction: number) {
+    const el = rail.current
+    if (!el) return
+    const first = el.children[0] as HTMLElement
+    const second = el.children[1] as HTMLElement
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    el.scrollBy({
+      left: direction * (second.offsetLeft - first.offsetLeft) * 2,
+      behavior: reduced ? "auto" : "smooth",
+    })
   }
 
   return (
-    <div className="home-band bg-background pb-7 lg:pb-10">
-      <section className="home-wrap py-16 lg:py-28">
-        <h2
-          data-reveal="words"
-          className="font-heading text-4xl font-normal leading-[1.06] tracking-[-0.015em] text-foreground lg:text-[clamp(34px,2.5vw,44px)]"
-        >
-          <Words text="Flere prosjekter" />
-        </h2>
-
-        <div className="mt-8 lg:mt-14 lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-10">
-          <div aria-hidden className="hidden lg:sticky lg:top-28 lg:col-span-7 lg:block">
-            <div
-              data-reveal
-              className="relative aspect-[5/3] overflow-hidden rounded-[24px] border border-border bg-card"
+    <div className="home-band overflow-hidden bg-background pb-7 lg:pb-10">
+      <section className="py-16 lg:py-28">
+        <div className="home-wrap flex items-end justify-between gap-6">
+          <h2
+            ref={heading}
+            data-reveal="words"
+            className="font-heading text-4xl font-normal leading-[1.06] tracking-[-0.015em] text-foreground lg:text-[clamp(34px,2.5vw,44px)]"
+          >
+            <Words text="Flere prosjekter" />
+          </h2>
+          <div className="hidden gap-2.5 sm:flex">
+            <button
+              type="button"
+              onClick={() => step(-1)}
+              aria-label="Forrige prosjekter"
+              className={buttonClass}
             >
-              {projects.map(
-                (project, i) =>
-                  seen.includes(i) && (
-                    <Image
-                      key={project.url}
-                      src={project.image}
-                      alt=""
-                      fill
-                      loading="eager"
-                      sizes="(max-width: 1440px) 58vw, 800px"
-                      className={`object-cover object-top transition-opacity duration-500 ease-out ${
-                        i === active ? "opacity-100" : "opacity-0"
-                      }`}
-                    />
-                  ),
-              )}
-            </div>
-            <p className="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-foreground/70">
-              {projects[active].domain}
-            </p>
+              <ArrowLeft className="size-[18px]" aria-hidden />
+            </button>
+            <button
+              type="button"
+              onClick={() => step(1)}
+              aria-label="Neste prosjekter"
+              className={buttonClass}
+            >
+              <ArrowRight className="size-[18px]" aria-hidden />
+            </button>
           </div>
+        </div>
 
-          <ul className="border-b border-foreground/15 lg:col-span-5 lg:ml-6">
-            {projects.map((project, i) => {
-              const open = i === active
+        {/* The scroll padding matches .home-wrap, so cards snap into line
+            with the heading. */}
+        <ul
+          ref={rail}
+          data-reveal
+          className="relative mt-8 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto [scrollbar-width:none] sm:scroll-px-6 lg:mt-14 lg:scroll-px-[max(2.5rem,calc((100vw-1440px)/2+2.5rem))] lg:gap-6 [&::-webkit-scrollbar]:hidden"
+        >
+          {COPIES.map((copy) =>
+            projects.map((project) => {
+              const real = copy === 1
+              const Name = real ? "h3" : "span"
               return (
-                <li key={project.url} className="border-t border-foreground/15">
+                <li
+                  key={`${copy}-${project.url}`}
+                  aria-hidden={real ? undefined : true}
+                  className="w-[78vw] shrink-0 snap-start sm:w-[420px] lg:w-[clamp(440px,36vw,540px)]"
+                >
                   <a
                     href={project.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    data-reveal
-                    style={delay((i % 4) * 60)}
-                    onMouseEnter={() => show(i)}
-                    onFocus={() => show(i)}
-                    className="group grid grid-cols-[96px_1fr_auto] items-center gap-x-4 py-4 sm:grid-cols-[160px_1fr_auto] sm:gap-x-7 sm:py-5 lg:grid-cols-[1fr_auto] lg:gap-x-6 lg:py-[22px]"
+                    tabIndex={real ? undefined : -1}
+                    className="group block"
                   >
-                    <span className="relative block aspect-[5/3] overflow-hidden rounded-[10px] border border-border bg-card lg:hidden">
+                    <span className="relative block aspect-[5/3] overflow-hidden rounded-[16px] border border-border bg-card lg:rounded-[22px]">
                       <Image
                         src={project.image}
                         alt=""
                         fill
-                        sizes="160px"
-                        className="object-cover object-top"
+                        sizes="(max-width: 640px) 78vw, 540px"
+                        className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                       />
                     </span>
-                    <span
-                      className={`block min-w-0 transition-opacity duration-300 ${
-                        open ? "lg:opacity-100" : "lg:opacity-55"
-                      }`}
-                    >
-                      <h3 className="font-heading text-[19px] font-normal leading-[1.15] tracking-[-0.01em] text-foreground sm:text-[26px] lg:text-[clamp(24px,1.9vw,30px)]">
-                        {project.name}
-                      </h3>
-                      <span className="mt-1.5 block truncate font-mono text-[11px] uppercase tracking-[0.1em] text-foreground/70 lg:hidden">
-                        {project.domain}
+                    <span className="mt-5 flex items-start justify-between gap-4">
+                      <span className="min-w-0">
+                        <Name className="block font-heading text-[21px] font-normal leading-[1.2] tracking-[-0.01em] text-foreground lg:text-[clamp(22px,1.6vw,26px)]">
+                          {project.name}
+                        </Name>
+                        <span className="mt-1.5 block truncate font-mono text-[11px] uppercase tracking-[0.1em] text-foreground/70">
+                          {project.domain}
+                        </span>
                       </span>
-                    </span>
-                    <span
-                      className={`inline-flex size-9 shrink-0 items-center justify-center rounded-full transition-[background-color,color,transform] duration-300 group-hover:rotate-45 group-hover:bg-brand group-hover:text-white lg:size-11 ${
-                        open
-                          ? "bg-foreground/5 text-foreground lg:bg-brand lg:text-white"
-                          : "bg-foreground/5 text-foreground"
-                      }`}
-                    >
-                      <ArrowUpRight className="size-4 lg:size-[18px]" aria-hidden />
+                      <ArrowUpRight
+                        aria-hidden
+                        className="mt-1 size-6 shrink-0 text-foreground/40 transition-[color,transform] duration-300 group-hover:rotate-45 group-hover:text-brand"
+                      />
                     </span>
                   </a>
                 </li>
               )
-            })}
-          </ul>
-        </div>
+            }),
+          )}
+        </ul>
       </section>
     </div>
   )
