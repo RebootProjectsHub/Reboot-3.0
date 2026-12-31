@@ -24,7 +24,7 @@ export default function KontaktPage() {
       <KontaktHero />
       <div className="relative z-10">
         <KontaktFormBand />
-        <div className="home-band overflow-hidden bg-ink">
+        <div className="home-band overflow-hidden border-t border-background/20 bg-ink">
           <SiteFooter />
         </div>
       </div>
