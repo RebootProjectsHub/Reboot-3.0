@@ -92,9 +92,9 @@ export function ReferanserMore() {
           <h2
             ref={heading}
             data-reveal="words"
-            className="font-heading text-4xl font-normal leading-[1.06] tracking-[-0.015em] text-foreground lg:text-[clamp(34px,2.5vw,44px)]"
+            className="text-balance font-heading text-[30px] font-normal leading-[1.1] tracking-[-0.015em] text-foreground sm:text-4xl sm:leading-[1.06] lg:text-[clamp(34px,2.5vw,44px)]"
           >
-            <Words text="Flere prosjekter" />
+            <Words text="Flere nettsider vi har levert" />
           </h2>
           <div className="hidden gap-2.5 sm:flex">
             <button
